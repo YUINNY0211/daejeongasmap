@@ -1,3 +1,5 @@
+import {outboxMutation} from './metrics-delivery.js';
+import {queueCitizenMetric} from './metrics.js';
 import {retention,REPORT_PUBLIC,suggestionDue,suggestionDueAt} from './retention.js';
 import {issueProof,verifyProof} from './request-proof.js';
 ﻿import {digest,managementMutation} from './manage.js';
@@ -20,7 +22,8 @@ async function replay(db,b,fingerprint){
  if(!result.reportId){const r=await db.prepare('SELECT id FROM citizen_reports WHERE submission_id=?').bind(b.requestId).first();if(r)result.reportId=r.id;}
  return result;
 }
-export async function handle({request,env},deps={}){
+export async function handle(context,deps={}){
+ const {request,env}=context;
  const now=deps.now??Date.now(),fetcher=deps.fetch??fetch;
  try{
   if(!env.DB)fail(503,'not_configured');
@@ -111,8 +114,10 @@ export async function handle({request,env},deps={}){
   if(route==='reports')mutation=db.prepare('INSERT INTO citizen_reports(station_id,status,created,manage_hash,submission_id,request_hash) VALUES(?,?,?,?,?,?)').bind(id,b.status,now,manageHash,b.requestId,fingerprint);
   else if(route==='suggestions')mutation=db.prepare('INSERT INTO citizen_suggestions(station_id,category,item,body,created,submission_id,request_hash) VALUES(?,?,?,?,?,?,?)').bind(id,b.category,b.item,message,now,b.requestId,fingerprint);
   else mutation=managementMutation(db,b,now);
-  try{const applied=await db.batch([guard,mutation]);if(!applied[0].meta.changes||!applied[1].meta.changes)fail(409,'revision_conflict');}catch(e){if(/UNIQUE constraint failed|citizen_rate_limit|citizen_duplicate_experience/.test(e.message)){const same=await replay(db,b,fingerprint);if(same)return json(same);}if(/citizen_rate_limit/.test(e.message))fail(429,'rate_limited');if(/citizen_duplicate_experience/.test(e.message))fail(409,'duplicate_experience');throw e;}
+  const outbox=outboxMutation(db,env,b,route,now);let outboxStored=!!outbox;
+  try{let applied;try{applied=await db.batch([guard,mutation,...(outbox?[outbox]:[])]);}catch(error){if(outbox&&/ops_metric_outbox/.test(error.message)){applied=await db.batch([guard,mutation]);outboxStored=false;}else throw error;}if(!applied[0].meta.changes||!applied[1].meta.changes)fail(409,'revision_conflict');}catch(e){if(/UNIQUE constraint failed|citizen_rate_limit|citizen_duplicate_experience/.test(e.message)){const same=await replay(db,b,fingerprint);if(same)return json(same);}if(/citizen_rate_limit/.test(e.message))fail(429,'rate_limited');if(/citizen_duplicate_experience/.test(e.message))fail(409,'duplicate_experience');throw e;}
   if(route==='reports'){const row=await db.prepare('SELECT id FROM citizen_reports WHERE submission_id=?').bind(b.requestId).first();result.reportId=row.id;await db.prepare('UPDATE citizen_guards SET result_json=? WHERE request_id=?').bind(JSON.stringify(result),b.requestId).run();}
+  queueCitizenMetric(context,b,route,{outboxStored});
   return json(result,201);
  }catch(e){return json({error:e instanceof Fault?e.code:'service_unavailable'},e instanceof Fault?e.status:503);}
 }

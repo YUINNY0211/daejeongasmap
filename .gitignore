@@ -1,0 +1,16 @@
+.local-backups/
+.wrangler/
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+credentials*.json
+*service-account*.json
+*.pem
+node_modules/
+*.ipynb
+*.xlsx
+*.xls
+*.zip
+*.csv
+.pages-dist/

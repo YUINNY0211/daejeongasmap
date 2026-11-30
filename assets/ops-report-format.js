@@ -1,0 +1,17 @@
+// Display/export aggregate report only; no raw mail or citizen details.
+const count=n=>Number.isFinite(n)?n.toLocaleString('ko-KR'):'미수집·조회 실패';
+export function formatOperatingReport(r){
+ const traffic=r.sources.traffic,mail=r.sources.gmail,lines=[r.title,`대상일: ${r.day} (KST)`,`상태: ${r.status==='confirmed'?'확정':'잠정 마감 · 정정 가능'}`,`보고 생성: ${r.generated_at}`,`방문 자료 조회: ${traffic.queried_at||'미연동'}`,'',`방문: ${count(r.comparisons.visits.current)} / 전일 ${count(r.comparisons.visits.previous)} / 증감 ${count(r.comparisons.visits.difference)}`,`페이지 조회: ${count(r.comparisons.page_views.current)} / 전일 ${count(r.comparisons.page_views.previous)} / 증감 ${count(r.comparisons.page_views.difference)}`,`오픈 이후 누적: 방문 ${count(traffic.cumulative?.total?.visits)} / 조회 ${count(traffic.cumulative?.total?.page_views)} (최초 전사본 합산 없음)`,'','길찾기 앱 실행 요청 (앱 성공·도착 아님)'];
+ for(const route of r.routes)lines.push(`- ${{naver:'네이버',kakao:'카카오',tmap:'티맵'}[route.app]}: ${count(route.requests)} / ${Number.isFinite(route.percent)?route.percent.toFixed(1)+'%':'비율 미산정'}`);
+ lines.push('','유입 경로 / 기기 (Cloudflare 관측)');for(const item of traffic.referrers||[])if(item.visits)lines.push(`- ${item.name||'직접·출처 미확인'}: ${count(item.visits)}`);for(const item of traffic.devices||[])lines.push(`- ${item.name}: ${count(item.visits)}`);
+ lines.push('','기능별 집계 상태: '+r.features.state);for(const row of r.features.rows)lines.push(`- ${row.metric} / ${row.dimension||'전체'} / ${row.source}: ${count(row.value)}`);
+ lines.push('','시민 참여: '+r.sources.citizen.status,'접수일 기준 현재 보존 자료이며 변경·취소 전 전체 사건 합계가 아닙니다.');if(r.sources.citizen.status==='읽기 조회')lines.push(`현재 보존 캐시백 ${count(r.sources.citizen.feedback.reduce((n,item)=>n+item.value,0))}건 / 정보 제보 ${count(r.sources.citizen.suggestions.reduce((n,item)=>n+item.value,0))}건`);for(const row of r.sources.citizen.feedback||[])lines.push(`- 캐시백 ${row.status}${row.withdrawn?' (취소)':''}: ${count(row.value)}`);for(const row of r.sources.citizen.suggestions||[])lines.push(`- 제보 ${row.category}/${row.status}: ${count(row.value)}`);
+ lines.push('','Gmail: '+mail.status);for(const row of mail.days||[])lines.push(`- ${row.day}: 수신 검색 일치 ${count(row.matched_received)} / 문의 ${count(row.inquiry_count)} / 미처리 ${count(row.pending_inquiries)}`);
+ lines.push('Google: '+r.sources.google.status+' (검색 통계의 날짜는 PT)');for(const day of r.sources.google.days||[]){for(const row of day.data?.date?.rows||[])lines.push(`- ${row.keys?.[0]} PT: 클릭 ${count(row.clicks)} / 노출 ${count(row.impressions)} / CTR ${Number.isFinite(row.ctr)?(row.ctr*100).toFixed(1)+'%':'미수집'} / 평균 순위 ${count(row.position)}`);}
+ const usage=r.sources.system.usage;
+ lines.push('네이버: '+r.sources.naver.status,`Cloudflare 무료 사용량: ${usage?.day||'미연동'} UTC · 계정 전체 부분 관측 (KST 방문과 별도)`);
+ for(const [key,node] of [['d1','d1AnalyticsAdaptiveGroups'],['pages','pagesFunctionsInvocationsAdaptiveGroups'],['workers','workersInvocationsAdaptive']]){const values=usage?.data?.[key]?.[0]?.sum||usage?.usage?.[key]?.data?.viewer?.accounts?.[0]?.[node]?.[0]?.sum;lines.push('- '+key+': '+(values?Object.entries(values).map(([name,n])=>name+' '+count(n)).join(' / '):'관측 행 없음·미연동 (0으로 확정하지 않음)'));}
+ const size=usage?.data?.storage?.[0]?.max?.databaseSizeBytes;lines.push('D1 저장량: '+(Number.isFinite(size)?count(size)+' bytes (계정 내 DB 최대 관측값·합계 아님)':'실시간 미연동'));
+ lines.push('수집 상태: '+(r.sources.system.last_run?.status||'스냅샷'),'',r.analysis.status,r.analysis.text||'',...r.attention.map(item=>'- '+item),'',...r.notes);
+ return lines.join('\n');
+}

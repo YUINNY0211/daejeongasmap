@@ -96,6 +96,7 @@ window.createFeedbackLookup=function(bridge){
   if(valid?.id===selected?.id&&state!=='error')return;
   const ticket=++version;selected=valid;expanded=false;rows=[];state=valid?'loading':'idle';render();
   if(!active||!valid)return;
+  window.GasMetrics?.record('feedback_lookup',String(valid.id));
   try{const items=await load(valid.id);if(ticket!==version||!active||selected?.id!==valid.id)return;rows=publicRows(items,valid.id);state='ready';}
   catch{if(ticket!==version||!active)return;state='error';rows=[];}
   render();

@@ -36,6 +36,7 @@ window.createCurrentLocation=function(bridge){
   if(busy)return;
   if(!bridge.getMap()){toast('지도 연결을 확인한 뒤 다시 눌러 주세요.');return;}
   if(!window.isSecureContext||!navigator.geolocation||typeof navigator.geolocation.getCurrentPosition!=='function'){toast('이 브라우저에서는 현재 위치를 확인할 수 없어요. HTTPS 연결과 브라우저의 위치 기능 지원 여부를 확인해 주세요.');return;}
+  window.GasMetrics?.record('nearby_request');
   const ticket=++requestVersion;busy=true;button.disabled=true;button.setAttribute('aria-busy','true');
   try{navigator.geolocation.getCurrentPosition(position=>success(ticket,position),error=>failure(ticket,error),{enableHighAccuracy:true,timeout:12000,maximumAge:0});}
   catch{failure(ticket,{code:2});}

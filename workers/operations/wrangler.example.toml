@@ -1,0 +1,17 @@
+# REVIEW ONLY. Do not deploy/apply before operator approval.
+name = "gasmap-operations"
+main = "index.js"
+compatibility_date = "2026-11-30"
+[vars]
+OPS_COLLECTOR_ENABLED = "false"
+OPS_GSC_COLLECTION_ENABLED = "false"
+OPS_GMAIL_COLLECTION_ENABLED = "false"
+OPS_REPORTS_ENABLED = "false"
+OPS_AI_ENABLED = "false"
+OPS_AI_FREE_ONLY_VERIFIED = "false"
+# OPS_CF_ACCOUNT / OPS_RUM_SITE_TAG: approved site/account scope only.
+# OPS_CF_READ_TOKEN and optional Google OAuth credentials: secrets, never put here.
+[triggers]
+crons = ["*/10 * * * *"]
+# Bind separate METRICS_DB and existing citizen DB only after approval.
+# Existing gasmap-retention Worker and its 04:00 KST cron remain untouched.

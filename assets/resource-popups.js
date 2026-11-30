@@ -22,6 +22,7 @@ document.addEventListener('click',e=>{
   e.preventDefault();e.stopImmediatePropagation();cleanup();
   opener=entry;
   const key=entry.matches('.cashback-entry')?'cashback':'updates';
+  window.GasMetrics?.record('overview_popup',key==='cashback'?'cashback-guide':'updates');
   modal.dataset.resource=key;
   const icon=entry.querySelector('.home-menu-icon').cloneNode(true);
   title.replaceChildren(icon,document.createTextNode(key==='cashback'?'온통대전 캐시백 확인 방법':'업데이트 내역'));
@@ -32,6 +33,7 @@ document.addEventListener('click',e=>{
   link.href=key==='cashback'?'/cashback-guide/':'/updates/';
   link.textContent='전체 안내 페이지 보기';link.className='resource-page-link';content.append(link);
   modal.hidden=false;
+  window.GasMetrics?.record('overview_popup',key==='cashback'?'cashback-guide':'updates');
   modal.querySelector('.modal-inner').scrollTop=0;
   document.getElementById('modalClose').focus({preventScroll:true});
   if(key==='cashback')initSlides();

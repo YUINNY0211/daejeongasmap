@@ -1,0 +1,23 @@
+let cursor='';
+export function setupCitizenFilters(reload){
+ const toolbar=document.createElement('div');toolbar.className='filter-buttons';toolbar.id='citizenFilters';
+ for(const [id,title,values] of [['citizenKind','유형',[['','전체'],['suggestion','정보 제보'],['feedback','캐시백 피드백']]],['citizenCategory','제보 항목',[['','전체 항목'],['cashback','캐시백 정보'],['location','위치·주소'],['other','정보 오류 및 개선사항']]],['citizenFilterStatus','처리 상태',[['','모든 상태'],['received','신규'],['pending','처리 중'],['completed','완료'],['rejected','반려']]]]){const label=document.createElement('label'),select=document.createElement('select');label.textContent=title+' ';select.id=id;for(const [value,text] of values){const option=document.createElement('option');option.value=value;option.textContent=text;select.append(option);}select.onchange=()=>{cursor='';reload();};label.append(select);toolbar.append(label);}
+ for(const [id,text] of [['citizenFirst','처음'],['citizenNextSuggestion','정보 제보 다음'],['citizenNextFeedback','피드백 다음']]){const button=document.createElement('button');button.id=id;button.textContent=text;button.className='outline-button';toolbar.append(button);}
+ const status=document.getElementById('citizenStatus');status.before(toolbar);document.getElementById('citizenFirst').onclick=()=>{cursor='';reload();};
+}
+export function citizenQuery(base){const kind=document.getElementById('citizenKind')?.value||'',category=document.getElementById('citizenCategory')?.value||'',status=document.getElementById('citizenFilterStatus')?.value||'';for(const id of ['citizenCategory','citizenFilterStatus'])if(document.getElementById(id))document.getElementById(id).disabled=kind==='feedback';return base+'&'+new URLSearchParams({kind,category:kind==='feedback'?'':category,status:kind==='feedback'?'':status,...(cursor?{cursor}:{})});}
+export function citizenControls(data,rows,reload,range){
+ const table=document.getElementById('citizenRows');
+ [...table.children].forEach((tr,index)=>{const row=rows[index],cell=tr.lastElementChild;
+  if(!row.category)cell.textContent=row.reviewed?'검토 완료':'미검토';
+  const history=(data.history||[]).filter(h=>h.target===String(row.id)&&(row.category?h.action.includes('suggestion'):['ops/feedback/reviewed','admin/hide'].includes(h.action)));
+  if(history.length){const details=document.createElement('details'),summary=document.createElement('summary');summary.textContent='처리 이력 '+history.length+'건';details.append(summary);for(const item of history){const line=document.createElement('p');line.textContent=new Date(item.created).toLocaleString('ko-KR')+' · '+item.action+' · '+item.reason;details.append(line);}cell.append(details);}
+  if(!data.writesEnabled||row.processingAllowed===false)return;
+  const form=document.createElement('form'),select=document.createElement('select'),reason=document.createElement('input'),button=document.createElement('button'),result=document.createElement('small');
+  select.setAttribute('aria-label','처리 상태');for(const [value,label] of row.category?[['pending','처리 중'],['completed','처리 완료'],['rejected','반려']]:[['reviewed','검토 완료']]){const option=document.createElement('option');option.value=value;option.textContent=label;select.append(option);}reason.placeholder='처리 사유 (3자 이상)';reason.setAttribute('aria-label','처리 사유');reason.required=true;reason.minLength=3;reason.maxLength=500;button.textContent='상태 저장';button.className='outline-button';
+  form.append(select,reason,button,result);form.onsubmit=async event=>{event.preventDefault();button.disabled=true;try{const response=await fetch('/ops/api/metrics/citizen?'+range,{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({id:row.id,kind:row.category?'suggestion':'feedback',status:select.value,expectedStatus:row.status,reason:reason.value})});if(!response.ok){const body=await response.json();throw Error(body.error||'처리 실패');}await reload();}catch(error){result.textContent='저장 실패: '+error.message;button.disabled=false;}};cell.append(form);
+ });
+ const stats=(data.counts||[]).map(r=>({received:'신규',pending:'처리 중',completed:'완료',rejected:'반려'})[r.status]+': '+r.value+'건').join(' / ');
+ document.getElementById('citizenStatus').textContent+=' '+stats+(data.feedbackCounts?' · 기간 내 캐시백 보존 '+data.feedbackCounts.total+'건 / 미검토 '+data.feedbackCounts.unreviewed+'건':'')+(data.writesEnabled?'':' · 상태 변경 승인 전 읽기 전용');
+ for(const [key,id,kind] of [['suggestions','citizenNextSuggestion','suggestion'],['feedback','citizenNextFeedback','feedback']]){const button=document.getElementById(id);button.disabled=!data.next?.[key];button.onclick=()=>{cursor=String(data.next[key]);document.getElementById('citizenKind').value=kind;reload();};}
+}
