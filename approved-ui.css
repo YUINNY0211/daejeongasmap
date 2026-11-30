@@ -232,3 +232,6 @@ body.map-fullscreen #map{flex:1 1 0%;height:0;min-height:0;max-height:none;width
 .feedback-toast{position:fixed;z-index:110;left:50%;bottom:165px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);padding:12px 17px;border-radius:12px;background:#203e2f;color:white;font-size:14px;line-height:1.5;box-shadow:0 4px 18px #183d2d30;pointer-events:none;text-align:center}
 .feedback-toast[hidden]{display:none}
 @media(max-width:767px){.opinet-card.faq-shortcut-highlight,#dockReport.faq-shortcut-highlight{outline:2px solid #d4b74c;outline-offset:-2px}}
+
+/* Closed navigation must never participate in hit testing or keyboard focus. */
+#topMenu[hidden],#drawerBackdrop[hidden]{display:none!important;visibility:hidden;pointer-events:none}

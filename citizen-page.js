@@ -56,10 +56,11 @@ window.createCitizenPage=function(bridge){
  function hideFeedbackToast(){clearTimeout(feedbackToastTimer);$('feedbackToast').hidden=true;}
  function showFeedbackToast(){hideFeedbackToast();$('feedbackToast').textContent='주유소를 먼저 선택해주세요.';$('feedbackToast').hidden=false;feedbackToastTimer=setTimeout(hideFeedbackToast,4000);}
  function openReport(kind='experience'){
-  kind=kind==='information'?'information':'experience';if(busy)return;
+  kind=kind==='information'?'information':'experience';if(busy||informationNavigation?.locked())return;
   if(kind==='experience'&&!selected){pendingOpen=kind;bridge.focusMap();$('searchStatus').textContent='제보할 주유소를 먼저 선택해 주세요.';return;}
   noticeTarget=kind;message('');
   if(kind==='information'){
+   bridge.closeMenu?.();informationPicking=false;
    const id=selected?.id??null;
    if(informationStationId!==id){
     const draft=pendingInformation||informationDrafts.get(id);pendingInformation=null;informationStationId=id;informationGroup=null;informationItem=null;
@@ -71,6 +72,7 @@ window.createCitizenPage=function(bridge){
    $('informationStationAddress').textContent=selected?.address||'';
    resetInformationReview();updateSuggestionCount();updateInformationReviewButton();
    if($('citizenReportDialog').open)$('citizenReportDialog').close();if(!$('informationReportDialog').open)$('informationReportDialog').showModal();
+   informationNavigation?.push(informationSnapshot());
   }else{
    $('reportStationName').textContent=selected.name;renderOwnership();if($('informationReportDialog').open)$('informationReportDialog').close();if(!$('citizenReportDialog').open)$('citizenReportDialog').showModal();
   }
@@ -90,19 +92,37 @@ window.createCitizenPage=function(bridge){
  $('routeDialogClose').onclick=()=>$('stationRouteDialog').close();
  $('reportRecentMore').onclick=()=>more('station');$('reportRecentCollapse').onclick=()=>collapse('station');
  $('feedbackYes').onclick=()=>report('received');$('feedbackNo').onclick=()=>report('not_received');$('reportDialogClose').onclick=()=>{if(!busy)$('citizenReportDialog').close();};$('citizenReportDialog').addEventListener('cancel',e=>{if(busy)e.preventDefault();});$('allMore').onclick=()=>more('all');$('allCollapse').onclick=()=>collapse('all');$('allRefresh').onclick=refresh;const globalReport=$('openReport');if(globalReport)globalReport.onclick=openReport;$('floatingReport').onclick=()=>{if(busy)return;if(!selected){pendingOpen='experience';showFeedbackToast();return;}openReport();};$('dockReport').onclick=e=>{e.preventDefault();openInformation();};
- $('informationClose').onclick=()=>{if(!busy){saveInformationDraft();$('informationReportDialog').close();}};$('informationReportDialog').addEventListener('cancel',e=>{if(busy)e.preventDefault();});$('suggestionMessage').oninput=updateSuggestionCount;
+ $('informationClose').onclick=()=>{if(!busy){saveInformationDraft();$('informationReportDialog').close();informationNavigation?.close();}};$('informationReportDialog').addEventListener('cancel',e=>{if(busy)e.preventDefault();});$('suggestionMessage').oninput=()=>{updateSuggestionCount();informationNavigation?.replace(informationSnapshot());};
  const informationGroups={cashback:[['cashback_received','캐시백 받았어요'],['cashback_not_received','캐시백 못 받았어요'],['official_mismatch','공식 앱 정보와 달라요']],location:[['location','지도 위치가 달라요'],['address','주소가 달라요']],other:[['carwash','세차장 정보 수정'],['brand_name','주유소 상호 변경'],['brand_change','주유소 브랜드 변경'],['closed_moved','폐업·이전 신고'],['other','기타 정보 오류']]};
  let informationGroup=null,informationItem=null,informationConfirmed=false,experienceChoice=null,informationStationId=null,reviewStationId=null,pendingInformation=null;const informationDrafts=new Map();
+ let informationPicking=false;
+ const informationSnapshot=()=>({group:informationGroup,item:informationItem,confirmed:informationConfirmed,picking:informationPicking});
+ const informationNavigation=window.createInformationHistory?.({
+  restore(snapshot){
+   if(busy)return;
+   bridge.closeMenu?.();pendingOpen=snapshot.picking?'information':null;informationPicking=!!snapshot.picking;
+   if(informationPicking){if($('informationReportDialog').open)$('informationReportDialog').close();bridge.focusMap();return;}
+   if(snapshot.group)chooseInformationGroup(snapshot.group);
+   else{informationGroup=null;informationItem=null;resetInformationReview();$('informationOptions').innerHTML='';Object.keys(informationGroups).forEach(group=>$('informationEdit').querySelector('[data-category="'+group+'"]').setAttribute('aria-pressed','false'));}
+   informationItem=snapshot.item;
+   if(informationItem){const input=$('informationOptions').querySelector('[data-information-item="'+informationItem+'"]');if(input)input.checked=true;}
+   updateInformationReviewButton();
+   if(snapshot.confirmed)$('informationReview').onclick();else resetInformationReview();
+   if(!$('informationReportDialog').open)$('informationReportDialog').showModal();
+  },
+  leave(){saveInformationDraft();pendingOpen=null;pendingInformation=null;informationPicking=false;if($('informationReportDialog').open)$('informationReportDialog').close();}
+ });
+ $('informationReportDialog').addEventListener('close',()=>{if(!$('informationReportDialog').open&&!informationPicking){saveInformationDraft();informationNavigation?.close();}});
  function renderExperienceChoice(){$('feedbackYes').setAttribute('aria-pressed',String(experienceChoice==='received'));$('feedbackNo').setAttribute('aria-pressed',String(experienceChoice==='not_received'));}
  function updateInformationReviewButton(){const other=informationGroup==='other';$('informationStationCard').hidden=other||!selected;$('informationReviewStation').hidden=other;$('informationReportDialog').classList.toggle('other-information',other);$('informationStationName').hidden=false;const needsStation=!selected&&['cashback','location'].includes(informationGroup);$('informationPickStation').hidden=!needsStation;if(!needsStation)$('informationPickStation').classList.remove('selection-attention');$('informationReview').disabled=!informationItem||needsStation;$('informationSubmit').disabled=!$('suggestionMessage').value.trim();}
  function resetInformationReview(){informationConfirmed=false;$('informationEdit').hidden=false;$('informationConfirm').hidden=true;}
- function chooseInformationGroup(group){if(busy||!Object.hasOwn(informationGroups,group))return;informationGroup=group;informationItem=null;resetInformationReview();Object.keys(informationGroups).forEach(name=>$('informationEdit').querySelector('[data-category="'+name+'"]').setAttribute('aria-pressed',String(name===group)));$('informationOptions').innerHTML=informationGroups[group].map(([value,label])=>'<label class="information-option"><input type="radio" name="informationItem" value="'+value+'" data-information-item="'+value+'"><span>'+label+'</span></label>').join('');informationGroups[group].forEach(([value])=>{$('informationOptions').querySelector('[data-information-item="'+value+'"]').onchange=()=>{informationItem=value;informationConfirmed=false;updateInformationReviewButton();};});updateInformationReviewButton();if(!selected&&group!=='other'){const prompt=$('informationPickStation');prompt.classList.remove('selection-attention');void prompt.offsetWidth;prompt.classList.add('selection-attention');}}
+ function chooseInformationGroup(group){if(busy||!Object.hasOwn(informationGroups,group))return;informationGroup=group;informationItem=null;resetInformationReview();Object.keys(informationGroups).forEach(name=>$('informationEdit').querySelector('[data-category="'+name+'"]').setAttribute('aria-pressed',String(name===group)));$('informationOptions').innerHTML=informationGroups[group].map(([value,label])=>'<label class="information-option"><input type="radio" name="informationItem" value="'+value+'" data-information-item="'+value+'"><span>'+label+'</span></label>').join('');informationGroups[group].forEach(([value])=>{$('informationOptions').querySelector('[data-information-item="'+value+'"]').onchange=()=>{informationItem=value;informationConfirmed=false;updateInformationReviewButton();informationNavigation?.replace(informationSnapshot());};});updateInformationReviewButton();if(!selected&&group!=='other'){const prompt=$('informationPickStation');prompt.classList.remove('selection-attention');void prompt.offsetWidth;prompt.classList.add('selection-attention');}}
  function informationLabel(){return (informationGroups[informationGroup]||[]).find(([value])=>value===informationItem)?.[1];}
- Object.keys(informationGroups).forEach(group=>$('informationEdit').querySelector('[data-category="'+group+'"]').onclick=()=>chooseInformationGroup(group));
- $('informationReview').onclick=()=>{if(busy)return;updateInformationReviewButton();if($('informationReview').disabled)return;informationConfirmed=true;reviewStationId=selected?.id??null;$('informationReviewStation').textContent=selected?selected.name+' · '+(selected.address||''):'기타';$('informationReviewCategory').textContent=informationLabel();$('informationEdit').hidden=true;$('informationConfirm').hidden=false;};
- $('informationBack').onclick=()=>{if(!busy)resetInformationReview()};
+ Object.keys(informationGroups).forEach(group=>$('informationEdit').querySelector('[data-category="'+group+'"]').onclick=()=>{if(busy)return;chooseInformationGroup(group);informationNavigation?.push(informationSnapshot());});
+ $('informationReview').onclick=()=>{if(busy)return;updateInformationReviewButton();if($('informationReview').disabled)return;informationConfirmed=true;reviewStationId=selected?.id??null;$('informationReviewStation').textContent=selected?selected.name+' · '+(selected.address||''):'기타';$('informationReviewCategory').textContent=informationLabel();$('informationEdit').hidden=true;$('informationConfirm').hidden=false;informationNavigation?.push(informationSnapshot());};
+ $('informationBack').onclick=()=>{if(!busy){if(informationNavigation?.active())informationNavigation.back();else resetInformationReview();}};
  $('informationPickStation').onclick=()=>{
-  if(busy)return;pendingInformation={group:informationGroup,item:informationItem,description:$('suggestionMessage').value};saveInformationDraft();pendingOpen='information';$('informationReportDialog').close();bridge.focusMap();$('searchStatus').textContent='의견을 보낼 주유소를 먼저 선택해 주세요.';
+  if(busy)return;pendingInformation={group:informationGroup,item:informationItem,description:$('suggestionMessage').value};saveInformationDraft();pendingOpen='information';informationPicking=true;informationNavigation?.push(informationSnapshot());$('informationReportDialog').close();bridge.focusMap();$('searchStatus').textContent='의견을 보낼 주유소를 먼저 선택해 주세요.';
  };
  $('suggestionForm').onsubmit=async e=>{
   e.preventDefault();noticeTarget='information';const id=selected?.id??null;
@@ -113,7 +133,7 @@ window.createCitizenPage=function(bridge){
   if(!description){message('상세 내용을 입력해 주세요.');return;}
   if(!informationConfirmed||reviewStationId!==id){resetInformationReview();$('informationReview').onclick();return;}
   const result=await submit('suggestions',{stationId:id,category:informationGroup,item:informationItem,message:description});
-  if(result){informationDrafts.delete(id);$('suggestionMessage').value='';informationItem=null;updateSuggestionCount();resetInformationReview();if(informationGroup)chooseInformationGroup(informationGroup);message('의견을 비공개로 접수했어요. 관리자 검토 전 원본 정보는 바뀌지 않아요.');}
+  if(result){informationDrafts.delete(id);$('suggestionMessage').value='';informationItem=null;updateSuggestionCount();resetInformationReview();if(informationGroup)chooseInformationGroup(informationGroup);informationNavigation?.replace(informationSnapshot());message('의견을 비공개로 접수했어요. 관리자 검토 전 원본 정보는 바뀌지 않아요.');}
  };
  $('checkedDate').textContent='최종 확인일: '+cfg.checkedDate;
  Citizen.config().catch(()=>{});
@@ -130,5 +150,5 @@ window.createCitizenPage=function(bridge){
   $('stationPanel').hidden=true;
   return true;
  }
- return {renderStation,refresh,openReport,resetForHome,close(){++version;selected=null;stationRows=[];$('stationPanel').hidden=true;},isSelected:()=>!!selected};
+ return {renderStation,refresh,openReport,resetForHome,finishInformationBeforeHome(done){if(!informationNavigation?.active())return false;if(!busy)informationNavigation.close(done);return true;},informationHistoryActive:()=>informationNavigation?.active()||false,close(){++version;selected=null;stationRows=[];$('stationPanel').hidden=true;},isSelected:()=>!!selected};
 };
