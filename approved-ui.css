@@ -235,3 +235,6 @@ body.map-fullscreen #map{flex:1 1 0%;height:0;min-height:0;max-height:none;width
 
 /* Closed navigation must never participate in hit testing or keyboard focus. */
 #topMenu[hidden],#drawerBackdrop[hidden]{display:none!important;visibility:hidden;pointer-events:none}
+
+/* Only the SDK map surface owns pan/pinch; page zoom remains available elsewhere. */
+#map{touch-action:none}
