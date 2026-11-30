@@ -16,7 +16,7 @@ for(const file of manuscripts){const target=path.join(output,'content',file);fs.
 const manifest=[];
 function walk(directory){for(const entry of fs.readdirSync(directory,{withFileTypes:true})){const file=path.join(directory,entry.name);if(entry.isDirectory())walk(file);else manifest.push({path:path.relative(output,file).replaceAll('\\','/'),sha256:crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex')});}}
 walk(output);
-if(manifest.some(row=>/^(?:functions|workers|scripts|tests|docs|content|migrations|\.git|\.local-backups|\.wrangler)(?:\/|$)/.test(row.path)))throw Error('Private input escaped static allowlist');
+if(manifest.some(row=>/^(?:functions|workers|scripts|tests|docs|migrations|\.git|\.local-backups|\.wrangler)(?:\/|$)/.test(row.path)||(row.path.startsWith('content/')&&!manuscripts.includes(row.path.slice(8)))))throw Error('Private input escaped static allowlist');
 const records=path.join(root,'.local-backups/ops-production-activation');fs.mkdirSync(records,{recursive:true});
 const stamp=new Date().toISOString().replace(/[:.]/g,'-');
 fs.writeFileSync(path.join(records,'static-manifest-'+stamp+'.json'),JSON.stringify({output:'.pages-dist',functions:'project-root/functions',files:manifest,deployed:false},null,2));
