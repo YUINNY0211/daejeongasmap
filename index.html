@@ -28,11 +28,19 @@ main{padding-top:13px}.card{background:white;border:1px solid #e5f0e9;border-rad
 .hero:after{content:"";position:absolute;inset:auto -5% -40px;height:92px;background:#a9e7b4;border-radius:50% 52% 0 0;transform:rotate(-2deg);opacity:.52;z-index:0;pointer-events:none}
 .hero-row{min-height:190px;gap:24px}.hero-brand{max-width:60%;gap:12px}.brand-mark{width:46px;height:46px;background:#fff;box-shadow:0 4px 14px #167c4510;border-radius:14px}.brand-mark svg{width:31px;height:31px}.hero-title{font-size:clamp(23px,2.65vw,30px);line-height:1.17;letter-spacing:-.7px}.hero-sub{font-size:12px;line-height:1.5;margin-top:9px;color:#446354;max-width:320px}
 .hero-visual{position:absolute;z-index:1;right:max(45px,calc((100vw - 980px)/2 + 45px));bottom:-24px;width:min(47vw,470px);height:252px;pointer-events:none}.hero-visual img{display:block;width:100%;height:100%;object-fit:contain}.menu-toggle{align-self:flex-start;margin-top:23px;flex:none;box-shadow:0 3px 12px #17653c0a}
-.faq-item{border:1px solid #dcebe2;border-radius:11px;background:#fff;margin:0 0 8px;overflow:hidden}.faq-item:last-child{margin-bottom:0}.faq-item summary{display:flex;align-items:flex-start;gap:10px;padding:12px;list-style:none;color:#1b4d34;font-size:12px;font-weight:750;line-height:1.6;cursor:pointer}.faq-item summary::-webkit-details-marker{display:none}.faq-item summary:after{content:"+";font-size:18px;font-weight:500;line-height:1.1;margin-left:auto;flex:none;color:#087f53}.faq-item[open] summary{background:#eff8f2}.faq-item[open] summary:after{content:"−"}.faq-item summary:focus-visible{outline:2px solid #087f53;outline-offset:-3px}.faq-answer{padding:11px 12px 13px;border-top:1px solid #e4eee7;color:#4a5e51;font-size:12px;line-height:1.8;overflow-wrap:anywhere}.faq-track{align-items:flex-start}.faq-track .swipe-slide{min-height:0}
+.faq-item{border:1px solid #dcebe2;border-radius:11px;background:#fff;margin:0 0 8px;overflow:hidden}.faq-item:last-child{margin-bottom:0}.faq-item summary{display:flex;align-items:flex-start;gap:10px;padding:12px;list-style:none;color:#1b4d34;font-size:12px;font-weight:750;line-height:1.6;cursor:pointer}.faq-item summary::-webkit-details-marker{display:none}.faq-item summary:after{content:"+";font-size:18px;font-weight:500;line-height:1.1;margin-left:auto;flex:none;color:#087f53}.faq-item[open] summary{background:#eff8f2}.faq-item[open] summary:after{content:"−"}.faq-item summary:focus-visible{outline:2px solid #087f53;outline-offset:-3px}.faq-answer{padding:11px 12px 13px;border-top:1px solid #e4eee7;color:#4a5e51;font-size:12px;line-height:1.8;overflow-wrap:anywhere}.faq-track{align-items:flex-start;overflow-y:hidden}.faq-track .swipe-slide{min-height:0}
 @media(max-width:767px){.hero{min-height:232px}.hero-row{min-height:232px;align-items:flex-start;padding-top:20px;gap:8px}.hero-brand{max-width:calc(100% - 42px);gap:9px}.brand-mark{width:38px;height:38px;border-radius:12px;margin-top:2px}.brand-mark svg{width:27px;height:27px}.hero-title{font-size:22px;line-height:1.15;letter-spacing:-.6px}.hero-sub{font-size:11px;margin-top:7px;max-width:270px}.hero-visual{width:270px;height:180px;right:12px;bottom:-27px}.menu-toggle{margin-top:1px;padding:8px 9px}.hero:after{bottom:-40px;height:87px}}
 @media(max-width:360px){.hero-title{font-size:20px}.hero-sub{max-width:220px;font-size:10px}.hero-visual{width:250px;right:0}.faq-item summary{padding:10px;font-size:11px}.faq-answer{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.faq-track{scroll-behavior:auto}}
 
+
+/* Main FAQ: stable collapsed-page maximum; expanded answers scroll within each page. */
+#modal:has(.faq-track) .modal-inner{display:flex;flex-direction:column;overflow:hidden}
+#modal:has(.faq-track) .modal-head{flex-shrink:0}
+#modal:has(.faq-track) #modalContent{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+#modal:has(.faq-track) .faq-track{flex:0 1 auto;min-height:0}
+#modal:has(.faq-track) .swipe-nav{flex-shrink:0}
+#modal:has(.faq-track) .faq-track .swipe-slide{height:100%;overflow-y:auto}
 </style>
 <link rel="stylesheet" href="/citizen-ui.css?v=4fcbb187c49b"><link rel="stylesheet" href="/approved-ui.css?v=d45f4c3fd332">
 <link rel="manifest" href="/manifest.webmanifest?v=094002b9ee43">
@@ -49,11 +57,11 @@ main{padding-top:13px}.card{background:white;border:1px solid #e5f0e9;border-rad
 <link rel="stylesheet" href="/assets/ui-test.css?v=ba1f1303aa0e">
 <script defer src="/assets/feedback-position.js?v=bd29c28c085f"></script>
 <script defer src="/assets/install-guide.js?v=cdf7d6143cbe"></script>
-<link rel="stylesheet" href="/assets/open-ui.css?v=be34c1e306ef">
+<link rel="stylesheet" href="/assets/open-ui.css?v=ea3767afd906">
 <script defer src="/assets/faq-return.js?v=1b48a4d060d1"></script>
 <script defer src="/assets/contact-return.js?v=5cda91123021"></script>
 <link rel="stylesheet" href="/assets/station-labels.css?v=1fcacb40c853"><script defer src="/assets/station-labels.js?v=03f931a98978"></script>
-<link rel="stylesheet" href="/assets/cashback-guide.css?v=6"><link rel="stylesheet" href="/assets/resource-popups.css?v=1"><link rel="stylesheet" href="/assets/feedback-lookup.css?v=e401d790f17d"><link rel="stylesheet" href="/assets/current-location.css?v=e7d91fd0d399"><link rel="stylesheet" href="/assets/press-feedback.css?v=9198b24c70d5">
+<link rel="stylesheet" href="/assets/cashback-guide.css?v=6"><link rel="stylesheet" href="/assets/resource-popups.css?v=9aab2985bbba"><link rel="stylesheet" href="/assets/feedback-lookup.css?v=e401d790f17d"><link rel="stylesheet" href="/assets/current-location.css?v=e7d91fd0d399"><link rel="stylesheet" href="/assets/press-feedback.css?v=9198b24c70d5">
 <script type="module" src="/assets/metrics-client.js?v=073e6008810f"></script><link rel="stylesheet" href="/assets/notice-tabs.css"><script type="module">import {initNoticeTabs} from "/assets/notice-tabs.js";window.GasNoticeTabs=initNoticeTabs;</script><link rel="stylesheet" data-fuel-calculator-asset href="/assets/fuel-calculator.css"><script type="module" data-fuel-calculator-asset src="/assets/fuel-calculator.js"></script><link rel="stylesheet" href="/assets/control-theme.css"><link rel="stylesheet" href="/assets/map-fuel.css?v=138e6ea38329"></head>
 <body>
 
@@ -77,7 +85,7 @@ main{padding-top:13px}.card{background:white;border:1px solid #e5f0e9;border-rad
 <div id="modal" class="modal" hidden><section class="modal-inner" role="dialog" aria-modal="true"><div class="modal-head"><h2 id="modalTitle"></h2><button id="modalClose" class="modal-close" aria-label="닫기">×</button></div><div id="modalContent" class="modal-content"></div></section></div>
 <nav class="dock" aria-label="하단 메뉴"><a class="active" href="#search-section"><span class="home-menu-icon home-icon-map" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zm6-2v16m6-14v16"/></svg></span><span class="dock-label">지도</span></a><a href="#map-section" id="dockReport"><span class="home-menu-icon home-icon-report" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4H4v17h16v-8M9 15l1-5L19 1l4 4-9 9zM17 3l4 4"/></svg></span><span class="dock-label">의견 보내기</span></a><button id="dockMenu"><span class="home-menu-icon home-icon-menu" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 17h10"/></svg></span><span class="dock-label">전체 메뉴</span></button></nav>
 <button class="floating-report" id="floatingReport" type="button" aria-label="캐시백 피드백"><svg class="feedback-bubble-shape" viewBox="0 0 112 68" aria-hidden="true" focusable="false"><path d="M28 3h56a25 25 0 0 1 25 25v2a25 25 0 0 1-25 25h-8L61 65l2-10H28A25 25 0 0 1 3 30v-2A25 25 0 0 1 28 3Z"/></svg><svg class="feedback-thumb" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10h4v12H2zM8 10l4-8c.4-1 2-.5 2 1v5h6c2 0 2.5 1.4 2 3l-2 9c-.2 1-1 2-2 2H8z"/></svg><span>캐시백<br>피드백</span></button><div id="feedbackToast" class="feedback-toast" role="status" aria-live="polite" aria-atomic="true" hidden></div><dialog id="stationRouteDialog" class="report-dialog" aria-labelledby="routeStationName"><div class="dialog-head"><h2 id="routeStationName"></h2><button id="routeDialogClose" class="icon-button" aria-label="길찾기 선택 닫기">×</button></div><p class="route-question">어떤 내비게이션으로 이동할까요?</p><div id="routeChoices" class="routes" role="group" aria-label="지도 앱 선택"></div><label class="route-remember"><input id="routeRemember" type="checkbox"> <span><b>다음부터 선택한 지도 앱으로 바로 열기</b><small>이 브라우저에서 다음 길찾기에도 사용</small></span></label><button type="button" class="route-forget" id="routeForget" hidden>저장된 선택 해제</button><p id="routePreferenceNotice" class="status" aria-live="polite"></p><button id="routeExecute" class="route-execute" type="button" disabled>길찾기</button></dialog><dialog id="citizenReportDialog" class="report-dialog" aria-labelledby="reportTitle"><div class="dialog-head"><h2 id="reportTitle">우리 동네 주유소 정보, 함께 채워요! 🌱</h2><button id="reportDialogClose" class="icon-button" aria-label="캐시백 경험 공유 닫기">×</button></div><p id="reportStationName"></p><div class="report-share-heading"><h3>캐시백 경험 공유</h3><span>실시간</span></div><div class="feedback-actions" id="reportChoices"><button data-write class="yes" id="feedbackYes" type="button">❤️ 받았어요</button><button data-write class="no" id="feedbackNo" type="button">💔 못 받았어요</button></div><div id="turnstileMount"></div><p id="reportNotice" class="status" aria-live="polite"></p><div id="myReports"></div><section class="report-recent"><div class="report-recent-heading"><h3>최근 시민 캐시백 경험</h3><span>등록 시각</span></div><div id="reportRecentFeedback" aria-live="polite"></div><div class="station-experience-pagination"><button type="button" class="more" id="reportRecentMore" hidden>더 보기 +5</button><button type="button" class="more" id="reportRecentCollapse" hidden>접기 ⌃</button></div></section></dialog><dialog id="informationReportDialog" class="report-dialog information-dialog" aria-labelledby="informationTitle"><div class="information-intro"><div class="dialog-head"><span class="information-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v14H9l-6 4zM8 8c2-3 4 0 4 0s2-3 4 0c2 3-4 6-4 6s-6-3-4-6Z"/></svg></span><div><h2 id="informationTitle">주유소 정보 의견 보내기</h2><p>우리 동네 주유소 정보를 함께 채워요 🌱</p></div><button id="informationClose" class="icon-button" aria-label="주유소 정보 의견 보내기 닫기">×</button></div><div id="informationStationCard" class="information-station"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22V3h11v19M2 22h15M4 11h11m0-6 5 4v9c0 3-3 3-3 0v-6h-2"/></svg></span><div><b id="informationStationName"></b><p id="informationStationAddress"></p></div></div></div><form id="suggestionForm"><div id="informationEdit"><p class="helper">주유소 정보가 실제와 다르다면 알려주세요.</p><h3>어떤 의견을 보내주시겠어요?</h3><div class="information-categories" role="group" aria-label="의견 분류"><button type="button" data-category="cashback" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V4h14v4M3 8h17v13H3zM20 13h-6v5h6"/></svg><span>캐시백</span></button><button type="button" data-category="location" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>위치·주소</span></button><button type="button" data-category="other" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v14H9l-6 4zM8 8c2-3 4 0 4 0s2-3 4 0c2 3-4 6-4 6s-6-3-4-6Z"/></svg><span>기타</span></button></div><button id="informationPickStation" class="information-review" type="button" hidden>의견을 보낼 주유소를 먼저 선택해 주세요.</button><fieldset id="informationDetails"><legend>해당하는 항목을 선택해 주세요</legend><div id="informationOptions"></div></fieldset><button id="informationReview" class="information-review" type="button" disabled>의견 내용 확인 <span aria-hidden="true">→</span></button></div><section id="informationConfirm" hidden aria-labelledby="informationConfirmTitle"><h3 id="informationConfirmTitle">의견 내용 확인</h3><p id="informationReviewStation"></p><p id="informationReviewCategory"></p><p class="helper" id="suggestionPrivacy">개인정보를 입력하지 마세요. 정보 수정 제보는 관리자 검토 후 반영하며 원본 데이터는 자동으로 변경하지 않습니다.</p><textarea aria-label="의견 내용" id="suggestionMessage" aria-describedby="suggestionPrivacy" placeholder="변경된 정보를 입력해 주세요."></textarea><button id="informationBack" class="more" type="button">수정하기</button><button id="informationSubmit" data-write class="information-review" type="submit">의견 보내기</button></section></form><div id="informationTurnstile"></div><p id="informationNotice" class="status" aria-live="polite"></p></dialog>
-<script src="/assets/map-fuel.js?v=fbadf214bad5"></script><script src="/ui-config.js?v=0e42a2488e79"></script><script src="/fuel-data.js"></script><script src="/citizen-client.js"></script><script src="/assets/ui-preview-sandbox.js?v=a31fd2fe15a5"></script><script src="/assets/current-location.js?v=c06589a28835"></script><script src="/assets/feedback-lookup.js?v=14e1daa4cb52"></script><script src="/assets/information-history.js?v=e21a96777900"></script><script src="/citizen-page.js?v=e288cdb439f7"></script><script src="/assets/map-gestures.js?v=a7fd7884ce8c"></script><script src="/pin-visibility.js?v=5bcb70423856"></script>
+<script src="/assets/map-fuel.js?v=b07922693fb3"></script><script src="/ui-config.js?v=0e42a2488e79"></script><script src="/fuel-data.js"></script><script src="/citizen-client.js?v=a6c450ad9883"></script><script src="/assets/ui-preview-sandbox.js?v=a31fd2fe15a5"></script><script src="/assets/current-location.js?v=c06589a28835"></script><script src="/assets/feedback-lookup.js?v=02970528e26d"></script><script src="/assets/information-history.js?v=e21a96777900"></script><script src="/citizen-page.js?v=35625facf4c1"></script><script src="/assets/map-gestures.js?v=a7fd7884ce8c"></script><script src="/pin-visibility.js?v=5bcb70423856"></script>
 <script>
 (function(){
 'use strict';
@@ -92,9 +100,11 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 const norm=s=>String(s||'').normalize('NFKC').toLowerCase().replace(/[\s㈜()（）]/g,'').replace(/주식회사/g,'');const phoneUri=v=>String(v||'').replace(/[^0-9]/g,'');
 function withinOne(a,b){if(Math.abs(a.length-b.length)>1)return false;let i=0,j=0,n=0;while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++;continue}if(++n>1)return false;if(a.length>b.length)i++;else if(b.length>a.length)j++;else{i++;j++}}return n+(a.length-i)+(b.length-j)<=1}
 function fuzzy(value,q){const v=norm(value);if(v.includes(q))return true;if(q.length<3)return false;for(let i=0;i<v.length;i++)for(let z=Math.max(1,q.length-1);z<=q.length+1&&i+z<=v.length;z++)if(withinOne(q,v.slice(i,i+z)))return true;return false}
-function stat(d){return window.GasMapFuel.filter(stations,{district:d,cashback:onlyCashback,query:$('searchInput').value}).length}
+let locationSearchQuery=null;
+function mapSearchQuery(){const q=$('searchInput').value.trim();if(!q||locationSearchQuery===q)return '';return window.GasMapFuel.filter(stations,{fuel:null,cashback:false,query:q}).length?q:'';}
+function stat(d){return window.GasMapFuel.filter(stations,{district:d,cashback:onlyCashback,query:mapSearchQuery()}).length}
 let feedbackLookup=null,currentLocation=null,gpsFocusActive=false;
-function filtered(){return window.GasMapFuel.filter(stations,{district:selectedDistrict,cashback:onlyCashback,query:$('searchInput').value})}
+function filtered(){return window.GasMapFuel.filter(stations,{district:selectedDistrict,cashback:onlyCashback,query:mapSearchQuery()})}
 function findSuggestions(q){if(!q)return[];const n=norm(q);return window.GasMapFuel.filter(stations,{district:selectedDistrict,cashback:onlyCashback,query:q}).sort((a,b)=>Number(norm(b.name).includes(n))-Number(norm(a.name).includes(n)))}
 function badge(s){return s.cashback===true?'<span class="badge yes">🟢 캐시백 가능</span>':'<span class="badge no">● 캐시백 미확인</span>'}
 function clearPin(){cancelSearch();searchedAddress='';if(addressMarker){addressMarker.setMap(null);addressMarker=null}}
@@ -126,6 +136,7 @@ function autoSuggest(){
   const key=norm(q);
   autoQuery=q;
   autoPlaces=[];
+  if(getSuggestions().length){renderSuggestions();return;}
 
   if(key.length<2){
     renderSuggestions();
@@ -364,12 +375,14 @@ function addressCandidates(q){return [...new Set(/^(대전|대전광역시)(\s|$
 function knownJunction(q){const name=norm(q).replace(/^대전(?:광역시)?/,'').replace(/^(유성구|서구)/,'').replace(/4거리|사거리|네거리|교차로/g,'교차로');return {'유성교차로':{label:'유성네거리 일원',address:'대전광역시 유성구 봉명동 1016-1'},'도마교차로':{label:'도마네거리 일원',address:'대전광역시 서구 도마동 142-37'},'내동교차로':{label:'내동네거리 일원 (타슈 대여소 주소 기준)',address:'대전광역시 서구 동서대로 1040'}}[name]||null}
 function geocodeOne(service,q){return new Promise(resolve=>{let done=false;const finish=v=>{if(done)return;done=true;clearTimeout(timer);resolve(v)},timer=setTimeout(()=>finish(null),4500);try{service.geocode({query:q},(status,r)=>{const i=r&&r.v2&&r.v2.addresses&&r.v2.addresses[0];if(!i)return finish(null);const lat=Number(i.y),lng=Number(i.x);finish(Number.isFinite(lat)&&Number.isFinite(lng)&&lat>=33&&lat<=39&&lng>=124&&lng<=132?{lat,lng,label:i.roadAddress||i.jibunAddress||q}:null)})}catch(e){finish(null)}})}
 function moveToSearchHit(hit){
+  cancelAuto();locationSearchQuery=$('searchInput').value.trim();$('searchInput').blur();
   enterMapFullscreen();
   const focusVersion=++mapFocusVersion;
   pinVisibility?.cancel();
   if(!map){$('searchStatus').textContent='네이버 지도 연결이 필요합니다.';return}
   clearPin();selectedStation=null;showMore=false;searchedAddress=hit.label;
   const pos=new naver.maps.LatLng(hit.lat,hit.lng);
+  resizeMap();
   map.setCenter(pos);map.setZoom(mobile()?16:17);
   addressMarker=new naver.maps.Marker({position:pos,map:map,title:hit.label,icon:{content:'<div class="search-pin">📍</div>',anchor:new naver.maps.Point(14,28)}});
   naver.maps.Event.addListener(addressMarker,'click',()=>{$('searchStatus').textContent='검색한 위치: '+hit.label});
@@ -382,10 +395,12 @@ function showPlaceResults(items){
   box.innerHTML='<div class="status">네이버 장소 검색 결과 · 위치를 선택해 주세요.</div>'+items.map((p,i)=>'<button type="button" data-place="'+i+'"><span><b>'+esc(p.label)+'</b><br><small>'+esc(p.address)+'</small></span></button>').join('');
   box.querySelectorAll('[data-place]').forEach(b=>{b.onmousedown=e=>e.preventDefault();b.onclick=()=>moveToSearchHit(items[Number(b.dataset.place)])});
 }
+function primaryPlace(items,q){const key=norm(q);return items.length===1?items[0]:items.find(p=>norm(String(p.label||p.title||'').replace(/\([^)]*\)/g,''))===key)||null;}
 async function searchAddress(){cancelAuto();
   const q=$('searchInput').value.trim();if(!q)return;
   cancelSearch();const version=searchVersion;
   if(!map){$('searchStatus').textContent='네이버 지도 연결이 필요합니다.';return}
+  locationSearchQuery=q;renderAll();
   $('searchStatus').textContent='주소·교차로 위치를 찾고 있어요…';$('suggestions').hidden=true;
   const service=window.naver&&naver.maps&&naver.maps.Service;
   // Geocoding is for addresses; POI/intersection names must also use place search.
@@ -405,7 +420,7 @@ async function searchAddress(){cancelAuto();
     if(!response.ok){const error=await response.json().catch(()=>({}));throw Error(error.error||'장소 검색 서버에 연결되지 않았습니다.')}
     const data=await response.json();if(version!==searchVersion)return;
     const items=(Array.isArray(data.items)?data.items:[]).filter(p=>Number.isFinite(p.lat)&&Number.isFinite(p.lng)&&p.lat>=33&&p.lat<=39&&p.lng>=124&&p.lng<=132);
-    if(items.length===1){moveToSearchHit(items[0]);return}
+    const primary=primaryPlace(items,q);if(primary){moveToSearchHit(primary);return}
     if(items.length){showPlaceResults(items);$('searchStatus').textContent='검색 결과 '+items.length+'곳 · 위치를 선택해 주세요.';return}
     // A valid address can lack a typical road/lot-number suffix.
     if(!isAddress&&!isJunction&&service&&service.geocode){for(const candidate of addressCandidates(q)){geocodeHit=await geocodeOne(service,candidate);if(version!==searchVersion)return;if(geocodeHit)break}}
@@ -433,11 +448,27 @@ function setupModalSwipe(box){
   const dots=nav.querySelectorAll('.swipe-dot'),prev=nav.querySelector('[data-prev]'),next=nav.querySelector('[data-next]');
   const cur=()=>Math.min(slides.length-1,Math.max(0,Math.round(track.scrollLeft/Math.max(1,track.clientWidth))));
   const go=i=>track.scrollTo({left:i*track.clientWidth,behavior:'smooth'});
-  const sync=()=>{const i=cur();dots.forEach((d,idx)=>d.classList.toggle('active',idx===i));prev.disabled=i===0;next.disabled=i===slides.length-1};
+  let measuredWidth=0,closedHeight=0;
+  const resizeFAQ=()=>{
+    if(!track.classList.contains('faq-track')||!track.clientWidth)return;
+    if(measuredWidth!==track.clientWidth){
+      measuredWidth=track.clientWidth;
+      closedHeight=Math.max(...Array.from(slides,slide=>{
+        const copy=slide.cloneNode(true);copy.removeAttribute('id');copy.querySelectorAll('[id]').forEach(node=>node.removeAttribute('id'));
+        copy.querySelectorAll('details').forEach(node=>{node.open=false;node.removeAttribute('name');});
+        Object.assign(copy.style,{position:'absolute',visibility:'hidden',pointerEvents:'none',width:measuredWidth+'px',height:'auto',maxHeight:'none',overflow:'visible',left:'0',top:'0'});
+        copy.setAttribute('aria-hidden','true');copy.inert=true;track.append(copy);const height=copy.getBoundingClientRect().height;copy.remove();return Math.ceil(height);
+      }));
+    }
+    track.style.height=closedHeight+'px';
+  };
+  const sync=()=>{const i=cur();dots.forEach((d,idx)=>d.classList.toggle('active',idx===i));prev.disabled=i===0;next.disabled=i===slides.length-1;resizeFAQ();};
   prev.onclick=()=>go(Math.max(0,cur()-1));
   next.onclick=()=>go(Math.min(slides.length-1,cur()+1));
   dots.forEach(d=>d.onclick=()=>go(Number(d.dataset.idx)));
   track.addEventListener('scroll',sync,{passive:true});
+  box.faqSizeObserver?.disconnect();
+  if(track.classList.contains('faq-track')&&window.ResizeObserver){box.faqSizeObserver=new ResizeObserver(resizeFAQ);box.faqSizeObserver.observe(track);}
   sync();
 }
 
@@ -458,11 +489,9 @@ const faqList=[
 
 function renderFaqMain(){
   const box=$('modalContent');
-  const pages=[faqList.slice(0,4),faqList.slice(4,6),faqList.slice(6,9),faqList.slice(9,12)];
-  const categories=['⛽ 주유소 정보 및 캐시백','💰 유가 정보 및 주유비 계산','📍 지도 및 편의 기능','💬 시민 참여 및 서비스 이용'];
-  box.innerHTML='<p>대전 주유소 지도 이용과 유가 정보, 온통대전 캐시백에 대해 자주 묻는 질문을 안내합니다.</p><div class="swipe-track faq-track">'
+  const pages=[faqList.slice(0,4),faqList.slice(4,8),faqList.slice(8,12)];
+  box.innerHTML='<div class="swipe-track faq-track">'
     +pages.map((page,pageIndex)=>'<div class="swipe-slide">'
-      +'<h3 style="margin-top:0 !important">'+esc(categories[pageIndex])+'</h3>'
       +page.map(item=>'<details class="faq-item" name="gasmap-faq" id="faq-'+parseInt(item.q.slice(1),10)+'">'
         +'<summary>'+esc(item.q)+'</summary>'
         +'<div class="faq-answer">'+item.a+'</div>'
@@ -523,7 +552,7 @@ function openPage(key){
     <p>서비스 이용 과정에서 처리되는 정보와 보호 방법은 <a href="/privacy">개인정보처리방침 ↗</a>에서 확인할 수 있습니다.</p>
   `,
   'guide': `
-    <div class="guide-steps"><section class="guide-step"><span class="guide-step-icon" aria-hidden="true">📍</span><div><h3>1. 주유소 찾기</h3><p>지도에서 원하는 지역의 주유소를 찾아보세요. 지역구 선택으로 범위를 좁힐 수 있어요.</p></div></section><section class="guide-step"><span class="guide-step-icon" aria-hidden="true">⛽</span><div><h3>2. 주유소 정보 확인하기</h3><p>지도 핀을 선택하면 주유소 상세정보와 캐시백 관련 정보를 확인할 수 있어요. 캐시백 적용 여부는 실제 결제 조건에 따라 달라질 수 있으니 참고해 주세요.</p></div></section><section class="guide-step"><span class="guide-step-icon" aria-hidden="true">🧭</span><div><h3>3. 편의 기능 이용하기</h3><p>전화 걸기, 주소 복사, 네이버·카카오·티맵 길찾기 기능을 이용해 보세요.</p></div></section><section class="guide-step"><span class="guide-step-icon" aria-hidden="true">💚</span><div><h3>4. 의견 보내기</h3><p>캐시백 이용 경험이나 잘못된 주유소 정보를 공유해 주세요. 시민들의 제보가 더 정확한 지도를 만드는 데 도움이 됩니다. 제보 시 개인정보는 입력하지 말아 주세요.</p></div></section></div>
+    <div class="guide-steps"><section class="guide-step"><span class="guide-step-icon" aria-hidden="true">📍</span><div><h3>1. 주유소 찾기</h3><p>지역구, 캐시백 적용 여부, 유종별 유가 정보를 활용해 원하는 주유소를 찾아보세요.</p></div></section><section class="guide-step"><span class="guide-step-icon" aria-hidden="true">⛽</span><div><h3>2. 주유소 정보 확인하기</h3><p>지도 핀을 선택하면 주유소 상세정보와 유가, 캐시백 관련 정보를 확인할 수 있어요. 실제 판매가격과 캐시백 적용 여부는 방문 시점에 따라 달라질 수 있으니 참고해 주세요.</p></div></section><section class="guide-step"><span class="guide-step-icon" aria-hidden="true">🧭</span><div><h3>3. 편의 기능 이용하기</h3><p>전화 걸기, 주소 복사, 네이버·카카오·티맵 길찾기 기능을 이용해 보세요. 주유비 계산기로 예상 주유비와 캐시백 혜택도 확인할 수 있어요.</p></div></section><section class="guide-step"><span class="guide-step-icon" aria-hidden="true">💚</span><div><h3>4. 의견 보내기</h3><p>캐시백 이용 경험이나 잘못된 주유소 정보를 공유해 주세요. 시민들의 제보가 더 정확한 지도를 만드는 데 도움이 됩니다. 제보 시 개인정보는 입력하지 말아 주세요.</p></div></section></div>
   `};
 
   box.innerHTML=key==='notice-summary'?document.getElementById('noticeSummaryTemplate').innerHTML:content[key]||'';
@@ -541,6 +570,12 @@ function resizeMap(){
 }
 function initialMapZoom(){const settings=window.GAS_UI.mapInitial||{};const value=mobile()?settings.mobileZoom:settings.desktopZoom;return Number.isFinite(value)&&value>=0&&value<=21?value:(mobile()?11:12);}
 function fitInitialView(){if(!map)return;fitList(filtered());const limit=initialMapZoom();if(map.getZoom()>limit)map.setZoom(limit);}
+function fitFirstView(){
+ fitInitialView(); // Measure the existing device-specific fitted zoom before applying the requested delta.
+ const zoom=map.getZoom();
+ map.setCenter(new naver.maps.LatLng(36.351955207606984,127.37816638310345));
+ map.setZoom(Math.min(21,zoom+(mobile()?2:1)),false);
+}
 let mapLoadFailed=false;
 function mapLoadFailure(){mapLoadFailed=true;$('mapError').classList.add('show');}
 function mapStep(name,action){try{action();}catch(error){console.warn('Map UI initialization: '+name,error);}}
@@ -557,7 +592,7 @@ function initMap(){
  if(typeof window.installStationLabels==='function')installLabels();else window.addEventListener('load',installLabels,{once:true});
  mapStep('selected pin visibility',()=>{pinVisibility=createPinVisibilityController({getMap:()=>map,getCoordinate:()=>!gpsFocusActive&&!feedbackLookup?.isActive()&&selectedStation?new naver.maps.LatLng(selectedStation.lat,selectedStation.lng):null,mapElement:$('mapViewport'),sheetElement:$('stationPanel'),makePoint:(x,y)=>new naver.maps.Point(x,y)});pinVisibility.observe();});
  naver.maps.Event.addListener(map,'dragstart',()=>pinVisibility?.interactionStart());naver.maps.Event.addListener(map,'dragend',()=>pinVisibility?.interactionEnd());
- mapStep('station UI',renderAll);mapStep('initial view',fitInitialView);mapStep('resize',setupMapResize);mapStep('location button',()=>currentLocation?.ready());
+ mapStep('station UI',renderAll);mapStep('initial view',fitFirstView);mapStep('resize',setupMapResize);mapStep('location button',()=>currentLocation?.ready());
 }
 window.navermap_authFailure=mapLoadFailure;
 document.body.appendChild($('topMenu'));function closeDrawer(){$('topMenu').inert=true;$('menuToggle').setAttribute('aria-expanded','false');$('dockMenu').setAttribute('aria-expanded','false');$('topMenu').classList.remove('open');$('topMenu').hidden=true;$('drawerBackdrop').hidden=true}function openDrawer(){$('topMenu').inert=false;$('menuToggle').setAttribute('aria-expanded','true');$('dockMenu').setAttribute('aria-expanded','true');$('topMenu').hidden=false;$('drawerBackdrop').hidden=false;requestAnimationFrame(()=>{if(!$('topMenu').hidden)$('topMenu').classList.add('open');})}$('menuToggle').onclick=openDrawer;$('dockMenu').onclick=openDrawer;$('drawerBackdrop').onclick=closeDrawer;window.addEventListener('pageshow',closeDrawer);window.addEventListener('pagehide',closeDrawer);$('topMenu').addEventListener('click',event=>{if($('topMenu').hidden||$('topMenu').inert){event.preventDefault();event.stopImmediatePropagation();}},true);const guideShortcut=$('topMenu').querySelector('[data-goto-guide]');if(guideShortcut)guideShortcut.onclick=()=>{closeDrawer();$('site-guide').scrollIntoView({behavior:'smooth'});document.querySelectorAll('.guide-link').forEach((x,i)=>{setTimeout(()=>x.classList.add('guide-pulse'),i*100);setTimeout(()=>x.classList.remove('guide-pulse'),2600+i*100)})};
@@ -636,13 +671,13 @@ function returnToHome({fromHistory=false}={}){
 $('mapBack').onclick=returnToHome;$('mapHomeText').onclick=returnToHome;
 // Keep SDK marker/background handlers intact; sheet and dialog clicks are excluded.
 $('map').addEventListener('click',enterMapFullscreen);
-$('searchInput').oninput=()=>{cancelSearch();$('searchStatus').textContent='';renderAll();autoSuggest()};$('searchInput').onfocus=()=>{enterMapFullscreen();renderSuggestions()};$('searchInput').onblur=()=>setTimeout(()=>$('suggestions').hidden=true,150);$('searchInput').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();runSearch()}if(e.key==='Escape')$('suggestions').hidden=true};$('searchGo').onclick=()=>{enterMapFullscreen();runSearch()};
+$('searchInput').oninput=()=>{clearPin();locationSearchQuery=null;$('searchStatus').textContent='';renderAll();autoSuggest()};$('searchInput').onfocus=()=>renderSuggestions();$('searchInput').onblur=()=>setTimeout(()=>$('suggestions').hidden=true,150);$('searchInput').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();runSearch()}if(e.key==='Escape')$('suggestions').hidden=true};$('searchGo').onclick=()=>{enterMapFullscreen();runSearch()};
 let mapResizeObserver=null;function setupMapResize(){if(mapResizeObserver||!window.ResizeObserver)return;let previousWidth=0,previousHeight=0;mapResizeObserver=new ResizeObserver(entries=>{const {width,height}=entries[0].contentRect;if(width===previousWidth&&height===previousHeight)return;previousWidth=width;previousHeight=height;requestAnimationFrame(()=>{if(!map)return;resizeMap();pinVisibility?.request(true);});});mapResizeObserver.observe($('mapViewport'));}
 /* calculator-selection:start */window.addEventListener("gasmap:calculator-pick-station",event=>{feedbackLookup?.reset();window.GasMapFuel.fuel=event.detail.fuel;window.GasMapFuel.filterFuel=event.detail.fuel;for(const b of document.querySelectorAll("#mapFuelOptions [data-fuel]"))b.setAttribute("aria-pressed",String(b.dataset.fuel===event.detail.fuel));enterMapFullscreen();renderAll();window.GasMapFuel.updateComparison();document.getElementById("map-section").scrollIntoView({block:"start"});});/* calculator-selection:end */
 function closeStation({keepView=false}={}){if(keepView||feedbackLookup?.isActive()){++mapFocusVersion;pinVisibility?.cancel();cancelAuto();cancelSearch();selectedStation=null;CitizenPage.close();renderPanel();drawMarkers();return;}const previous=selectedStation;pinVisibility?.cancel();selectedStation=null;CitizenPage.close();$('map-section').classList.remove('has-station');drawMarkers();requestAnimationFrame(()=>{if(map){resizeMap();if(previous)map.setCenter(new naver.maps.LatLng(previous.lat,previous.lng));}});}
 $('map-section').appendChild($('stationPanel'));
-window.CitizenPage=createCitizenPage({esc,badge,closeMenu:closeDrawer,close:closeStation,sheetChanged:()=>{if(map)resizeMap();pinVisibility?.request(true);},focusMap:()=>{enterMapFullscreen();$('searchInput').focus({preventScroll:true});}});
-feedbackLookup=createFeedbackLookup({isStation:id=>stations.some(s=>s.id===id),clearSelection:()=>closeStation({keepView:true}),enterMap:enterMapFullscreen,search:query=>{$('searchInput').value=query;runSearch();}});
+window.CitizenPage=createCitizenPage({esc,badge,closeMenu:closeDrawer,close:closeStation,sheetChanged:()=>{if(map)resizeMap();pinVisibility?.request(true);},scrollToMap:()=>{const top=$('map-section').getBoundingClientRect().top+window.scrollY-12;window.scrollTo({top:Math.max(0,top),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});},focusMap:()=>{enterMapFullscreen();$('searchInput').focus({preventScroll:true});}});
+feedbackLookup=createFeedbackLookup({isStation:id=>stations.some(s=>s.id===id),clearSelection:()=>closeStation({keepView:true}),enterMap:enterMapFullscreen,openReport:station=>{const current=stations.find(s=>s.id===station.id);if(current)window.CitizenPage.openStationReport(current);},search:query=>{$('searchInput').value=query;locationSearchQuery=null;runSearch();}});
 currentLocation=createCurrentLocation({stations,getMap:()=>map,beforeLocate:()=>{gpsFocusActive=true;++mapFocusVersion;cancelAuto();cancelSearch();pinVisibility?.cancel();}});
 window.GasMap={stations,choose,close:closeStation,getSelectedStation:()=>selectedStation};
 window.addEventListener("gasmap:fuel-display",()=>renderAll());
@@ -651,7 +686,7 @@ const shared=Number(new URLSearchParams(location.search).get('station'));if(shar
 const api=document.createElement('script');api.src='https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=npz507ygfp&submodules=geocoder';api.onload=initMap;api.onerror=mapLoadFailure;document.head.appendChild(api);
 })();
 </script>
-<script src="/assets/resource-popups.js?v=fe5414cc7582"></script><template id="noticeSummaryTemplate"><div data-notice-tabs><div data-tab-list><button type="button" id="overview-policy-tab" data-notice-tab data-press-feedback="scale" aria-controls="overview-policy-panel">12월 온통대전 혜택</button><button type="button" id="overview-service-tab" data-notice-tab data-press-feedback="scale" aria-controls="overview-service-panel">서비스 운영 안내</button></div><section id="overview-policy-panel" data-notice-panel aria-labelledby="overview-policy-tab"><!--december-summary:start--><div data-current-policy="ontong-2026-12"><p data-policy-status hidden></p><div data-policy-valid><h3 class="policy-summary-title">12월에도 캐시백 혜택은 계속됩니다!</h3><p class="policy-period">적용 기간: 2026.12.01 ~ 12.31</p><p class="policy-limit">월 충전한도 <strong>70만원</strong></p><div class="policy-benefit-cards"><div><span>일반시민</span><strong>13%</strong><small>기본 10% + 추가 3%</small></div><div><span>복지대상</span><strong>16%</strong><small>기본 10% + 추가 6%</small></div></div><div class="policy-note"><p class="policy-note-heading"><strong>복지대상 추가 캐시백 신청 안내</strong></p><p>온통대전 앱·홈페이지 또는 동 행정복지센터에서 신청할 수 있습니다.</p></div><a data-press-feedback="scale" class="policy-detail-link" href="/notice/#policy-2026-12">12월 정책 자세히 보기</a></div></div><!--december-summary:end--></section><section id="overview-service-panel" data-notice-panel aria-labelledby="overview-service-tab"><div class="faq-accordion faq-page"><details class="faq-item" name="overview-notice-accordion" open><summary><span style="flex:1;min-width:0">유가 정보 및 주유비 계산기 추가 ⛽</span><time datetime="2026-12-02" style="white-space:nowrap;font-size:12px;font-weight:400">2026.12.02</time></summary><div class="faq-answer"><div class="notice-full-text"><p>이제 대전 주유소 지도에서 유가와 온통대전 캐시백 혜택을 함께 비교할 수 있어요!</p><ul><li>휘발유·경유·고급휘발유·LPG·등유 가격 조회</li><li>대전 및 구별 평균 유가 비교</li><li>온통대전 캐시백을 고려한 주유비 계산</li><li>오피넷 유가 정보 하루 6회 자동 갱신</li></ul><p>※ 실제 판매가격 및 캐시백 지급액은 방문 시점과 개인별 이용 조건에 따라 달라질 수 있습니다.</p></div></div></details></div>
+<script src="/assets/resource-popups.js?v=6edac941a64c"></script><template id="noticeSummaryTemplate"><div data-notice-tabs><div data-tab-list><button type="button" id="overview-policy-tab" data-notice-tab data-press-feedback="scale" aria-controls="overview-policy-panel">12월 온통대전 혜택</button><button type="button" id="overview-service-tab" data-notice-tab data-press-feedback="scale" aria-controls="overview-service-panel">서비스 운영 안내</button></div><section id="overview-policy-panel" data-notice-panel aria-labelledby="overview-policy-tab"><!--december-summary:start--><div data-current-policy="ontong-2026-12"><p data-policy-status hidden></p><div data-policy-valid><h3 class="policy-summary-title">12월에도 캐시백 혜택은 계속됩니다!</h3><p class="policy-period">적용 기간: 2026.12.01 ~ 12.31</p><p class="policy-limit">월 충전한도 <strong>70만원</strong></p><div class="policy-benefit-cards"><div><span>일반시민</span><strong>13%</strong><small>기본 10% + 추가 3%</small></div><div><span>복지대상</span><strong>16%</strong><small>기본 10% + 추가 6%</small></div></div><div class="policy-note"><p class="policy-note-heading"><strong>복지대상 추가 캐시백 신청 안내</strong></p><p>온통대전 앱·홈페이지 또는 동 행정복지센터에서 신청할 수 있습니다.</p></div><a data-press-feedback="scale" class="policy-detail-link" href="/notice/#policy-2026-12">12월 정책 자세히 보기</a></div></div><!--december-summary:end--></section><section id="overview-service-panel" data-notice-panel aria-labelledby="overview-service-tab"><div class="faq-accordion faq-page"><details class="faq-item" name="overview-notice-accordion" open><summary><span style="flex:1;min-width:0">유가 정보 및 주유비 계산기 추가 ⛽</span><time datetime="2026-12-02" style="white-space:nowrap;font-size:12px;font-weight:400">2026.12.02</time></summary><div class="faq-answer"><div class="notice-full-text"><p>이제 대전 주유소 지도에서 유가와 온통대전 캐시백 혜택을 함께 비교할 수 있어요!</p><ul><li>휘발유·경유·고급휘발유·LPG·등유 가격 조회</li><li>대전 및 구별 평균 유가 비교</li><li>온통대전 캐시백을 고려한 주유비 계산</li><li>오피넷 유가 정보 하루 6회 자동 갱신</li></ul><p>※ 실제 판매가격 및 캐시백 지급액은 방문 시점과 개인별 이용 조건에 따라 달라질 수 있습니다.</p></div></div></details></div>
     <h3>서비스 운영 안내</h3>
 
     <h4>ℹ️ 1. 비공식 민간 서비스</h4>

@@ -40,7 +40,7 @@ body #stationPanel .station-detail{min-height:0;padding-right:0}
 body #stationPanel .station-detail .detail{padding-right:0}
 @media(max-width:599px){
  .search-row .map-home-text{padding:0 8px;font-size:12px}
- .search-row input{font-size:14px}
+ .search-row input{font-size:16px}
  .search-row .search-go{background:white;color:var(--g)}
  body #stationPanel .station-surface{gap:6px}
  body #stationPanel .station-identity-group{position:relative;min-height:0;padding:6px 8px}
@@ -144,3 +144,6 @@ body.map-fullscreen:has(#stationPanel[hidden]) #floatingReport{display:none}
 .cashback-filter-row .counter{flex:none;margin-left:auto}
 .map-head .legend{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:2px 8px;font-size:12px;font-weight:750}
 .map-head .legend-confirmed{color:var(--g)}
+
+@media(max-width:767px){#searchInput,#feedbackLookupSearch{font-size:16px}}
+@media(hover:none) and (pointer:coarse){#searchInput,#feedbackLookupSearch{font-size:16px}}

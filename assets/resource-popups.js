@@ -27,6 +27,7 @@ document.addEventListener('click',e=>{
   const icon=entry.querySelector('.home-menu-icon').cloneNode(true);
   title.replaceChildren(icon,document.createTextNode(key==='cashback'?'온통대전 캐시백 확인 방법':'업데이트 내역'));
   content.innerHTML=bodies[key];
+  if(key==='updates')initUpdateAccordion();
   if(key==='cashback')content.classList.add('cashback-guide');
   else content.classList.remove('cashback-guide');
   const link=document.createElement('a');
@@ -45,6 +46,16 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{
   if(!modal.hidden&&modal.dataset.resource&&e.key==='Escape'){e.preventDefault();close();}
 });
+function initUpdateAccordion(){
+  content.querySelectorAll('.update-record').forEach((record,index)=>{
+    const item=document.createElement('details'),heading=record.querySelector('.update-heading'),summary=document.createElement('summary');
+    item.className=record.className+' faq-item update-accordion';item.name='overview-updates';item.open=index===0;
+    const originalTitle=heading.querySelector('h2'),title=document.createElement('span'),date=heading.querySelector('time');
+    title.textContent=originalTitle.textContent;title.id=originalTitle.id;title.style.flex='1';title.style.minWidth='0';
+    date.style.cssText='white-space:nowrap;font-size:12px;font-weight:400';summary.append(title,date);item.append(summary);
+    const body=record.querySelector('.update-services');if(body){body.classList.add('faq-answer');item.append(body);}record.replaceWith(item);
+  });
+}
 function initSlides(){
   const track=content.querySelector('.guide-track');
   const slides=[...content.querySelectorAll('.guide-slide')];

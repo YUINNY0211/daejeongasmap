@@ -1,0 +1,10 @@
+import fs from 'node:fs';import assert from 'node:assert/strict';import vm from 'node:vm';import crypto from 'node:crypto';
+const html=fs.readFileSync('index.html','utf8'),mapCode=html.slice(html.indexOf('function initialMapZoom()'),html.indexOf('let mapLoadFailed'));
+for(const [mobile,old,expected] of [[false,11,12],[true,10,12],[false,10,11]]){const map={z:old,getZoom(){return this.z;},setZoom(z){this.z=z;},setCenter(c){this.center=c;}},box={window:{GAS_UI:{mapInitial:{desktopZoom:12,mobileZoom:10}}},map,mobile:()=>mobile,filtered:()=>[],fitList:()=>{},naver:{maps:{LatLng:class{constructor(lat,lng){this.lat=lat;this.lng=lng;}}}}};vm.runInNewContext(mapCode,box);box.fitFirstView();assert.equal(map.z,expected);assert.equal(map.center.lat,36.351955207606984);assert.equal(map.center.lng,127.37816638310345);}
+const terms=fs.readFileSync('terms/index.html','utf8'),fixture=JSON.parse(fs.readFileSync('tests/fixtures/post-release-terms.json','utf8'));
+const clause4='④ 유가 정보는 한국석유공사 오피넷(Opinet)에서 제공하는 자료를 활용하며, 정보 제공 및 갱신 시점에 따라 실제 주유소 판매가격과 차이가 있을 수 있습니다.',clause5='⑤ 주유비 계산기는 제공된 유가 정보와 이용자가 입력한 조건을 바탕으로 예상 주유비 및 캐시백 금액을 계산하는 편의 기능입니다. 실제 결제금액 및 캐시백 지급액은 판매가격, 결제 조건, 개인별 지급 한도 및 관련 정책 등에 따라 달라질 수 있습니다.';
+assert.ok(terms.includes('<p>'+clause4+'</p><p>'+clause5+'</p><h3>현재 위치 확인 기능</h3>'));
+const original=terms.replace('<p>'+clause4+'</p><p>'+clause5+'</p>','').replace('본 약관은 2026년 12월 2일부터 시행합니다.','본 약관은 2026년 11월 26일부터 시행합니다.');assert.equal(crypto.createHash('sha256').update(original).digest('hex'),fixture.beforeSHA256);
+const rolling=fs.readFileSync('assets/map-fuel.js','utf8');assert.ok(rolling.includes("matchMedia('(hover:hover) and (pointer:fine)').matches&&row.matches(':hover')"));assert.ok(rolling.includes('},6000)'));assert.ok(rolling.includes('},550)'));
+const citizen=fs.readFileSync('citizen-page.js','utf8');assert.match(citizen,/showFeedbackToast\(\);bridge\.scrollToMap\?\.\(\);return;/);
+console.log('PASS relative first-view zoom without changing baseline/home fit, verified Timeworld center, exact terms additions with other terms preserved, PC hover gate and feedback scroll hook');

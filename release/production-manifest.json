@@ -1,7 +1,7 @@
 {
-  "baseline": "2026-12-02-approved-integrated-faq12",
+  "baseline": "2026-12-02-final-approved-release",
   "site": "https://daejeongasmap.kr/",
-  "deployment": "c0c557e9-9d5c-4efa-a4aa-488d3ee74877",
+  "deployment": "d94a07c5-299b-4ee4-8f9f-7b0d8ab583ec",
   "workerBundleSha256": "bd5e26c180f43b3ce7a685a26cb22124d4f7c3c2b566dc4304f10d5bad15704f",
   "files": [
     {
@@ -110,7 +110,7 @@
     },
     {
       "path": "assets/feedback-lookup.js",
-      "sha256": "14e1daa4cb5271c8ad6597d0ed7ed5df68e662f4dab47b8c719f20703b9e67be"
+      "sha256": "02970528e26de2844337a1aa91c8911d8732b73faa46598d2ac9e2863c13814e"
     },
     {
       "path": "assets/feedback-position.js",
@@ -142,7 +142,7 @@
     },
     {
       "path": "assets/info-pages.css",
-      "sha256": "274fa227faa9bc2402021395e28cf8c91beec2232c920c3bc36e2132115fe16c"
+      "sha256": "be41a3c07f3f8255e16a6ac1756004be5f5d39a51079dbaa90ec4daffdf74963"
     },
     {
       "path": "assets/info-pages.js",
@@ -162,7 +162,7 @@
     },
     {
       "path": "assets/map-fuel.js",
-      "sha256": "fbadf214bad5f31a8d87f449acf84aef85e0a7a233293489c8884ae1e27c99e2"
+      "sha256": "b07922693fb3918b3b6ebbea99e6386a650cb46417cb037a02556186241d8282"
     },
     {
       "path": "assets/map-gestures.js",
@@ -190,7 +190,7 @@
     },
     {
       "path": "assets/open-ui.css",
-      "sha256": "be34c1e306efb5c2732574dee1f5fd0a87a01bf9ca7f46f3df80d9130d68b86c"
+      "sha256": "ea3767afd9067c8e9a877be221008931180c69df6a0f2e18e24e169e7b480125"
     },
     {
       "path": "assets/ops-citizen.js",
@@ -270,11 +270,11 @@
     },
     {
       "path": "assets/resource-popups.css",
-      "sha256": "3e7b8a6e16da7d4b6462728e49b2171bceca558cf1b0337586c5e90b573e45ea"
+      "sha256": "9aab2985bbba1a5b2b59c740512d3054ff23c0dd1d4a35f3388896e77cf784c5"
     },
     {
       "path": "assets/resource-popups.js",
-      "sha256": "fe5414cc7582464658d6017604a83c5718683f7dc62ebc24359e8a4602dc86a6"
+      "sha256": "6edac941a64c04876b6dcc6981bd4e6f9fd5696218584d6d2a12dbf59f30f4f4"
     },
     {
       "path": "assets/station-labels.css",
@@ -298,11 +298,11 @@
     },
     {
       "path": "citizen-client.js",
-      "sha256": "4901314d4b82bcdbb0f88ec02f91f9db6263b11aa57e2d6903ef45a1edc2ce1f"
+      "sha256": "a6c450ad9883e9ed69d1bbc0ad5d8f6b04e697d49342780bfeaf92a456c106af"
     },
     {
       "path": "citizen-page.js",
-      "sha256": "e288cdb439f7053b2e40c5429db9f9f9741707c609bf9812f9dae8133d7effb6"
+      "sha256": "35625facf4c180804ebf65831a370af6b3d25d51e7daf02862a4a42fb4b2c153"
     },
     {
       "path": "citizen-ui.css",
@@ -490,7 +490,7 @@
     },
     {
       "path": "index.html",
-      "sha256": "8170f36a0fc8c857713fdb1deb9238a1cb09e6cef578e9af921754ffa82b24ac"
+      "sha256": "563d30001f12d6aa307e0585c6bb46586a6754532e10e03344a61989d5bc67f1"
     },
     {
       "path": "manifest.webmanifest",
@@ -530,11 +530,11 @@
     },
     {
       "path": "sources/index.html",
-      "sha256": "436862ab1d662c653cb09b168654700d85931b9580f909b45aa46050edf9e268"
+      "sha256": "674260d1e4b9b38d20d8b5d129f7779238dcf0c94e4ea5746b0099280a158715"
     },
     {
       "path": "terms/index.html",
-      "sha256": "ea9908926f935776e9176b1404bb48e98f0b085087f78b89d77b9808a45357ae"
+      "sha256": "61aea40facabe8c318b21e2fff04d756c819e46e57015730035e286a091b3a07"
     },
     {
       "path": "ui-config.js",
@@ -549,5 +549,5 @@
       "sha256": "15c3957bcbe287837bb9a954413c615a69b55ae8c25cb74e391ff4762c40616b"
     }
   ],
-  "previousDeployment": "2da63bdd-1b10-480c-8287-1abcb6ec30d0"
+  "previousDeployment": "c0c557e9-9d5c-4efa-a4aa-488d3ee74877"
 }

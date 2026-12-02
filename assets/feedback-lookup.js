@@ -15,6 +15,7 @@ window.createFeedbackLookup=function(bridge){
   const panel=$('feedbackLookupPanel');panel.hidden=!active||!selected;
   if(panel.hidden)return;
   $('feedbackLookupName').textContent=selected.name;
+  panel.tabIndex=0;panel.setAttribute('aria-label',selected.name+' 캐시백 피드백 등록창 열기');
   const list=$('feedbackLookupRows');
   list.replaceChildren();
   const visible=rows.filter(item=>!Number.isFinite(item.publicExpiresAt)||item.publicExpiresAt-90*DAY>Date.now()-30*DAY);
@@ -118,6 +119,9 @@ window.createFeedbackLookup=function(bridge){
  $('feedbackLookupPick').onclick=start;
  $('feedbackLookupExit').onclick=()=>{reset();bridge.clearSelection();};
  $('feedbackLookupMore').onclick=()=>{expanded=!expanded;render();};
+ function openSelectedReport(event){if(event.target.closest?.('button,a,input,select,textarea'))return;if(active&&selected)bridge.openReport?.(selected);}
+ $('feedbackLookupPanel').addEventListener('click',openSelectedReport);
+ $('feedbackLookupPanel').addEventListener('keydown',event=>{if(event.target!==$('feedbackLookupPanel')||!['Enter',' '].includes(event.key))return;event.preventDefault();openSelectedReport(event);});
  window.addEventListener('resize',()=>{fitTitle();schedulePlacement();});
  window.addEventListener('gasmap:map-view-changed',schedulePlacement);
  $('map').addEventListener('load',schedulePlacement,true);

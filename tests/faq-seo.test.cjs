@@ -5,8 +5,10 @@ assert.deepEqual(JSON.parse(JSON.stringify(vm.runInNewContext('('+home.match(/co
 const entries=[...html.matchAll(/<summary>([\s\S]*?)<\/summary><div class="faq-answer">([\s\S]*?)<\/div>/g)];assert.equal(entries.length,12);
 entries.forEach((m,i)=>{assert.equal(m[1],escape(faq.items[i].q));assert.equal(m[2],faq.items[i].a);});
 assert.deepEqual([...html.matchAll(/<section\b[\s\S]*?<\/section>/g)].map(m=>(m[0].match(/<details /g)||[]).length),[4,2,3,3]);
-for(const g of faq.groups)assert.ok(home.includes(g.title));
-assert.ok(home.includes('faqList.slice(0,4),faqList.slice(4,6),faqList.slice(6,9),faqList.slice(9,12)'));
+for(const g of faq.groups)assert.ok(html.includes(g.title));
+const mainRenderer=home.slice(home.indexOf('function renderFaqMain()'),home.indexOf('function openPage('));
+assert.ok(!mainRenderer.includes('<h3'));assert.ok(!mainRenderer.includes('대전 주유소 지도 이용과 유가 정보,'));
+assert.ok(home.includes('faqList.slice(0,4),faqList.slice(4,8),faqList.slice(8,12)'));
 assert.match(html,/<meta name="description" content="[^"]*12개[^"]*">/);assert.match(html,/<link rel="canonical" href="https:\/\/daejeongasmap.kr\/faq">/);assert.match(html,/<base href="\/">/);
 const hash=crypto.createHash('sha256').update(fs.readFileSync('content/faq.md')).digest('hex');assert.equal(hash,JSON.parse(fs.readFileSync('tests/fixtures/faq-approved.json','utf8')).manuscriptSHA256);
 for(const i of [1,2,6,9,11])assert.match(main.items[i].a,/data-faq-target="report"/);

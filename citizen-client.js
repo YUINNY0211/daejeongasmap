@@ -23,7 +23,7 @@
   return memoryClient.id;
  }
  async function call(path,options){let r;try{r=await fetch('/api/citizen/'+path,{cache:'no-store',credentials:'same-origin',...options});}catch{throw Error(options?.method==='POST'?'request_uncertain':'service_unavailable');}let data;try{data=await r.json()}catch{throw Error(options?.method==='POST'?'request_uncertain':'service_unavailable')}if(!r.ok)throw Error(data.error||'service_unavailable');return data;}
- const config=()=>configPromise??=call('config').then(c=>{const el=document.getElementById('localPreviewNotice');if(el&&c.localPreview)el.hidden=false;return c}).catch(e=>{configPromise=null;throw e});
+ const config=()=>configPromise??=call('config').then(c=>{const el=document.getElementById('localPreviewNotice');if(el)el.hidden=!(c.localPreview&&/^http:\/\/(?:127\.0\.0\.1|localhost)(?::\d+)?$/.test(location.origin));return c}).catch(e=>{configPromise=null;throw e});
  async function token(action,container){
   const c=await config();if(!c.enabled||!c.siteKey)throw Error('not_enabled');
   if(c.localPreview&&/^http:\/\/127\.0\.0\.1:\d+$/.test(location.origin))return 'local-preview-token';
