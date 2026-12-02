@@ -1,3 +1,4 @@
+import {setupFuelPanel} from './ops-fuel.js';
 import {formatOperatingReport} from './ops-report-format.js';
 import {citizenControls,setupCitizenFilters,citizenQuery} from './ops-citizen.js';
 import {renderSources} from './ops-traffic.js?v=20261201-traffic';
@@ -88,6 +89,6 @@ document.querySelectorAll('[data-range]').forEach(button=>button.onclick=()=>{co
 if(location.hostname==='127.0.0.1')$('opsLogout').href='/ops/logout';$('opsLogout').addEventListener('click',()=>expired());
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')load();});window.addEventListener('pageshow',event=>{if(event.persisted)load();});
 window.addEventListener('pagehide',()=>expired());
-showView('dashboard');render(null);load();
+setupFuelPanel();showView('dashboard');render(null);load();
 
 setInterval(()=>{if(document.visibilityState==='visible'&&!document.querySelector('#citizenRows form:focus-within'))load();},60000);

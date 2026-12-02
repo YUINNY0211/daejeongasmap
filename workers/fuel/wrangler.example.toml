@@ -1,0 +1,43 @@
+# Review-only. Separate FUEL_DB/Queue and explicit activation require operator approval.
+name = "gasmap-fuel"
+main = "index.js"
+compatibility_date = "2026-11-30"
+compatibility_flags = ["fetch_redirect_error"]
+workers_dev = false
+# Free plan enforces 10ms CPU; custom cpu_ms configuration is unsupported on Free.
+[vars]
+OPINET_ENABLED = "false"
+FUEL_CONSUMER_ENABLED = "false"
+FUEL_CAPACITY_AUTO_ENABLED = "false"
+OPS_FUEL_VALIDATION_ENABLED = "false"
+OPINET_CONSERVATIVE_QUOTA = "true"
+OPINET_API_PROFILE_VERIFIED = "false"
+OPINET_RESET_VERIFIED = "false"
+OPINET_KEY_EXCLUSIVE = "false"
+OPS_FUEL_MANUAL_ENABLED = "false"
+OPINET_AUTH_PARAM = "code" # Official general API guide, page 5
+OPINET_HISTORY_APPROVED = "false"
+# Set only after provider/operator confirmation: OPINET_RESET_ZONE, OPINET_RESET_TIME,
+# OPINET_BOOTSTRAP_PERIOD, OPINET_BOOTSTRAP_USED. OPINET_API_KEY is a Secret only.
+[triggers]
+crons = [] # Future approved schedule: 30 0,3,7,10,16,17 * * *
+# One queue consumer, batch size1, concurrency1, at most one transport retry.
+# No paid services, no changes to gasmap-operations/gasmap-retention.
+# Add existing/new approved IDs explicitly; never replace the Pages secret map.
+# [[d1_databases]]
+# binding = "FUEL_DB"
+# database_name = "gasmap-fuel"
+# database_id = "REQUIRES_OPERATOR_APPROVAL"
+# [[queues.producers]]
+# binding = "FUEL_QUEUE"
+# queue = "gasmap-fuel"
+# [[queues.consumers]]
+# queue = "gasmap-fuel"
+# max_batch_size = 1
+# max_batch_timeout = 1
+# max_concurrency = 1
+# max_retries = 1
+
+# Baseline must include an upper bound of all external usage in the preceding 24h.
+# OPINET_BASELINE_AT: verified snapshot Unix milliseconds; OPINET_BASELINE_ROLLING_USED.
+# Authenticated /capacity accepts real account headroom only; clearance expires in 15min.

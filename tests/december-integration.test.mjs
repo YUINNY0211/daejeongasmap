@@ -1,0 +1,28 @@
+import {createHash} from 'node:crypto';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {policies,currentPolicy,validatePolicies} from '../assets/cashback-policy.js';
+const page=fs.readFileSync('index.html','utf8'),notice=fs.readFileSync('notice/index.html','utf8');
+const extract=s=>JSON.parse(s.match(/^const stationData=(\[.*\]);\r?$/m)[1]),stations=extract(page);
+assert.equal(stations.length,220);assert.equal(stations.filter(s=>s.visible).length,218);assert.equal(stations.filter(s=>s.visible&&s.cashback).length,83);
+const approved=JSON.parse(fs.readFileSync('tests/fixtures/production-contract.json','utf8'));assert.equal(createHash('sha256').update(page.match(/const stationData=(\[[^\n]*\]);/)[1]).digest('hex'),approved.stationData);
+assert.equal(stations.find(s=>s.id===208).visible,false);assert.equal(stations.find(s=>s.id===209).visible,false);assert.equal(stations.find(s=>s.id===222).uniId,'A0033833');
+assert.ok(page.includes('const stations=stationData.filter(s=>s.visible!==false);'));
+console.log('PASS approved station changes only; 220/218/83; IDs, coordinates, other records unchanged');
+const p=policies[0];assert.equal(p.generalRate,.13);assert.equal(p.welfareRate,.16);assert.equal(p.goodPriceGeneralRate,.15);assert.equal(p.goodPriceWelfareRate,.16);assert.equal(p.monthlyChargeLimit,700000);
+assert.equal(currentPolicy(undefined,Date.parse('2026-11-30T14:59:59Z')).state,'pending');assert.equal(currentPolicy(undefined,Date.parse('2026-11-30T15:00:00Z')).generalRate,.13);
+assert.equal(currentPolicy(undefined,Date.parse('2026-12-31T14:59:59Z')).welfareRate,.16);assert.equal(currentPolicy(undefined,Date.parse('2026-12-31T15:00:00Z')).state,'pending');
+assert.throws(()=>validatePolicies([p,{...p,id:'overlap',start:'2026-12-16'}]),/Overlapping/);
+const halves=[{...p,end:'2026-12-15'},{...p,id:'second',start:'2026-12-16',generalRate:.1}];assert.equal(currentPolicy(halves,Date.parse('2026-12-15T15:00:00Z')).generalRate,.1);
+console.log('PASS December policy rates, KST start/end, no automatic extension, midmonth transition and overlap rejection');
+const manuscript=fs.readFileSync('content/notices/ontong-2026-12.md','utf8');
+for(const paragraph of manuscript.split(/\r?\n\r?\n/).filter(s=>s.trim()&&!s.startsWith('|')&&!s.startsWith('#')&&!s.includes('情報')&&!s.startsWith('**월 충전한도:'))){const plain=paragraph.trim().replaceAll('**','');assert.ok(notice.replace(/<[^>]*>/g,'').includes(plain),plain);}
+assert.ok(notice.includes('<span>월 충전한도</span><strong>70만원</strong>'));
+for(const x of ['13%','16%','15%','70만원','2026.12.01','id="policy-2026-12"','name="policy-accordion"'])assert.ok(notice.includes(x),x);
+assert.ok(notice.includes(p.officialUrl.replaceAll('&','&amp;')));assert.ok(page.includes('href="/notice/#policy-2026-12"'));
+assert.ok(!notice.includes('data-notice-draft'));assert.ok(!page.includes('data-notice-draft'));assert.ok(!notice.includes('20261130025705436.jpg'));
+const service=s=>s.slice(s.indexOf('<section id="notice-service-panel"'),s.indexOf('</article>'));
+assert.equal(createHash('sha256').update(service(notice)).digest('hex'),approved.noticeService);
+assert.ok(notice.includes('id="notice-service-panel"'));assert.ok(notice.includes('name="notice-accordion" open'));
+const client=fs.readFileSync('assets/fuel-calculator.js','utf8');assert.ok(client.includes("render(true);import('./fuel-prices.js');"));assert.ok(!/GasMetrics|sendBeacon|localStorage|sessionStorage/.test(client));
+console.log('PASS complete approved manuscript, official URL, real HTML, preserved service body, initial shared-price loading and no calculator telemetry');

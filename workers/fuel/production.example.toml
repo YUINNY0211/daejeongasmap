@@ -1,0 +1,51 @@
+# Reference for the approved production state. Not a deployment command.
+# Fill resource IDs and verified quota/capacity metadata locally; never add Secret values.
+# Do not deploy this incomplete template or replace existing Pages environment variables.
+name = "gasmap-fuel"
+main = "index.js"
+compatibility_date = "2026-11-30"
+compatibility_flags = ["fetch_redirect_error"]
+workers_dev = false
+preview_urls = false
+
+[vars]
+OPINET_ENABLED = "true"
+FUEL_CONSUMER_ENABLED = "true"
+FUEL_CAPACITY_AUTO_ENABLED = "true"
+FUEL_VALIDATION_ONLY = "false"
+FUEL_VALIDATION_DISCARD_PRICES = "false"
+FUEL_VALIDATION_PHASE = "disabled"
+OPS_FUEL_VALIDATION_ENABLED = "false"
+OPS_FUEL_MANUAL_ENABLED = "false"
+OPINET_AUTH_PARAM = "code"
+OPINET_API_PROFILE_VERIFIED = "true"
+OPINET_CONSERVATIVE_QUOTA = "true"
+OPINET_RESET_VERIFIED = "false"
+OPINET_KEY_EXCLUSIVE = "true"
+OPINET_HISTORY_APPROVED = "false"
+# Private deployment vars: CF_ACCOUNT_ID, CF_FUEL_DATABASE_ID, CF_EXPECTED_D1_COUNT,
+# OPINET_BOOTSTRAP_PERIOD, OPINET_BOOTSTRAP_USED, OPINET_BASELINE_AT,
+# OPINET_BASELINE_ROLLING_USED. Preserve the actual ledger; never reset usage to zero.
+# Existing server Secrets: OPINET_API_KEY, CF_ANALYTICS_READ_TOKEN.
+
+[triggers]
+crons = ["30 0,3,7,10,16,17 * * *"] # KST 01:30/02:30/09:30/12:30/16:30/19:30
+
+[[d1_databases]]
+binding = "FUEL_DB"
+database_name = "gasmap-fuel"
+database_id = "REPLACE_WITH_EXISTING_FUEL_DATABASE_ID"
+
+[[queues.producers]]
+binding = "FUEL_QUEUE"
+queue = "gasmap-fuel"
+
+[[queues.consumers]]
+queue = "gasmap-fuel"
+max_batch_size = 1
+max_batch_timeout = 1
+max_concurrency = 1
+max_retries = 1
+
+[observability]
+enabled = false

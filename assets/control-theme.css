@@ -1,0 +1,30 @@
+/* Shared controls only: map pins and citizen feedback meaning colors are excluded. */
+:root{--control-primary:#176b45;--control-selected:#eaf4ed;--control-border:#d7dfd9;--control-muted:#68716b}
+:is(#districts .chip,#cashbackOnly,[data-notice-tab],.calc-fuels button,.calc-fast button,.calc-types button,.map-fuel-options .chip,.map-filter-toggle){border-radius:10px;background:#fff;color:#45534a;border:1px solid var(--control-border)}
+:is(#districts .chip.active,#cashbackOnly.active,[data-notice-tab][aria-selected=true],.fuel-calculator button[aria-pressed=true],.map-fuel-options .chip[aria-pressed=true],.map-filter-toggle:has(input:checked)){background:var(--control-selected);color:var(--control-primary);border-color:var(--control-primary);font-weight:750}
+:is(.calc-primary,.policy-detail-link,.opinet-info a){background:var(--control-primary);border-color:var(--control-primary);color:#fff}
+[data-notice-tab]{min-height:46px}.policy-summary-title{font-size:21px;line-height:1.5;margin:18px 0 12px}.policy-benefit-cards{gap:14px;margin:18px 0}.policy-benefit-cards>div{padding:22px 10px;gap:10px}.policy-benefit-cards strong{font-size:38px}.policy-limit{padding:20px;margin:16px 0}.policy-table th,.policy-table td{line-height:1.65}.notice-full-text{line-height:1.8}.notice-full-text h3{margin-top:24px}.notice-full-text p{margin:14px 0}
+#modalContent .policy-summary-title{font-size:21px;line-height:1.5;margin:18px 0 12px}
+@media(max-width:420px){.policy-summary-title{font-size:18px}.policy-benefit-cards{gap:10px}.policy-benefit-cards>div{padding:18px 7px}.policy-benefit-cards strong{font-size:34px}}
+@media(max-width:420px){#modalContent .policy-summary-title{font-size:18px}}
+/* Final notice refinements; the standalone article's other layout and copy are unchanged. */
+#modalContent .policy-summary-title{text-align:center;line-height:1.4;margin:16px 0 4px}
+#modalContent .policy-period{text-align:center;margin:0 0 14px;color:#808981;font-size:12px}
+#modalContent .policy-limit{padding:12px 10px;margin:12px 0;border:0}
+#modalContent .policy-limit strong{font-size:32px;line-height:1.3}
+#modalContent .policy-benefit-cards{gap:10px;margin:12px 0}
+#modalContent .policy-benefit-cards>div{padding:12px 8px;gap:5px}
+#modalContent .policy-benefit-cards strong{font-size:34px;line-height:1.2}
+#modalContent .policy-benefit-cards small{font-size:11px;line-height:1.5}
+#modalContent .policy-note{font-size:12px;line-height:1.6;margin:10px 0}
+#modalContent .policy-note p{font-size:12px;line-height:1.6;margin:5px 0}
+#modalContent .policy-note-heading{color:#50715d}
+#policy-2026-12 .policy-limit{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:9px;padding:9px 10px}
+#policy-2026-12 .policy-limit>span{font-size:13px;font-weight:400;line-height:1.5}
+#policy-2026-12 .policy-limit>strong{font-size:30px;font-weight:800;color:#176b45;line-height:1.2}
+#policy-2026-12 .policy-table{width:86%;max-width:540px;margin:16px auto}
+#policy-2026-12 .policy-table th,#policy-2026-12 .policy-table td{padding:7px 10px;font-size:13px;line-height:1.5}
+#policy-2026-12 .policy-table thead{background:#eaf4ed}
+#policy-2026-12 .policy-table th{text-align:center;font-weight:400}
+#policy-2026-12 .policy-table td{text-align:center;font-weight:750;color:#176b45}
+@media(max-width:420px){#policy-2026-12 .policy-table{width:96%;margin:14px auto}#policy-2026-12 .policy-table th,#policy-2026-12 .policy-table td{padding:6px 5px;font-size:12px}}

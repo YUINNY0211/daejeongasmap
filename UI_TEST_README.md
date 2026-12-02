@@ -5,7 +5,7 @@
 - 기준 main: `cd08aee3a9d7ac92805b59d86fd0b18350211014`
 - 작업 브랜치: `test/ui-20261123`
 - 운영 도메인과 main은 변경하지 않습니다.
-- 전체 백업: `C:\Users\MUN\AppData\Local\Temp\daejeongasmap-ui-test-full-20261123-210202\workspace-before.zip`
+- 전체 백업: `<user-home>\AppData\Local\Temp\daejeongasmap-ui-test-full-20261123-210202\workspace-before.zip`
 - 백업 SHA256: `197AD79A9C61FD9EAC2966D41AE45CF6D16A73EAEE8CFB43581B7E2EF1D093F8`
 
 ## 이번 구현
@@ -48,7 +48,7 @@ Node의 모의 DOM/지도 투영 모델로 핀 보정, 전체화면·홈 복귀,
 ## 3ac4b6d 이후 추가 수정
 
 - 시작 HEAD `3ac4b6d`, staging·미커밋 변경 없음 확인 후 전체 백업을 추가했습니다.
-- 백업: `C:\Users\MUN\AppData\Local\Temp\daejeongasmap-ui-revision-20261123-212805\workspace-before.zip`
+- 백업: `<user-home>\AppData\Local\Temp\daejeongasmap-ui-revision-20261123-212805\workspace-before.zip`
 - 백업 SHA256: `2D84A170902D2307A823E9C0F794E14A3845147E033C175302AECF3C73A65CFD`
 - 상세 패널 상단 펼치기 버튼과 핸들러를 제거했습니다. 전체 상세정보·X·홈 복귀는 유지합니다.
 - 반응형 `mapViewport`와 SDK 캔버스를 분리해 SDK의 픽셀 크기가 외곽 레이아웃 측정을 고정하지 않도록 했습니다. 보정 알고리즘과 회전·확대축소 대응 코드는 유지합니다.
@@ -66,7 +66,7 @@ Node의 모의 DOM/지도 투영 모델로 핀 보정, 전체화면·홈 복귀,
 ## 최종 운영 통합 준비
 
 - 사용자 최신 지시로 main 통합·푸시와 운영 도메인 배포를 승인받았습니다. 기준 테스트 HEAD는 `2b3567e`입니다.
-- 전체 백업: `C:\Users\MUN\AppData\Local\Temp\daejeongasmap-production-integrate-20261123-221432\workspace-before.zip`
+- 전체 백업: `<user-home>\AppData\Local\Temp\daejeongasmap-production-integrate-20261123-221432\workspace-before.zip`
 - 넓은 화면은 오른쪽 끝의 290~350px 독립 패널과 넓은 왼쪽 지도로 조정했습니다. 패널은 내용 높이를 사용하고 길찾기·주소 복사는 한 줄입니다. 좁은 화면은 상하 구조와 짧아진 초기 지도, 선택 후 지도/패널 비율을 유지합니다.
 - 말풍선은 부드러운 SVG 경계·흰 테두리·꼬리·그림자와 두 줄 문구로 구성하고 노란 장식은 넣지 않았습니다. 기존 고정 위치와 클릭 동작을 유지합니다.
 - 설치 안내는 운영자 문의 바로 위에 배치하고 안내창 내부의 중복 슬로건만 제거했습니다.

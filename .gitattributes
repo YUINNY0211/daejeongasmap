@@ -1,0 +1,3 @@
+# Preserve the exact bytes of the approved, directly uploaded release.
+# Deployment fingerprints must not depend on a checkout machine's newline settings.
+* -text

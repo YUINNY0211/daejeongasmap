@@ -1,0 +1,94 @@
+import {periodFor,makeSnapshot,nextCollection,codes,slots,slotAt,dispatchReady} from './contract.js';
+export async function ensureBudget(env,now){
+ const period=periodFor(env,now),start=env.OPINET_BOOTSTRAP_PERIOD,used=Number(env.OPINET_BOOTSTRAP_USED);
+ const at=Number(env.OPINET_BASELINE_AT),rolling=Number(env.OPINET_BASELINE_ROLLING_USED);
+ if(env.OPINET_KEY_EXCLUSIVE!=='true'||!/^\d{4}-\d{2}-\d{2}$/.test(start||'')||period<start||!Number.isInteger(used)||used<0||used>300||!Number.isSafeInteger(at)||at<=0||at>now||!Number.isInteger(rolling)||rolling<used||rolling>300)throw Error('quota_baseline_unverified');
+ await env.FUEL_DB.batch([
+  env.FUEL_DB.prepare('INSERT OR IGNORE INTO fuel_budget(period,used,verified,updated_at) VALUES(?,?,1,?)').bind(period,period===start?used:0,now),
+  env.FUEL_DB.prepare("INSERT OR IGNORE INTO fuel_external_usage VALUES('bootstrap',?,?,?)").bind(start,at,rolling)
+ ]);return period;
+}
+export async function quotaState(env,now){
+ const period=periodFor(env,now),db=env.FUEL_DB;
+ const budget=await db.prepare('SELECT * FROM fuel_budget WHERE period=?').bind(period).first();
+ const rolling=await db.prepare('SELECT (SELECT COUNT(*) FROM fuel_attempts WHERE started_at>?) + (SELECT COALESCE(SUM(calls),0) FROM fuel_external_usage WHERE started_at>?) value').bind(now-86400000,now-86400000).first();
+ const control=await db.prepare('SELECT * FROM fuel_controls WHERE id=1').first();
+ if(!budget)throw Error('quota_baseline_unverified');
+ const remaining=Math.max(0,Math.min(300-budget.used,300-rolling.value));
+ const reason=control.paused?(control.reason||'operator_paused'):budget.blocked?'upstream_limit':remaining===0?'quota_exhausted':control.capacity_until<=now||control.capacity_remaining<=0?'capacity_unverified':null;
+ return {period,used:budget.used,rollingUsed:rolling.value,remaining,reason,capacityUntil:control.capacity_until,capacityRemaining:control.capacity_remaining,mode:env.OPINET_RESET_VERIFIED==='true'?'provider_day_and_rolling24h':'kst_day_and_rolling24h_conservative'};
+}
+export async function reserveAttempt(env,jobId,now){
+ const db=env.FUEL_DB,period=await ensureBudget(env,now),id=crypto.randomUUID();
+ const insert=db.prepare("INSERT INTO fuel_attempts SELECT ?,j.id,?,? FROM fuel_jobs j JOIN fuel_runs r ON r.id=j.run_id WHERE j.id=? AND j.state IN ('pending','retry','running') AND j.attempts<CASE WHEN j.query_id=-1 THEN 1 ELSE 2 END AND j.lease_until<=? AND r.state='running' AND r.lease_until>? AND EXISTS(SELECT 1 FROM fuel_budget WHERE period=? AND verified=1 AND blocked=0 AND used<300) AND (SELECT COUNT(*) FROM fuel_attempts WHERE started_at>?) + (SELECT COALESCE(SUM(calls),0) FROM fuel_external_usage WHERE started_at>?)<300 AND EXISTS(SELECT 1 FROM fuel_controls WHERE id=1 AND paused=0 AND capacity_until>? AND capacity_remaining>0)").bind(id,period,now,jobId,now,now,period,now-86400000,now-86400000,now);
+ const out=await db.batch([insert,db.prepare("UPDATE fuel_jobs SET state='running',attempts=attempts+1,lease_until=?,active_attempt=? WHERE id=? AND EXISTS(SELECT 1 FROM fuel_attempts WHERE id=?)").bind(now+120000,id,jobId,id),db.prepare('UPDATE fuel_budget SET used=used+1,updated_at=? WHERE period=? AND EXISTS(SELECT 1 FROM fuel_attempts WHERE id=?)').bind(now,period,id),db.prepare('UPDATE fuel_controls SET capacity_remaining=capacity_remaining-1 WHERE id=1 AND EXISTS(SELECT 1 FROM fuel_attempts WHERE id=?)').bind(id)]);
+ return out[0].meta.changes?{id,period}:null;
+}
+// Called only by the authenticated admin API; unknown external use pauses intake.
+export async function reconcileQuota(env,{externalCalls,pause},now){
+ if(!Number.isInteger(externalCalls)||externalCalls<0||externalCalls>300||typeof pause!=='boolean')throw Error('invalid_quota_update');
+ const period=await ensureBudget(env,now),db=env.FUEL_DB;
+ await db.batch([db.prepare('INSERT INTO fuel_external_usage VALUES(?,?,?,?)').bind(crypto.randomUUID(),period,now,externalCalls),db.prepare('UPDATE fuel_budget SET used=used+?,updated_at=? WHERE period=?').bind(externalCalls,now,period),db.prepare('UPDATE fuel_controls SET paused=?,reason=? WHERE id=1').bind(pause?1:0,pause?'external_usage_unverified':null)]);
+ return quotaState(env,now);
+}
+// Short-lived clearance issued after account metrics are measured, never inferred from local SQLite.
+export async function approveCapacity(env,input,now){
+ const keys=['observedAt','maxAttempts','workerRequestsRemaining','d1ReadsRemaining','d1WritesRemaining','queueOperationsRemaining','storageBytesRemaining'];
+ if(keys.some(k=>!Number.isSafeInteger(input[k])||input[k]<0)||input.observedAt>now||now-input.observedAt>300000||input.maxAttempts<1||input.maxAttempts>300)throw Error('invalid_capacity_snapshot');
+ if(input.workerRequestsRemaining>100000||input.d1ReadsRemaining>5000000||input.d1WritesRemaining>100000||input.queueOperationsRemaining>10000||input.storageBytesRemaining>500*1024*1024)throw Error('invalid_capacity_snapshot');
+ const safe=Math.min(Math.floor(input.workerRequestsRemaining/3),Math.floor(input.d1ReadsRemaining/10000),Math.floor(input.d1WritesRemaining/1500),Math.floor(input.queueOperationsRemaining/6));
+ if(input.storageBytesRemaining<10*1024*1024||input.maxAttempts>safe)throw Error('capacity_headroom_insufficient');
+ const out=await env.FUEL_DB.batch([env.FUEL_DB.prepare("UPDATE fuel_controls SET capacity_until=?,capacity_remaining=? WHERE id=1 AND ?>COALESCE((SELECT json_extract(value,'$.observedAt') FROM fuel_meta WHERE key='capacity_snapshot'),0)").bind(input.observedAt+900000,input.maxAttempts,input.observedAt),env.FUEL_DB.prepare("INSERT INTO fuel_meta SELECT 'capacity_snapshot',? WHERE changes()>0 ON CONFLICT(key) DO UPDATE SET value=excluded.value").bind(JSON.stringify(input))]);
+ if(!out[0].meta.changes)throw Error('capacity_snapshot_replayed');
+ return {capacityUntil:input.observedAt+900000,capacityRemaining:input.maxAttempts};
+}
+// Finished execution logs 3 days; quota evidence 48h; no price history.
+export async function pruneFuel(db,now){
+ await db.batch([
+  db.prepare("DELETE FROM fuel_attempts WHERE started_at<?").bind(now-2*86400000),
+  db.prepare('DELETE FROM fuel_external_usage WHERE started_at<?').bind(now-2*86400000),
+  db.prepare("DELETE FROM fuel_jobs WHERE run_id IN (SELECT id FROM fuel_runs WHERE state<>'running' AND COALESCE(finished_at,started_at)<?)").bind(now-3*86400000),
+  db.prepare("DELETE FROM fuel_runs WHERE state<>'running' AND COALESCE(finished_at,started_at)<?").bind(now-3*86400000),
+  db.prepare('DELETE FROM fuel_budget WHERE updated_at<?').bind(now-2*86400000)
+ ]);
+}
+export async function savePrices(db,rows){
+ // Defense in depth: legacy/imported recent-series rows are never collected or stored.
+ const current=rows.filter(r=>r.kind!=='national_recent');
+ for(let i=0;i<current.length;i+=40){const payload=JSON.stringify(current.slice(i,i+40));
+  await db.batch([db.prepare("INSERT INTO fuel_prices SELECT json_extract(value,'$.key'),json_extract(value,'$.kind'),json_extract(value,'$.region'),json_extract(value,'$.uni_id'),json_extract(value,'$.fuel'),json_extract(value,'$.price'),json_extract(value,'$.registered_at'),json_extract(value,'$.collected_at') FROM json_each(?) WHERE json_extract(value,'$.price')>0 ON CONFLICT(key) DO UPDATE SET price=excluded.price,registered_at=excluded.registered_at,collected_at=excluded.collected_at WHERE excluded.collected_at>=fuel_prices.collected_at").bind(payload)]);
+ }
+}
+export async function finishJob(db,job,attempt,state,error,now){
+ const final=['success','failed','blocked'].includes(state),where=attempt?'active_attempt=?':'lease_until<=?';
+ await db.batch([db.prepare('UPDATE fuel_jobs SET state=?,error=?,lease_until=0,finished_at=? WHERE id=? AND state NOT IN (\'success\',\'failed\',\'blocked\') AND '+where).bind(state,error||null,final?now:null,job.id,attempt||now),db.prepare('UPDATE fuel_runs SET completed=completed+?,failed=failed+? WHERE id=? AND changes()>0').bind(final?1:0,state==='success'||!final?0:1,job.run_id)]);
+ const run=await db.prepare('SELECT * FROM fuel_runs WHERE id=?').bind(job.run_id).first();
+ if(run?.completed>=run?.expected){await db.batch([db.prepare('UPDATE fuel_runs SET state=?,finished_at=? WHERE id=?').bind(run.failed===run.expected?'failed':run.failed?'partial':'success',now,run.id),db.prepare('DELETE FROM fuel_lock WHERE run_id=?').bind(run.id)]);}
+}
+export async function publicSnapshot(env,now=Date.now()){
+ if(!env.FUEL_DB)throw Error('fuel_unconfigured');
+ const rows=(await env.FUEL_DB.prepare("SELECT * FROM fuel_prices WHERE kind<>'national_recent'").all()).results;
+ const run=await env.FUEL_DB.prepare('SELECT * FROM fuel_runs ORDER BY started_at DESC LIMIT 1').first();
+ const day=slotAt(now).day;let due=0;
+ for(let n=-1;n<=0;n++)for(const slot of slots){const date=new Date(Date.parse(day+'T00:00:00Z')+n*86400000).toISOString().slice(0,10),t=Date.parse(date+'T'+slot+':00+09:00');if(t<=now)due=Math.max(due,t);}
+ const snapshot=makeSnapshot(rows,{now,local:env.FUEL_LOCAL_IMPORT==='true'});
+ for(const collection of [snapshot.averages.daejeon,...Object.values(snapshot.averages.districts),...Object.values(snapshot.stations).map(s=>s.fuels)])for(const p of Object.values(collection))if(Date.parse(p.lastSuccessAt)<due)p.state='stale';
+ const daily=Date.parse(day+'T01:30:00+09:00'),nationalDue=daily<=now?daily:daily-86400000;
+ for(const p of [...Object.values(snapshot.averages.national),...snapshot.recent])if(Date.parse(p.lastSuccessAt)<nationalDue)p.state='stale';
+ snapshot.lastRun=run?{state:run.state,startedAt:new Date(run.started_at).toISOString(),finishedAt:run.finished_at?new Date(run.finished_at).toISOString():null}:null;return snapshot;
+}
+export async function fuelStatus(env,now=Date.now()){
+ if(!env.FUEL_DB)return {configured:false,state:'unconfigured',enabled:false,used:null,remaining:null};
+ let period=null;try{period=periodFor(env,now);}catch{}
+ const budget=period?await env.FUEL_DB.prepare('SELECT used,verified,blocked FROM fuel_budget WHERE period=?').bind(period).first():null;
+ const runs=(await env.FUEL_DB.prepare('SELECT * FROM fuel_runs ORDER BY started_at DESC LIMIT 20').all()).results;
+ const latestSuccess=await env.FUEL_DB.prepare("SELECT MAX(finished_at) value FROM fuel_runs WHERE state='success'").first();
+ const jobs=(await env.FUEL_DB.prepare('SELECT query_id,query_json,state,error,attempts FROM fuel_jobs WHERE run_id=?').bind(runs[0]?.id||'').all()).results;
+ let quota=null;try{quota=await quotaState(env,now);}catch{}
+ const capacityHealth=await env.FUEL_DB.prepare("SELECT value FROM fuel_meta WHERE key='capacity_health'").first();
+ const snapshot=await publicSnapshot(env,now);
+ const missingStationIds=Object.entries(snapshot.stations).filter(([,s])=>!Object.keys(s.fuels).length).map(([id])=>Number(id));
+ const fuelCoverage=Object.fromEntries(codes.map(code=>[code,Object.values(snapshot.stations).filter(s=>s.fuels[code]).length]));
+ const lastPriceAt=await env.FUEL_DB.prepare('SELECT MAX(collected_at) value FROM fuel_prices').first();
+ return {configured:true,quota,capacityHealth:capacityHealth?.value||'not_measured',stopReason:quota?.reason||(!quota?'quota_baseline_unverified':null),localImport:env.FUEL_LOCAL_IMPORT==='true',coverage:snapshot.coverage,fuelCoverage,missingStationIds,lastPriceAt:lastPriceAt?.value||null,enabled:dispatchReady(env),manualEnabled:env.OPS_FUEL_MANUAL_ENABLED==='true',state:budget?.blocked?'upstream_limit_blocked':runs[0]?.state||'not_collected',nextCollectionAt:nextCollection(now),lastSuccessAt:latestSuccess?.value||null,period,used:budget?.verified?budget.used:null,remaining:quota?quota.remaining:null,limit:300,plannedDaily:169,jobs:jobs.map(j=>{const q=JSON.parse(j.query_json);return {query_id:j.query_id,state:j.state,error:j.error,attempts:j.attempts,api:q.api,fuel:q.params.prodcd||'all'};}),runs,rawResponseRetention:'disabled until terms verified',lastGoodPreserved:true};
+}

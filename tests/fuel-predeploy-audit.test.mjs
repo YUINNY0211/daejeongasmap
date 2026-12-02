@@ -1,0 +1,23 @@
+import fs from 'node:fs';import assert from 'node:assert/strict';import vm from 'node:vm';
+import {createDatabase} from './helpers/local-api.mjs';import {enqueueCollection,consumeJob} from '../functions/_lib/fuel/collector.js';import {approveCapacity,publicSnapshot} from '../functions/_lib/fuel/store.js';import {codes,slots,slotAt,approvedMapping} from '../functions/_lib/fuel/contract.js';import {FuelCalculator} from '../assets/fuel-calculator-model.js';import {handleFuel} from '../functions/_lib/fuel/api.js';
+const f=createDatabase();for(const file of ['migrations/fuel-001.sql','migrations/fuel-002.sql'])f.sql.exec(fs.readFileSync(file,'utf8'));
+const now=Date.parse('2026-12-02T00:30:00Z'),messages=[],canonical=JSON.parse(fs.readFileSync('index.html','utf8').match(/const stationData=(\[[^\n]*\]);/)[1]),s=canonical.find(s=>s.visible!==false&&s.uniId),uni=s.uniId;
+const env={FUEL_DB:f.DB,FUEL_QUEUE:{async sendBatch(m){messages.push(...m);}},OPINET_ENABLED:'true',OPINET_API_PROFILE_VERIFIED:'true',OPINET_API_KEY:'test-only-no-real-key',OPINET_CONSERVATIVE_QUOTA:'true',OPINET_KEY_EXCLUSIVE:'true',OPINET_BOOTSTRAP_PERIOD:'2026-12-02',OPINET_BOOTSTRAP_USED:'0',OPINET_BASELINE_AT:String(now),OPINET_BASELINE_ROLLING_USED:'0'};
+const capacity=at=>approveCapacity(env,{observedAt:at,maxAttempts:60,workerRequestsRemaining:10000,d1ReadsRemaining:4000000,d1WritesRemaining:100000,queueOperationsRemaining:9000,storageBytesRemaining:100000000},at);
+const msg=body=>({body,ack(){},retry(){}});let calls=0;
+try{
+ await capacity(now);assert.equal((await enqueueCollection(env,now)).jobs,28);
+ for(const m of messages){await consumeJob(env,msg(m.body),{now,fetcher:async url=>{calls++;const values=codes.map((c,i)=>({PRODCD:c,PRICE:1800+i*100}));let OIL;if(url.pathname.includes('aroundAll'))OIL=[{UNI_ID:uni,PRICE:values.find(p=>p.PRODCD===url.searchParams.get('prodcd')).PRICE}];else if(url.pathname.includes('detailById'))OIL=[{UNI_ID:url.searchParams.get('id'),OIL_PRICE:values}];else OIL=values.map(p=>({...p,PRICE:p.PRICE+100,SIDOCD:'17',SIGUNCD:'1701'}));return Response.json({RESULT:{OIL}});}});}
+ assert.equal(calls,28);const snapshot=await publicSnapshot(env,now),model=new FuelCalculator();model.update(snapshot);model.selectStation(s);
+ const code=fs.readFileSync('assets/map-fuel.js','utf8'),prefix=code.slice(0,code.indexOf('\n function redraw()')),bannerFunction=code.match(/ function updateTime\(\)[^\n]*/)[0],timeNode={setAttribute(k,v){this[k]=v;}},window={GasMap:{stations:canonical}};
+ vm.runInNewContext(prefix+'\n'+bannerFunction+'\nwindow.checkBanner=updateTime;})();',{window,document:{getElementById:()=>timeNode}});const api=window.GasMapFuel;api.snapshot=snapshot;api.enabled=true;
+ for(const [i,fuel] of codes.entries()){api.fuel=fuel;model.selectFuel(fuel);assert.equal(api.price(s.id).price,1800+i*100);assert.match(api.icon(s,false),new RegExp((1800+i*100).toLocaleString('ko-KR')));assert.equal(api.comparison(s.id),-100);assert.equal(api.selection(s).fuel,fuel);assert.equal(api.selection(s).price,model.price().price);assert.equal(model.price().at,new Date(now).toISOString());}
+ await handleFuel({request:new Request('https://example.invalid/api/fuel/prices'),env},now+1000);assert.equal(calls,28);
+ const later=now+3*3600000;await capacity(later);const count=messages.length;await enqueueCollection(env,later);
+ for(const [i,reply] of [()=>new Response('',{status:503}),()=>Response.json({RESULT:{OIL:[{UNI_ID:uni,PRICE:0}]}})].entries()){for(let attempt=0;attempt<2;attempt++)await consumeJob(env,msg(messages[count+i].body),{now:later+(i*2+attempt)*61000,fetcher:async()=>{calls++;return reply();}});}
+ const failed=await publicSnapshot(env,later+5*61000);failed.queriedAt='2099-01-01T00:00:00Z';failed.nextCollectionAt='2099-01-02T00:00:00Z';api.snapshot=failed;window.checkBanner();
+ assert.equal(timeNode.dateTime,new Date(now).toISOString());assert.match(timeNode.title,/09:30/);assert.doesNotMatch(timeNode.title,/2099/);
+ for(const fuel of codes){assert.equal(failed.stations[s.id].fuels[fuel].price,snapshot.stations[s.id].fuels[fuel].price);assert.equal(failed.stations[s.id].fuels[fuel].lastSuccessAt,new Date(now).toISOString());}
+ const utc=['2026-12-01T16:30:00Z','2026-12-01T17:30:00Z','2026-12-02T00:30:00Z','2026-12-02T03:30:00Z','2026-12-02T07:30:00Z','2026-12-02T10:30:00Z'];assert.deepEqual(utc.map(t=>slotAt(Date.parse(t)).time),slots);
+ console.log('PASS mock collector28 -> SQLite -> public snapshot -> all5 map prices/detail delta/selection/calculator; 503/zero retries preserve good price/time; banner ignores page/query/planned time, KST conversion; public GET makes no upstream call. NO real Opinet/production collection.');
+}finally{f.close();}

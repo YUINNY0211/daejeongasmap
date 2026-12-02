@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';import fs from 'node:fs';
+import {createDatabase} from './helpers/local-api.mjs';
+import {outboxMutation,drainMetricOutbox} from '../functions/_lib/metrics-delivery.js';
+import {ingest,pruneDeliveryReceipts} from '../functions/_lib/metrics.js';
+const f=createDatabase();f.sql.exec(fs.readFileSync('migrations/operations-001.sql','utf8'));f.sql.exec(fs.readFileSync('migrations/operations-citizen-003.sql','utf8'));
+const env={DB:f.DB,METRICS_DB:f.DB,METRICS_ENABLED:'true',METRICS_OUTBOX_ENABLED:'true'},created=Date.parse('2026-11-30T14:59:00Z');
+const statement=outboxMutation(f.DB,env,{requestId:'MUST_NOT_STORE',clientId:'MUST_NOT_STORE',status:'received'},'reports',created);
+await f.DB.batch([statement]);assert.ok(!JSON.stringify(f.sql.prepare('SELECT * FROM ops_metric_outbox').get()).includes('MUST_NOT_STORE'));
+let failAck=true;const failing={...env,DB:{prepare(query){const result=f.DB.prepare(query);if(query.startsWith("UPDATE ops_metric_outbox SET state='delivered'"))return {bind(...values){const bound=result.bind(...values);return {run:async()=>{if(failAck){failAck=false;throw Error('simulated ACK loss');}return bound.run();}};}};return result;}}};
+const now=created+120000;assert.equal((await drainMetricOutbox(failing,ingest,now)).failed,1);
+assert.equal(f.sql.prepare('SELECT state FROM ops_metric_outbox').get().state,'pending');assert.equal(f.sql.prepare('SELECT day FROM metric_budget').get().day,'2026-12-01');
+await pruneDeliveryReceipts(env,now+4*86400000);
+assert.equal((await drainMetricOutbox(env,ingest,now+4*86400000)).delivered,1);
+const aggregate=f.sql.prepare("SELECT day,value FROM metric_daily WHERE metric='feedback_received'").get();assert.equal(aggregate.day,'2026-11-30');assert.equal(aggregate.value,1);
+const count=f.sql.prepare('SELECT COUNT(*) n FROM ops_metric_outbox').get().n;
+await assert.rejects(f.DB.batch([outboxMutation(f.DB,env,{category:'other'},'suggestions',created),f.DB.prepare('INSERT INTO missing_table VALUES(1)')]));
+assert.equal(f.sql.prepare('SELECT COUNT(*) n FROM ops_metric_outbox').get().n,count);
+f.close();console.log('PASS transactional anonymous outbox, ACK loss retry, original KST event day, no citizen identifiers and atomic rollback');

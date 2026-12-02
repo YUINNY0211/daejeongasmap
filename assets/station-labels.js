@@ -1,1 +1,55 @@
-window.installStationLabels=function(map){const host=document.getElementById('map');let timer,frame;const previous=new Set();function update(){const area=host.getBoundingClientRect(),zoom=map.getZoom(),pins=[...host.querySelectorAll('.pin')],placed=[];const overlap=(a,b)=>a.left<b.right+6&&a.right>b.left-6&&a.top<b.bottom+5&&a.bottom>b.top-5;const limit=zoom<13?0:zoom<16?Math.max(4,Math.floor(area.width/110)):Infinity;pins.sort((a,b)=>Number(b.classList.contains('sel'))-Number(a.classList.contains('sel'))||Number(previous.has(b.textContent))-Number(previous.has(a.textContent))||a.textContent.localeCompare(b.textContent));const scales=[1,1.2,1.35,1.45,1.5,1.65],level=Math.max(0,Math.min(5,zoom-12)),lo=Math.floor(level),scale=scales[lo]+((scales[Math.min(5,lo+1)]-scales[lo])*(level-lo));host.style.setProperty('--pin-scale',scale);const centers=pins.map(pin=>{const r=pin.getBoundingClientRect();return {pin,x:r.left+12,y:r.top+29-17*scale};}),cells=new Map(),cellKey=(x,y)=>Math.floor(x/64)+','+Math.floor(y/64);for(const point of centers){const visual=point.pin.querySelector('.pin-visual');if(visual)visual.style.transform='scale('+scale+')';const key=cellKey(point.x,point.y);if(!cells.has(key))cells.set(key,[]);cells.get(key).push(point);}for(const point of centers){let room=56;const gx=Math.floor(point.x/64),gy=Math.floor(point.y/64);for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++)for(const other of cells.get((gx+dx)+','+(gy+dy))||[]){if(other===point)continue;room=Math.min(room,Math.max(Math.abs(other.x-point.x),Math.abs(other.y-point.y))*.85);}const hit=Math.max(27*scale,Math.min(44+Math.max(0,zoom-13)*3,56,room));point.pin.style.setProperty('--pin-hit',hit+'px');}const boxes=pins.map(p=>{const r=p.getBoundingClientRect(),size=27*scale;return {left:r.left+12-size/2,right:r.left+12+size/2,top:r.top+29-17*scale-size/2,bottom:r.top+29-17*scale+size/2};});let count=0;const next=new Set();for(const pin of pins){const label=pin.querySelector('b'),selected=pin.classList.contains('sel'),full=zoom>=16||selected;label.title=label.textContent;if(!label.querySelector('.station-label-text')){const text=document.createElement('span');text.className='station-label-text';text.textContent=label.textContent;label.replaceChildren(text);}pin.classList.toggle('label-full',full);label.style.setProperty('--label-max',Math.max(80,Math.min(full?280:140,area.width-24))+'px');const point=pin.getBoundingClientRect(),width=label.offsetWidth,height=label.offsetHeight,anchor=point.left+12;let candidate=null;if((selected||count<limit)&&point.right>area.left&&point.left<area.right&&point.bottom>area.top&&point.top<area.bottom){const left=Math.max(area.left+8,Math.min(area.right-width-8,anchor-width/2)),top=point.top-height-8-29*(scale-1),box={left,right:left+width,top,bottom:top+height};if(top>=area.top+4&&box.bottom<=area.bottom&&(!placed.some(p=>overlap(box,p))&&!boxes.some(p=>overlap(box,p))||selected)){candidate=box;label.style.left=(left-point.left)+'px';label.style.top=(-height-8-29*(scale-1))+'px';label.style.setProperty('--tail-left',Math.max(7,Math.min(width-13,anchor-left-4))+'px');}}pin.classList.toggle('label-visible',!!candidate);if(candidate){placed.push(candidate);next.add(pin.textContent);count++;}}previous.clear();next.forEach(n=>previous.add(n));}function schedule(){clearTimeout(timer);timer=setTimeout(()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(update);},80);}new MutationObserver(schedule).observe(host,{childList:true,subtree:true});new ResizeObserver(schedule).observe(host);naver.maps.Event.addListener(map,'idle',schedule);naver.maps.Event.addListener(map,'zoom_changed',()=>{clearTimeout(timer);cancelAnimationFrame(frame);frame=requestAnimationFrame(update);});document.fonts?.ready?.then(schedule);schedule();};
+// Shared name placement for original and price pins; station coordinates stay unchanged.
+(()=>{
+ const overlap=(a,b)=>a.left<b.right+5&&a.right>b.left-5&&a.top<b.bottom+5&&a.bottom>b.top-5;
+ function layout(map,host){
+  const area=host.getBoundingClientRect(),zoom=map.getZoom();if(!(area.width>0&&area.height>0))return;
+  const close=zoom>=18,scales=[1,1.2,1.35,1.45,1.5,1.65],level=Math.max(0,Math.min(5,zoom-12)),lo=Math.floor(level),scale=scales[lo]+(scales[Math.min(5,lo+1)]-scales[lo])*(level-lo);
+  host.style.setProperty('--pin-scale',scale);
+  if(window.GasMapFuel?.enabled)window.GasMapFuel.settlePricePins?.(host);
+  const pins=[...host.querySelectorAll('.pin')],placed=[];
+  const points=pins.map(pin=>{const r=pin.getBoundingClientRect(),priced=pin.classList.contains('price-pin');return {pin,priced,r,x:r.left+(priced?45:12),y:r.top+(priced?18:29-17*scale)};});
+  const boxes=points.map(p=>({pin:p.pin,priced:p.priced,left:p.x-(p.priced?45:13.5*scale),right:p.x+(p.priced?45:13.5*scale),top:p.y-(p.priced?18:13.5*scale),bottom:p.y+(p.priced?18:13.5*scale)}));
+  for(const p of points){if(p.priced)continue;
+   const visual=p.pin.querySelector('.pin-visual');if(visual)visual.style.transform='scale('+scale+')';
+   const room=points.filter(o=>o!==p).reduce((n,o)=>Math.min(n,Math.max(Math.abs(o.x-p.x),Math.abs(o.y-p.y))*.85),56);
+   p.pin.style.setProperty('--pin-hit',Math.max(27*scale,Math.min(44+Math.max(0,zoom-13)*3,56,room))+'px');
+  }
+  points.sort((a,b)=>Number(b.pin.classList.contains('sel'))-Number(a.pin.classList.contains('sel'))||a.pin.textContent.localeCompare(b.pin.textContent));
+  const limit=zoom<13?0:zoom<16?Math.max(4,Math.floor(area.width/110)):Infinity;let count=0;
+  for(const p of points){
+   const {pin,priced,r}=p,label=pin.querySelector('b');if(!label)continue;
+   const selected=pin.classList.contains('sel');pin.classList.remove('label-visible');
+   if(!selected&&(((priced||window.GasMapFuel?.enabled)&&zoom<15)||count>=limit))continue;
+   if(r.right<=area.left||r.left>=area.right||r.bottom<=area.top||r.top>=area.bottom)continue;
+   label.title=label.textContent;pin.classList.toggle('label-full',zoom>=16||selected);
+   label.style.setProperty('--label-max',Math.max(40,Math.min(zoom>=16?280:140,area.width-16))+'px');
+   // Hidden price labels have display:none; make them measurable first.
+   pin.classList.add('label-visible');label.style.transform='none';
+   const w=label.offsetWidth,h=label.offsetHeight,own=boxes.find(b=>b.pin===pin);if(!(w>0&&h>0)){pin.classList.remove('label-visible');continue;}
+   const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+   const above=[p.x-w/2,own.top-h-7],below=[p.x-w/2,own.bottom+7];
+   const positions=[...(priced?[below,above]:[above,below]),[own.right+7,p.y-h/2],[own.left-w-7,p.y-h/2]];
+   let chosen=null;
+   for(const [x,y] of positions){const left=clamp(x,area.left+4,area.right-w-4),top=clamp(y,area.top+4,area.bottom-h-4),box={left,right:left+w,top,bottom:top+h};
+    // Close zoom retains every on-screen name. Other levels try multiple sides
+    // before suppressing overlaps, and exclude the pin itself from collision tests.
+    const priceBlocked=boxes.some(b=>b.pin!==pin&&b.priced&&overlap(box,b));
+    if(!priceBlocked&&(close||selected||(!placed.some(b=>overlap(box,b))&&!boxes.some(b=>b.pin!==pin&&overlap(box,b))))){chosen=box;break;}
+   }
+   if(!chosen){pin.classList.remove('label-visible');continue;}
+   label.style.left=(chosen.left-r.left)+'px';label.style.top=(chosen.top-r.top)+'px';
+   label.style.setProperty('--tail-left',clamp(p.x-chosen.left-4,7,w-13)+'px');placed.push(chosen);count++;
+  }
+ }
+ window.GasStationLabels={layout};
+ window.installStationLabels=function(map){
+  const host=document.getElementById('map');if(host.__stationLabels)return host.__stationLabels;
+  let timer,frame;const update=()=>{frame=requestAnimationFrame(()=>layout(map,host));};
+  const schedule=()=>{clearTimeout(timer);cancelAnimationFrame(frame);timer=setTimeout(update,40);};
+  const mutation=new MutationObserver(schedule);mutation.observe(host,{childList:true,subtree:true});
+  const resize=window.ResizeObserver?new window.ResizeObserver(schedule):null;resize?.observe(host);
+  naver.maps.Event.addListener(map,'idle',schedule);naver.maps.Event.addListener(map,'zoom_changed',schedule);
+  window.addEventListener('gasmap:markers-rendered',schedule);document.fonts?.ready?.then(schedule);
+  host.__stationLabels={schedule};schedule();return host.__stationLabels;
+ };
+})();
