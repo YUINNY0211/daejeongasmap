@@ -62,7 +62,10 @@ filterContext.filtered=()=>[known,unknown].filter(s=>!filterContext.onlyCashback
 const approved=JSON.parse(fs.readFileSync('tests/fixtures/production-contract.json','utf8'));
 const digest=value=>createHash('sha256').update(value).digest('hex');
 assert.equal(digest(html.match(/const stationData=(\[[^\n]*\]);/)[1]),approved.stationData);
-assert.equal(digest(html.match(/<template id="noticeSummaryTemplate">[\s\S]*?<\/template>/)[0]),approved.noticeSummary);
-assert.equal(digest(html.match(/<section id="opinetCard"[^\n]*<\/section>/)[0]),approved.opinetCard);
+const originalNoticeSummary=html.match(/<template id="noticeSummaryTemplate">[\s\S]*?<\/template>/)[0].replace(/<div class="faq-accordion faq-page"><details class="faq-item" name="overview-notice-accordion" open>[\s\S]*?<\/details><\/div>/,'');
+assert.equal(digest(originalNoticeSummary),approved.noticeSummary); // Newly approved service notice is checked separately.
+const attribution=html.match(/<p id="opinetCard"[^\n]*?<\/p>/)?.[0];
+assert.ok(attribution);assert.match(attribution,/>유가 정보 출처: 한국석유공사 오피넷<\/p>$/);
+assert.ok(!/<a\b|<svg\b|class="card/.test(attribution));assert.ok(!html.includes('class="card opinet-card"'));
 assert.ok(html.indexOf('id="opinetCard"')>html.indexOf('id="site-guide"'));
 console.log('PASS stored timestamp only; 5 fuel controls without fetch; price/missing/brand pins; SDK double marker clicks and original coordinates; station/manual/average transitions; unknown cashback; same calculator sheet mount/close/focus; unchanged station records, December notice and moved link. Real SDK/browser NOT tested.');

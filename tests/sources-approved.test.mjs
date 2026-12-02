@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';import fs from 'node:fs';import crypto from 'node:crypto';import {renderSourcesArticle} from '../scripts/render-sources.mjs';
+const md=fs.readFileSync('content/sources.md','utf8'),page=fs.readFileSync('sources/index.html','utf8'),fixture=JSON.parse(fs.readFileSync('tests/fixtures/sources-approved.json','utf8')),hash=s=>crypto.createHash('sha256').update(s).digest('hex');
+assert.equal(hash(md),fixture.manuscriptSHA256);
+const shell=page.replace(/(<article id="pageBody">)[\s\S]*?(<\/article>)/,'ARTICLE');assert.equal(hash(shell),fixture.shellSHA256);
+assert.equal(page.match(/<article id="pageBody">([\s\S]*?)<\/article>/)[1],renderSourcesArticle(md));
+assert.equal((page.match(/<section class="article-section"/g)||[]).length,4);
+assert.deepEqual([...page.matchAll(/<td>(\d\d:\d\d)<\/td>/g)].map(m=>m[1]),['01:30','02:30','09:30','12:30','16:30','19:30']);
+assert.match(page,/<div class="table-scroll"><table>/);assert.match(page,/<a href="https:\/\/www\.opinet\.co\.kr\/" rel="noopener noreferrer">한국석유공사 오피넷<\/a>/);
+assert.ok(!page.includes('data-markdown='));assert.match(fs.readFileSync('index.html','utf8'),/<p id="opinetCard"[^>]*>유가 정보 출처: 한국석유공사 오피넷<\/p>/);
+console.log('PASS exact approved sources manuscript, static mirror, four section order, preserved shell/menu, existing table CSS, six KST times, official homepage URL and unchanged main attribution');

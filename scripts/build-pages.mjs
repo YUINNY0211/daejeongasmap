@@ -13,7 +13,7 @@ fs.mkdirSync(output);
 for(const directory of directories)fs.cpSync(path.join(root,directory),path.join(output,directory),{recursive:true,filter:source=>{const relative=path.relative(root,source);if(fs.lstatSync(source).isSymbolicLink()||relative.split(path.sep).some(part=>part.startsWith('.'))||deny.test(relative))throw Error('Forbidden public build input');return true;}});
 for(const file of files)fs.copyFileSync(path.join(root,file),path.join(output,file));
 // Existing public information pages load these approved manuscripts at runtime.
-const manuscripts=['about.md','contact.md','notice.md','privacy.md','sources.md','terms.md','notices/current-location.md','notices/ontong-2026-12.md'];
+const manuscripts=['faq.md','about.md','contact.md','notice.md','privacy.md','sources.md','terms.md','notices/current-location.md','notices/ontong-2026-12.md'];
 for(const file of manuscripts){const target=path.join(output,'content',file);fs.mkdirSync(path.dirname(target),{recursive:true});fs.copyFileSync(path.join(root,'content',file),target);}
 const manifest=[];
 function walk(directory){for(const entry of fs.readdirSync(directory,{withFileTypes:true})){const file=path.join(directory,entry.name);if(entry.isDirectory())walk(file);else manifest.push({path:path.relative(output,file).replaceAll('\\','/'),sha256:crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex')});}}

@@ -1,7 +1,7 @@
 {
-  "baseline": "2026-12-02-approved-about",
+  "baseline": "2026-12-02-approved-integrated-faq12",
   "site": "https://daejeongasmap.kr/",
-  "deployment": "2da63bdd-1b10-480c-8287-1abcb6ec30d0",
+  "deployment": "c0c557e9-9d5c-4efa-a4aa-488d3ee74877",
   "workerBundleSha256": "bd5e26c180f43b3ce7a685a26cb22124d4f7c3c2b566dc4304f10d5bad15704f",
   "files": [
     {
@@ -90,7 +90,7 @@
     },
     {
       "path": "assets/faq-accordion.js",
-      "sha256": "1715cc8e8a346256402906cfee25f6ca610daffbc85915e53b64241481d09687"
+      "sha256": "f875b464d00be224dfa74c11f937077cb4a4d57f297a29d07ee816ad06f28303"
     },
     {
       "path": "assets/faq-page.css",
@@ -102,7 +102,7 @@
     },
     {
       "path": "assets/faq-return.js",
-      "sha256": "ca32c4a553f350a0b74a8f7d89fda4c34fabbf8fe0d02570426f0fd04e8ab23a"
+      "sha256": "1b48a4d060d1bfd2e27bc8c80074a67cc8693ce8ee588d76a8de55d746956bed"
     },
     {
       "path": "assets/feedback-lookup.css",
@@ -274,7 +274,7 @@
     },
     {
       "path": "assets/resource-popups.js",
-      "sha256": "9869fcb386feae42a422312ad2bf01a94519c066f3cd6f63cefbc2c382e2244e"
+      "sha256": "fe5414cc7582464658d6017604a83c5718683f7dc62ebc24359e8a4602dc86a6"
     },
     {
       "path": "assets/station-labels.css",
@@ -302,7 +302,7 @@
     },
     {
       "path": "citizen-page.js",
-      "sha256": "a3c72ceb4cc5b98818f5fda9ecb051c68cc493ea728dee263a467b49c43948a0"
+      "sha256": "e288cdb439f7053b2e40c5429db9f9f9741707c609bf9812f9dae8133d7effb6"
     },
     {
       "path": "citizen-ui.css",
@@ -319,6 +319,10 @@
     {
       "path": "content/contact.md",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "content/faq.md",
+      "sha256": "f4a84c76096f98afdd030231119fe4f573b518d99e47e3958e9669678c74cad7"
     },
     {
       "path": "content/notice.md",
@@ -338,7 +342,7 @@
     },
     {
       "path": "content/sources.md",
-      "sha256": "18eae7d027156a6f6ed6f51891723e751915f6d5bca60b0be62e70e773f36798"
+      "sha256": "b15e842c858ed0fd54467cf97a754634649e48661e6e5710e3a0c3594f37da01"
     },
     {
       "path": "content/terms.md",
@@ -346,7 +350,7 @@
     },
     {
       "path": "faq.html",
-      "sha256": "2b6946d0b9ae98fbe11e42cb4f40db8892c84c3b1627bcc7f9ebd32acb6374bf"
+      "sha256": "dd80aabf3cc2513a2effbf5fc7da4398ddda5429c9d83f06238ea5148760326f"
     },
     {
       "path": "fuel-data.js",
@@ -486,7 +490,7 @@
     },
     {
       "path": "index.html",
-      "sha256": "cdb8a5d943c9defc66242a216dcdf6e3c43fd30ae2d9bf97033fcc62f0f349b8"
+      "sha256": "8170f36a0fc8c857713fdb1deb9238a1cb09e6cef578e9af921754ffa82b24ac"
     },
     {
       "path": "manifest.webmanifest",
@@ -498,7 +502,7 @@
     },
     {
       "path": "notice/index.html",
-      "sha256": "ce5c3bb143365c795e9c89142c64abee2f767fc69c4a5f1b5da45ffc17660401"
+      "sha256": "993d36dabb269715bc3624c1f0f750bb392da53566be4e075109ce529a8148bf"
     },
     {
       "path": "ops/index.html",
@@ -518,7 +522,7 @@
     },
     {
       "path": "scripts/build-pages.mjs",
-      "sha256": "2045529003fac94f6e14bb8c0a8d0c8067eb54d5da3f9cc7fdc913316da24913"
+      "sha256": "d990069ed69aa18e65e76d4070f52f7473ec65a494e0171fee6049d53a772dc8"
     },
     {
       "path": "sitemap.xml",
@@ -526,7 +530,7 @@
     },
     {
       "path": "sources/index.html",
-      "sha256": "1216a09be893725986cfb86ef9ca639db17887e1d7056c1cd2dc6d2fb3e71c1f"
+      "sha256": "436862ab1d662c653cb09b168654700d85931b9580f909b45aa46050edf9e268"
     },
     {
       "path": "terms/index.html",
@@ -538,12 +542,12 @@
     },
     {
       "path": "updates/index.html",
-      "sha256": "ded9447e539454420fe8236d156237b14d13b3501fef6b1f66c52d42265cd4c6"
+      "sha256": "e4094d6ec6880cbe275b5ee3b88205671a892a41f9a952861e98961ef2b8bc06"
     },
     {
       "path": "workers/fuel/index.js",
       "sha256": "15c3957bcbe287837bb9a954413c615a69b55ae8c25cb74e391ff4762c40616b"
     }
   ],
-  "previousDeployment": "18e90d95-757a-4e26-930b-0a278e594e15"
+  "previousDeployment": "2da63bdd-1b10-480c-8287-1abcb6ec30d0"
 }

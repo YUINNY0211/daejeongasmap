@@ -1,0 +1,10 @@
+import fs from 'node:fs';import assert from 'node:assert/strict';
+const read=f=>fs.readFileSync(f,'utf8'),notice=read('notice/index.html'),updates=read('updates/index.html'),index=read('index.html');
+const title='유가 정보 연동 및 서비스 편의 기능 개선',announcement='유가 정보 및 주유비 계산기 추가 ⛽';
+const entry=updates.match(/<details\b[^>]*>[\s\S]*?<\/details>/)[0];assert.ok(entry.includes(title));assert.ok(entry.includes('2026.12.02'));assert.equal((entry.match(/<li>/g)||[]).length,6);assert.equal((updates.match(/<details\b/g)||[]).length,3);
+const service=notice.slice(notice.indexOf('id="notice-service-panel"')),item=service.match(/<details\b[^>]*>[\s\S]*?<\/details>/)[0];assert.ok(item.includes(announcement));assert.equal((item.match(/<li>/g)||[]).length,4);assert.ok(item.includes('※ 실제 판매가격 및 캐시백 지급액은 방문 시점과 개인별 이용 조건에 따라 달라질 수 있습니다.'));
+assert.ok(!notice.includes('독립 상세 페이지에서 보기'));assert.ok(!/<a\b/.test(item));assert.ok(fs.existsSync('notice/current-location/index.html'));assert.ok(notice.includes('policy-2026-12'));
+const popup=read('assets/resource-popups.js');assert.ok(popup.includes(title));assert.ok(index.includes(announcement));assert.ok(index.includes('유가 정보 출처: 한국석유공사 오피넷'));assert.ok(!index.includes('class="card opinet-card"'));
+for(const file of ['index.html','faq.html'])assert.ok(!read(file).includes('오피넷 이동</a>'));
+assert.ok(read('sources/index.html').includes('한국석유공사 오피넷(Opinet)'));
+console.log('PASS approved update/notice copy, native details, retained old records/routes/policy, overview synchronization and plain attribution; sources page retains Opinet attribution');
