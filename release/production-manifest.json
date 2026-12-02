@@ -1,7 +1,7 @@
 {
-  "baseline": "2026-12-02",
+  "baseline": "2026-12-02-approved-about",
   "site": "https://daejeongasmap.kr/",
-  "deployment": "18e90d95-757a-4e26-930b-0a278e594e15",
+  "deployment": "2da63bdd-1b10-480c-8287-1abcb6ec30d0",
   "workerBundleSha256": "bd5e26c180f43b3ce7a685a26cb22124d4f7c3c2b566dc4304f10d5bad15704f",
   "files": [
     {
@@ -14,7 +14,7 @@
     },
     {
       "path": "about/index.html",
-      "sha256": "8dc9ef61e055447e3566cfe5df7acb2361ddebdedcb92ce7f9f89d1a32261da2"
+      "sha256": "3d147f5418a0699e9ed1af5efcf107ce3404dd64d705ca48277a4768a91aaa8d"
     },
     {
       "path": "apple-touch-icon.png",
@@ -314,7 +314,7 @@
     },
     {
       "path": "content/about.md",
-      "sha256": "47361cb90721be1bf97965f7668dd03e060309b27640c74d07b8bff1939aede7"
+      "sha256": "9630683ce59c78aac6109047d41da55edf01a120a5322dca1f22e493476475a6"
     },
     {
       "path": "content/contact.md",
@@ -544,5 +544,6 @@
       "path": "workers/fuel/index.js",
       "sha256": "15c3957bcbe287837bb9a954413c615a69b55ae8c25cb74e391ff4762c40616b"
     }
-  ]
+  ],
+  "previousDeployment": "18e90d95-757a-4e26-930b-0a278e594e15"
 }
