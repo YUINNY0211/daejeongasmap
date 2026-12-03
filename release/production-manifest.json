@@ -1,7 +1,7 @@
 {
   "baseline": "2026-12-03-integrated-admin",
   "site": "https://daejeongasmap.kr/",
-  "deployment": "64142d9d-10d9-42b4-8e9f-dd1fc1c3d0f0",
+  "deployment": "127024e7-cbde-4f98-8a92-7b21bcbc4f34",
   "workerBundleSha256": "bd5e26c180f43b3ce7a685a26cb22124d4f7c3c2b566dc4304f10d5bad15704f",
   "files": [
     {
@@ -490,7 +490,7 @@
     },
     {
       "path": "index.html",
-      "sha256": "f973768677c39d277293c5d29037d2e20c811c98e413f3aaf34e126a03671cf0"
+      "sha256": "88b1b416ec1bd7c3d5cfac49e904f2aa7e803a0c4f9b344de72d84a92c1601e2"
     },
     {
       "path": "manifest.webmanifest",
@@ -587,7 +587,15 @@
     {
       "path": "functions/_lib/service-achievements.js",
       "sha256": "81dd31c42acaa338bcf25c1c6ded324ab5479948d00ce2e5c515c110f8af539d"
+    },
+    {
+      "path": "assets/map-layout.css",
+      "sha256": "095547eecfe6824da395c6c52f96628aa94f37041c37767028b226b2e4147273"
+    },
+    {
+      "path": "assets/map-layout.js",
+      "sha256": "2c0394991f4b128b665b44d1c049934ec27492a20c2b6ca581643621985f0faf"
     }
   ],
-  "previousDeployment": "c45182cc-2f99-4bfe-8a15-8dafd9e3e7ea"
+  "previousDeployment": "64142d9d-10d9-42b4-8e9f-dd1fc1c3d0f0"
 }
