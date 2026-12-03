@@ -566,7 +566,13 @@ function openPage(key){
 function closeModal(){$('modal').hidden=true}
 function renderFeedback(){}
 function resizeMap(){
- if(!map)return;const rect=$(document.body.classList.contains('map-fullscreen')?'map':'mapViewport').getBoundingClientRect(),width=Math.round(document.body.classList.contains('map-fullscreen')&&window.innerWidth>=768?$('mapViewport').getBoundingClientRect().width:rect.width),height=Math.round(rect.height);
+ if(!map)return;
+ // Measure the parent, never the SDK's previous inline size.
+ const viewport=$('mapViewport'),rect=viewport.getBoundingClientRect();
+ const fullscreen=document.body.classList.contains('map-fullscreen');
+ const dock=document.querySelector('.dock'),dockRect=fullscreen&&dock&&getComputedStyle(dock).display!=='none'?dock.getBoundingClientRect():null;
+ const bottom=dockRect&&dockRect.top<rect.bottom&&dockRect.bottom>rect.top?Math.max(rect.top,dockRect.top):rect.bottom;
+ const width=Math.round(rect.width),height=Math.round(bottom-rect.top);
  if(width<=0||height<=0)return;const size=map.getSize();
  if(size.width!==width||size.height!==height)map.setSize(new naver.maps.Size(width,height));
 }
@@ -632,7 +638,7 @@ function syncMapViewport(){
  // Visual viewport follows the mobile keyboard and browser address bar.
  const height=window.visualViewport?.height||window.innerHeight;
  document.documentElement.style.setProperty('--map-viewport-height',height+'px');
- requestAnimationFrame(()=>{if(map){resizeMap();pinVisibility?.request(false);}});
+ requestAnimationFrame(()=>{if(map){resizeMap();pinVisibility?.request(false);requestAnimationFrame(()=>{if(map)resizeMap();});}});
 }
 window.visualViewport?.addEventListener('resize',syncMapViewport);
 window.addEventListener('resize',syncMapViewport);
@@ -677,7 +683,7 @@ $('mapBack').onclick=returnToHome;$('mapHomeText').onclick=returnToHome;
 // Keep SDK marker/background handlers intact; sheet and dialog clicks are excluded.
 $('map').addEventListener('click',enterMapFullscreen);
 $('searchInput').oninput=()=>{clearPin();locationSearchQuery=null;$('searchStatus').textContent='';renderAll();autoSuggest()};$('searchInput').onfocus=()=>renderSuggestions();$('searchInput').onblur=()=>setTimeout(()=>$('suggestions').hidden=true,150);$('searchInput').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();runSearch()}if(e.key==='Escape')$('suggestions').hidden=true};$('searchGo').onclick=()=>{enterMapFullscreen();runSearch()};
-let mapResizeObserver=null;function setupMapResize(){if(mapResizeObserver||!window.ResizeObserver)return;let previousWidth=0,previousHeight=0;mapResizeObserver=new ResizeObserver(entries=>{const {width,height}=entries[0].contentRect;if(width===previousWidth&&height===previousHeight)return;previousWidth=width;previousHeight=height;requestAnimationFrame(()=>{if(!map)return;resizeMap();pinVisibility?.request(true);});});mapResizeObserver.observe($('mapViewport'));}
+let mapResizeObserver=null;function setupMapResize(){if(mapResizeObserver||!window.ResizeObserver)return;mapResizeObserver=new ResizeObserver(()=>{requestAnimationFrame(()=>{if(!map)return;resizeMap();pinVisibility?.request(true);});});mapResizeObserver.observe($('mapViewport'));const dock=document.querySelector('.dock');if(dock)mapResizeObserver.observe(dock);}
 /* calculator-selection:start */window.addEventListener("gasmap:calculator-pick-station",event=>{feedbackLookup?.reset();window.GasMapFuel.fuel=event.detail.fuel;window.GasMapFuel.filterFuel=event.detail.fuel;for(const b of document.querySelectorAll("#mapFuelOptions [data-fuel]"))b.setAttribute("aria-pressed",String(b.dataset.fuel===event.detail.fuel));enterSelectionMap();renderAll();window.GasMapFuel.updateComparison();document.getElementById("map-section").scrollIntoView({block:"start"});});/* calculator-selection:end */
 function closeStation({keepView=false}={}){if(keepView||feedbackLookup?.isActive()){++mapFocusVersion;pinVisibility?.cancel();cancelAuto();cancelSearch();selectedStation=null;CitizenPage.close();renderPanel();drawMarkers();return;}const previous=selectedStation;pinVisibility?.cancel();selectedStation=null;CitizenPage.close();$('map-section').classList.remove('has-station');drawMarkers();requestAnimationFrame(()=>{if(map){resizeMap();if(previous)map.setCenter(new naver.maps.LatLng(previous.lat,previous.lng));}});}
 $('map-section').appendChild($('stationPanel'));

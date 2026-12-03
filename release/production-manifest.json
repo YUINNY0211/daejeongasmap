@@ -1,7 +1,7 @@
 {
   "baseline": "2026-12-03-integrated-admin",
   "site": "https://daejeongasmap.kr/",
-  "deployment": "e7f5622f-4700-4c3d-8318-2964e57367b9",
+  "deployment": "02d8e453-5fd4-49e3-9027-aa1e68de2cab",
   "workerBundleSha256": "bd5e26c180f43b3ce7a685a26cb22124d4f7c3c2b566dc4304f10d5bad15704f",
   "files": [
     {
@@ -490,7 +490,7 @@
     },
     {
       "path": "index.html",
-      "sha256": "66b169eea570262d0e19d0dfe2dc24565f09ac842a26e4aa5e0d98f4e8771982"
+      "sha256": "0477eafb3b553ebe9d14fc8c037b8f0b8a31868079adff0d0bd26b459cea173a"
     },
     {
       "path": "manifest.webmanifest",
@@ -597,5 +597,5 @@
       "sha256": "9418b1ed11e7cabb25e09075666da715b6703de757698dab395390c52ac432ea"
     }
   ],
-  "previousDeployment": "127024e7-cbde-4f98-8a92-7b21bcbc4f34"
+  "previousDeployment": "e7f5622f-4700-4c3d-8318-2964e57367b9"
 }
