@@ -15,7 +15,7 @@ for(const host of ['https://preview.daejeongasmap.pages.dev','https://daejeongas
  assert.equal(response.status,403);assert.match(response.headers.get('X-Robots-Tag'),/noindex/);assert.equal(response.headers.get('Cache-Control'),'no-store');
 }
 const html=fs.readFileSync('ops/index.html','utf8'),js=fs.readFileSync('assets/ops.js','utf8'),citizen=fs.readFileSync('citizen-page.js','utf8'),index=fs.readFileSync('index.html','utf8');
-assert.equal((html.match(/class="kpi (mint|blue|sand|violet)"/g)||[]).length,4);
+assert.ok(html.includes('id="dashboardKpis"')); // Runtime five-card coverage: dashboard-redesign local browser check.
 assert.ok(html.includes('ops.css'));assert.ok(html.includes('route'));assert.ok(html.includes('noindex,nofollow,noarchive'));
 assert.ok(citizen.includes('情報')===false);assert.ok(citizen.includes('정보 오류 및 개선사항'));
 assert.ok(!index.includes('data-category="site"'));assert.ok(!citizen.includes('site_improvement'));

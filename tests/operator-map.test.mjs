@@ -1,0 +1,26 @@
+import assert from 'node:assert/strict';import fs from 'node:fs';
+import {createDatabase,origin,localEnv,localSecrets} from './helpers/local-api.mjs';
+import {handleOperatorMap,operatorHtml} from '../functions/_lib/operator-map.js';
+import {handleMetrics} from '../functions/_lib/metrics.js';
+import {handle as citizen} from '../functions/_lib/citizen.js';
+import {onRequest as middleware} from '../functions/ops/_middleware.js';
+const fixture=createDatabase();fixture.sql.exec(fs.readFileSync('migrations/operations-001.sql','utf8'));fixture.sql.exec(fs.readFileSync('migrations/operations-citizen-003.sql','utf8'));
+const env={...localEnv(fixture.DB,localSecrets()),METRICS_DB:fixture.DB,METRICS_ENABLED:'true',METRICS_OUTBOX_ENABLED:'true',LOCAL_ADMIN_TEST_TOKEN:'a'.repeat(32)};
+const request=(path,body,auth=true)=>new Request(origin+path,{method:body?'POST':'GET',headers:{...(auth?{'X-Local-Admin':env.LOCAL_ADMIN_TEST_TOKEN}:{}),...(body?{'Content-Type':'application/json',Origin:origin}:{} )},...(body?{body:JSON.stringify(body)}:{})});
+const assets={fetch:async()=>new Response('<html><head><script src="/assets/metrics-client.js?v=x"></script><script src="https://static.cloudflareinsights.com/beacon.min.js"></script></head><body>same map</body></html>',{headers:{'Content-Type':'text/html'}})};
+assert.equal((await handleOperatorMap({env,request:request('/ops/map/',null,false)},{assets})).status,403);
+assert.equal((await handleOperatorMap({env:{...env,LOCAL_TEST_MODE:'false'},request:new Request('https://daejeongasmap.kr/ops/map/')},{assets})).status,403);
+const page=await middleware({env,request:request('/ops/map/'),next:()=>handleOperatorMap({env,request:request('/ops/map/')},{assets})});assert.equal(page.status,200);assert.match(page.headers.get('Cache-Control'),/no-transform/);const html=await page.text();assert.ok(html.includes('same map'));assert.ok(html.includes('/assets/operator-map.js'));assert.ok(!html.includes('beacon.min.js'));assert.ok(!html.includes('metrics-client.js'));
+const normal=await handleMetrics({env,request:request('/api/metrics/config?operator_test=1')});assert.equal((await normal.json()).enabled,true);
+const mode=await handleOperatorMap({env,request:request('/ops/map/api/metrics/config')});assert.equal((await mode.json()).enabled,false);
+const batch={batchId:crypto.randomUUID(),createdAt:Date.now(),events:[{metric:'search'}]};
+assert.equal((await handleOperatorMap({env,request:request('/ops/map/api/metrics/batch',batch)})).status,200);assert.equal(fixture.sql.prepare('SELECT COUNT(*) n FROM metric_daily').get().n,0);
+assert.equal((await handleMetrics({env,request:request('/api/metrics/batch',batch)})).status,200);assert.equal(fixture.sql.prepare('SELECT SUM(value) n FROM metric_daily').get().n,1);
+// Real citizen registration still works, but its anonymous usage outbox stays empty.
+const fetcher=async(_,options)=>{const b=JSON.parse(options.body);return Response.json({success:true,hostname:'127.0.0.1',action:'reports'});};
+const deps={citizen:c=>citizen(c,{fetch:fetcher})};
+const data={stationId:222,status:'received',manageToken:'b'.repeat(64),clientId:'c'.repeat(64)};
+const proofResponse=await handleOperatorMap({env,request:request('/ops/map/api/citizen/request',{kind:'reports',data})},deps);assert.equal(proofResponse.status,200);
+const proof=await proofResponse.json();const registered=await handleOperatorMap({env,request:request('/ops/map/api/citizen/reports',{...data,...proof,turnstileToken:'local-preview-token'})},deps);assert.equal(registered.status,201);
+assert.equal(fixture.sql.prepare('SELECT COUNT(*) n FROM citizen_reports').get().n,1);assert.equal(fixture.sql.prepare('SELECT COUNT(*) n FROM ops_metric_outbox').get().n,0);assert.equal(fixture.sql.prepare('SELECT SUM(value) n FROM metric_daily').get().n,1);
+fixture.close();console.log('PASS authenticated scope, normal counting, mode exclusion, no-transform through middleware, beacon removal, real registration without usage outbox');

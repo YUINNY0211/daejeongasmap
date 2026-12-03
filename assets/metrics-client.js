@@ -1,9 +1,9 @@
 import {validateMetric,DIMENSIONS} from './metrics-contract.js';
-// Opt-in server configuration; no cookie, visitor ID, localStorage or third party.
-let enabled=false,pending=[],sending=null,retry=null;
+// No visitor ID/cookie/third party. Optional date-only storage needs explicit opt-in.
+let enabled=false,pending=[],sending=null,retry=null,observeVisits=null;
 const batchId=()=>typeof crypto.randomUUID==='function'?crypto.randomUUID():[...crypto.getRandomValues(new Uint8Array(16))].map(n=>n.toString(16).padStart(2,'0')).join('');
 function record(metric,dimension=''){
- if(!enabled)return;
+ if(!enabled||['address_copy','phone_request'].includes(metric))return;
  try{const event=validateMetric({metric,dimension});if(pending.length<100)pending.push(event);if(['route_request','phone_request','opinet_request'].includes(metric))flush();}catch{}
 }
 async function flush(force=false){
@@ -16,8 +16,11 @@ async function flush(force=false){
 }
 window.GasMetrics={record,flush};
 async function init(){
- try{const r=await fetch('/api/metrics/config',{cache:'no-store',credentials:'same-origin'});if(!r.ok)return;enabled=(await r.json()).enabled===true;}catch{return;}
+ if(window.GasOperatorMode?.excluded===true)return;
+ let config;
+ try{const r=await fetch('/api/metrics/config',{cache:'no-store',credentials:'same-origin'});if(!r.ok)return;config=await r.json();enabled=config.enabled===true;}catch{return;}
  if(!enabled)return;
+ if(config.visitClassificationEnabled||config.homeLaunchEnabled){const {collectVisitObservation}=await import('./visit-observation.js');observeVisits=()=>collectVisitObservation(config).catch(()=>{});observeVisits();}
  const page=location.pathname.split('/').filter(Boolean)[0]?.replace(/\.html$/,'');
  if(DIMENSIONS.page.includes(page))record('info_page',page);
  document.addEventListener('click',event=>{
@@ -31,7 +34,7 @@ async function init(){
  document.addEventListener('toggle',event=>{if(!event.target.matches?.('.faq-item')||!event.target.open)return;const id=event.target.id?.match(/faq-(\d+)/)?.[1]||(page==='faq'?String([...document.querySelectorAll('.faq-item')].indexOf(event.target)+1):null);if(id)record('faq_item',id);},true);
  const panel=document.getElementById('stationPanel');let visibleKey='';
  if(panel)new MutationObserver(()=>{const key=panel.hidden?'':panel.dataset.stationId||'';if(key&&key!==visibleKey)record('station_detail',key);visibleKey=key;}).observe(panel,{attributes:true,attributeFilter:['hidden','data-station-id']});
- setInterval(flush,5000);
+ setInterval(()=>{flush();observeVisits?.();},5000);
  document.addEventListener('visibilitychange',()=>flush(document.visibilityState==='hidden'));
  window.addEventListener('pagehide',()=>flush(true));
 }
