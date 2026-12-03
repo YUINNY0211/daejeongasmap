@@ -1,7 +1,7 @@
 {
   "baseline": "2026-12-03-integrated-admin",
   "site": "https://daejeongasmap.kr/",
-  "deployment": "02d8e453-5fd4-49e3-9027-aa1e68de2cab",
+  "deployment": "97a3b41f-c14f-41b5-b835-65914fd4f9b2",
   "workerBundleSha256": "bd5e26c180f43b3ce7a685a26cb22124d4f7c3c2b566dc4304f10d5bad15704f",
   "files": [
     {
@@ -34,7 +34,7 @@
     },
     {
       "path": "assets/calculator-stations.js",
-      "sha256": "48c42474d31ba88165dae7a464b7077beef886fd5cac1681b7a1d091f55c1d72"
+      "sha256": "c0c126a83237b6b5a4ca941a842c34884f0dff5d113ce2325f00b5d33ec09a76"
     },
     {
       "path": "assets/cashback-guide-original.png",
@@ -134,7 +134,7 @@
     },
     {
       "path": "assets/fuel-calculator.js",
-      "sha256": "a03392ff2f439ffeb1d7053b3ea165128f73b034b548a4b72e52982ee602ac87"
+      "sha256": "87ad5768f5a330ec003d9e37d04e9a4e53533de7fce02cf718a731ce82c1cc29"
     },
     {
       "path": "assets/fuel-prices.js",
@@ -490,7 +490,7 @@
     },
     {
       "path": "index.html",
-      "sha256": "0477eafb3b553ebe9d14fc8c037b8f0b8a31868079adff0d0bd26b459cea173a"
+      "sha256": "f552504947650403269d97184c99a1d7083b0290f064e1abe29640a14703697c"
     },
     {
       "path": "manifest.webmanifest",
@@ -590,12 +590,12 @@
     },
     {
       "path": "assets/map-layout.css",
-      "sha256": "30acceb08df6b042fc1271b59d9fb21afe295550521879d64a99dfe9498d1fb3"
+      "sha256": "5cb9df9f1a926167bc4eaa23894f4de3caa7ca2919e716eb423a0b3e4038e1a6"
     },
     {
       "path": "assets/map-layout.js",
       "sha256": "9418b1ed11e7cabb25e09075666da715b6703de757698dab395390c52ac432ea"
     }
   ],
-  "previousDeployment": "e7f5622f-4700-4c3d-8318-2964e57367b9"
+  "previousDeployment": "02d8e453-5fd4-49e3-9027-aa1e68de2cab"
 }

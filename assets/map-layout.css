@@ -46,3 +46,38 @@ body.map-fullscreen #stationPanel,body.map-fullscreen #map-section.has-station #
  .map-fuel-reveal.has-more::after{content:'›';position:absolute;right:0;top:0;bottom:0;display:grid;place-items:center;width:14px;background:linear-gradient(90deg,transparent,#f1f7f3 45%);color:#176b45;font-size:18px;pointer-events:none}
  .map-fuel-reveal:not(.is-open)::after{display:none}
 }
+/* Preview: the installed layout keeps the verified parent-based SDK sizing. */
+#search-section.searchbox .search-row .search-go{background:#f2f7f4;color:var(--g)}
+@media(max-width:767px){body.map-fullscreen>.dock{display:none}}
+#mapCalculator{position:absolute;z-index:26;left:6px;right:6px;bottom:21px;max-height:calc(100% - var(--map-controls-height,150px) - 75px);background:#fff;border:1px solid #d7e4dc;border-radius:16px;box-shadow:0 4px 18px #183d2d25;overflow:auto;overscroll-behavior:contain;animation:mapCalcRise .2s ease-out}
+#mapCalculator[hidden]{display:none}
+.map-calc-handle{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:44px;padding:5px 10px;border:0;background:#f2f7f4;color:#176b45;font:inherit;font-weight:750;touch-action:none;border-radius:15px 15px 0 0}
+.map-calc-handle i{width:28px;height:4px;background:#a7bbae;border-radius:99px;flex:none}
+#mapCalculator.is-collapsed>[data-map-calculator-mount]{display:none}
+#mapCalculator #fuelCalculator{margin:0;border:0;padding:8px 10px}
+#mapCalculator .calc-title,#mapCalculator .calc-preview,#mapCalculator .calc-station-picker{display:none}
+#mapCalculator .calc-context{margin:0 0 4px;font-size:11px}
+#mapCalculator .calc-fuels,#mapCalculator .calc-types{margin:5px 0}
+#mapCalculator .calc-notes{font-size:11px}
+@keyframes mapCalcRise{from{transform:translateY(30px);opacity:0}to{transform:translateY(0);opacity:1}}
+@media(min-width:768px){
+ .calculator-sheet{align-items:center;padding-top:4vh;box-sizing:border-box}
+ .calculator-sheet-body{max-height:86dvh;border-radius:18px}
+ #mapCalculator{left:50%;right:auto;top:53%;bottom:auto;transform:translate(-50%,-50%);width:min(560px,calc(100% - 40px));max-height:72%;animation:none}
+}
+@media(prefers-reduced-motion:reduce){#mapCalculator{animation:none}}
+/* Both map modes share the approved cashback bar, including the exit control. */
+body.map-fullscreen :is(#feedbackLookupBar,#calculatorPickBar){box-sizing:border-box;align-items:center;justify-content:space-between;gap:4px;width:auto;min-height:44px;padding:5px 8px;border:0;border-radius:40px;background:linear-gradient(110deg,#124d38,#237a54,#42a67c,#237a54,#124d38);background-size:300% 100%;animation:glowflow 5s ease-in-out infinite;box-shadow:0 3px 9px #17664425;color:#f1fff6;font-size:13px;font-weight:650;white-space:nowrap;isolation:isolate;overflow:hidden}
+body.map-fullscreen :is(#feedbackLookupBar,#calculatorPickBar)>.lookup-mode-label{position:relative;z-index:1;display:inline-flex;align-items:center;font-size:12px;gap:3px}
+body.map-fullscreen :is(#feedbackLookupExit,#calculatorPickBar>button){position:relative;z-index:1;flex:none;background:#fff;color:#185d42;border:0;border-radius:22px;padding:6px 4px;font-size:12px;font-weight:800;min-height:28px;white-space:nowrap}
+@media(min-width:768px) and (hover:hover) and (pointer:fine){body.map-fullscreen :is(#feedbackLookupBar,#calculatorPickBar){font-size:15px}body.map-fullscreen :is(#feedbackLookupExit,#calculatorPickBar>button){font-size:14px}}
+@media(max-width:767px),(pointer:coarse){
+ body.map-fullscreen :is(#feedbackLookupBar,#calculatorPickBar){animation:none}
+ body.map-fullscreen :is(#feedbackLookupBar,#calculatorPickBar)::before{content:'';position:absolute;left:0;top:0;width:300%;height:100%;z-index:0;pointer-events:none;background:linear-gradient(110deg,#124d38,#237a54,#42a67c,#237a54,#124d38);transform:translate3d(0,0,0);will-change:transform;animation:lookup-mobile-glowflow 5s ease-in-out infinite}
+}
+#fuelCalculator [data-litre-saving]{color:#007A70;font-size:.8em;font-weight:600;white-space:nowrap}
+#fuelCalculator [data-litre-saving][hidden]{display:none}
+@media(min-width:768px){#mapCalculator{left:10px;right:auto;top:auto;bottom:calc(var(--map-dock-height,54px) + 24px);transform:none;width:min(560px,calc(100% - 20px));max-height:calc(100% - var(--map-controls-height,150px) - var(--map-dock-height,54px) - 85px)}}
+@media(prefers-reduced-motion:reduce){body.map-fullscreen :is(#feedbackLookupBar,#calculatorPickBar),body.map-fullscreen :is(#feedbackLookupBar,#calculatorPickBar)::before{animation:none}}
+/* Shared savings text style in every calculator. */
+#mapCalculator #fuelCalculator [data-litre-saving]{color:#007A70;font-weight:600}
