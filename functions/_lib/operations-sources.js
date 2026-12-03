@@ -18,9 +18,10 @@ export function citizenSnapshot(cf,start,end){
  const range=rows=>rows.filter(r=>r.day>=start&&r.day<=end);
  return {status:'읽기 조회',queried_at:cf.queried_at,suggestions:range(suggestions),feedback:range(feedback),source:'운영 D1 SELECT',note:'접수일 기준 현재 보존 레코드/처리 상태. 삭제·변경 전 원래 이벤트 총수나 처리 이력 아님. 이메일과 합산하지 않음.'};
 }
-export async function operationsSources(env,start,end){
+export async function operationsSources(env,start,end,contextStart=start){
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(contextStart||'')||contextStart>start||Date.parse(start)-Date.parse(contextStart)>31*86400000)throw Error('invalid_context_range');
  let files;
- try{files=env.OPS_SOURCE_LOADER?await env.OPS_SOURCE_LOADER(start,end):await storedSources(env.METRICS_DB,start,end);}catch{files={};}
+ try{files=env.OPS_SOURCE_LOADER?await env.OPS_SOURCE_LOADER(contextStart,end):await storedSources(env.METRICS_DB,contextStart,end);}catch{files={};}
  const gmail=files.gmail?.days?.filter(d=>d.day>=start&&d.day<=end)||[];
  const traffic=trafficSnapshot(files.rum,start,end);
  traffic.cumulative=await trafficRollup(env.OPS_ARCHIVE_DB||env.METRICS_DB,end);

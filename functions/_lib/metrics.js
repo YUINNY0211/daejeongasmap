@@ -1,8 +1,9 @@
+import {serviceAchievements} from './service-achievements.js';
 import {drainMetricOutbox} from './metrics-delivery.js';
 import {buildOperatingReport} from './operations-report.js';
 import {handleOpsCitizen} from './ops-citizen.js';
 import {operationsSources} from './operations-sources.js';
-import {dashboardDays,dashboardCsv} from '../../assets/ops-dashboard-model.js';
+import {dashboardDays,dashboardCsv,groupDashboardMonths} from '../../assets/ops-dashboard-model.js';
 import {admin,body,fields,origin,json,Fault,fail} from './security.js';
 import {validateMetric,CLIENT_METRICS} from '../../assets/metrics-contract.js';
 import {visitFeatureEnabled} from './visit-observation-policy.js';
@@ -73,12 +74,13 @@ export async function handleMetrics({request,env},deps={}){
    return json({reports:rows,report:report?JSON.parse(report.payload):null});
   }
   if(route==='citizen'){const actor=await authorize(request,env);const test=url.searchParams.get('scope')==='local_test'&&env.LOCAL_TEST_MODE==='true';const citizenEnv=env.OPS_CITIZEN_READ_DB&&!test?{...env,DB:env.OPS_CITIZEN_READ_DB,LOCAL_TEST_MODE:'false',OPS_ADMIN_WRITES_ENABLED:'false'}:env;return await handleOpsCitizen(request,citizenEnv,actor,deps.now??Date.now());}
+  if(route==='achievements'){await authorize(request,env);if(request.method!=='GET')fail(405,'method_not_allowed');return json(await serviceAchievements(env,dayKST(Date.now())));}
   if(route==='integrations'){
    await authorize(request,env);if(request.method!=='GET')fail(405,'method_not_allowed');
    const start=url.searchParams.get('start')||dayKST(Date.now()),end=url.searchParams.get('end')||start;
    const valid=d=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&!Number.isNaN(Date.parse(d))&&new Date(d+'T00:00:00Z').toISOString().slice(0,10)===d;
    if(!valid(start)||!valid(end)||start>end||Date.parse(end)-Date.parse(start)>366*5*86400000)fail(400,'invalid_range');
-   const period=url.searchParams.get('period')||'day';if(!['day','week','month','year','cumulative'].includes(period))fail(400,'invalid_period');return json(await operationsSources({...env,OPS_PERIOD:period},start,end));
+   const period=url.searchParams.get('period')||'day';if(!['day','week','month','year','cumulative'].includes(period))fail(400,'invalid_period');return json(await operationsSources({...env,OPS_PERIOD:period},start,end,url.searchParams.get('contextStart')||start));
   }
   if(route==='batch'){
    if(!configured(env))return json({error:'metrics_disabled'},503);
@@ -93,18 +95,19 @@ export async function handleMetrics({request,env},deps={}){
   const end=url.searchParams.get('end')||dayKST(Date.now()),start=url.searchParams.get('start')||end,period=url.searchParams.get('period')||'day';
   const valid=value=>/^\d{4}-\d{2}-\d{2}$/.test(value)&&!Number.isNaN(Date.parse(value))&&new Date(value+'T00:00:00Z').toISOString().slice(0,10)===value;
   if(!valid(start)||!valid(end)||start>end||Date.parse(end)-Date.parse(start)>366*5*86400000||!['day','week','month','year','cumulative'].includes(period))fail(400,'invalid_range');
+  const contextStart=url.searchParams.get('contextStart')||start;if(!valid(contextStart)||contextStart>start||Date.parse(start)-Date.parse(contextStart)>31*86400000)fail(400,'invalid_context_range');
   const localTest=url.searchParams.get('scope')==='local_test'&&env.LOCAL_TEST_MODE==='true';
   const realOnly=env.LOCAL_DASHBOARD_REAL_ONLY==='true'&&!localTest;
   const featureDB=realOnly?env.OPS_METRICS_READ_DB:env.METRICS_DB;
-  const rows=featureDB?(await featureDB.prepare("SELECT day,source,metric,dimension,value FROM metric_daily WHERE day>=? AND day<=? AND metric<>'suggestion_site' ORDER BY day,source,metric,dimension LIMIT 20001").bind(start,end).all()).results:[];
+  const rows=featureDB?(await featureDB.prepare("SELECT day,source,metric,dimension,value FROM metric_daily WHERE day>=? AND day<=? AND metric<>'suggestion_site' ORDER BY day,source,metric,dimension LIMIT 20001").bind(contextStart,end).all()).results:[];
   const observationDB=realOnly?env.LOCAL_VISIT_OBSERVATION_DB:featureDB;
-  if(realOnly&&observationDB){const local=(await observationDB.prepare("SELECT day,source,metric,dimension,value FROM metric_daily WHERE day>=? AND day<=? AND metric IN ('visit_classification','launch_mode') ORDER BY day").bind(start,end).all()).results;rows.push(...local);}
+  if(realOnly&&observationDB){const local=(await observationDB.prepare("SELECT day,source,metric,dimension,value FROM metric_daily WHERE day>=? AND day<=? AND metric IN ('visit_classification','launch_mode') ORDER BY day").bind(contextStart,end).all()).results;rows.push(...local);}
   const collection={scope:realOnly&&observationDB?'local_browser_observations':'stored_observations'};
   for(const [key,metric]of [['returningStart','visit_classification'],['homeStart','launch_mode']])collection[key]=observationDB?(await observationDB.prepare('SELECT MIN(day) value FROM metric_daily WHERE metric=?').bind(metric).first())?.value:null;
-  if(rows.length>20000)fail(413,'range_too_large');const summary=aggregate(rows,period);
+  if(rows.length>20000)fail(413,'range_too_large');const summary=aggregate(rows.filter(r=>r.day>=start&&r.day<=end),period);
   const stationIds=[...new Set(rows.filter(r=>r.metric==='station_detail'&&/^[1-9]\d{0,5}$/.test(r.dimension)).map(r=>Number(r.dimension)))];
   const stations={};if(stationIds.length&&env.DB){const found=(await env.DB.prepare('SELECT id,display_name FROM citizen_stations WHERE id IN ('+stationIds.map(()=>'?').join(',')+')').bind(...stationIds).all()).results;for(const r of found)stations[r.id]=r.display_name;}
-  if(route==='csv'){const kind=url.searchParams.get('kind')||'summary';if(!['summary','details'].includes(kind))fail(400,'invalid_csv_kind');const external=localTest?{}:await operationsSources({...env,OPS_PERIOD:period},start,end);return new Response(dashboardCsv(dashboardDays(start,end,external.traffic,rows,stations,collection),kind),{headers:{'Content-Type':'text/csv; charset=utf-8','Content-Disposition':'attachment; filename="gasmap-'+kind+'-'+start+'-'+end+'.csv"','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});}
+  if(route==='csv'){const kind=url.searchParams.get('kind')||'summary';if(!['summary','details'].includes(kind))fail(400,'invalid_csv_kind');const external=localTest?{}:await operationsSources({...env,OPS_PERIOD:period},start,end);return new Response(dashboardCsv(url.searchParams.get('interval')==='month'?groupDashboardMonths(dashboardDays(start,end,external.traffic,rows,stations,collection)):dashboardDays(start,end,external.traffic,rows,stations,collection),kind),{headers:{'Content-Type':'text/csv; charset=utf-8','Content-Disposition':'attachment; filename="gasmap-'+kind+'-'+start+'-'+end+'.csv"','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});}
   if(!['summary','report'].includes(route))fail(404,'not_found');
   const baseline=await env.METRICS_DB.prepare('SELECT payload FROM source_snapshots WHERE id=?').bind('opening-operator-transcription').first();
   let comparisons=null;

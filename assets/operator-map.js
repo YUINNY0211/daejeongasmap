@@ -7,7 +7,16 @@
  window.GasOperatorMode=Object.freeze({excluded:true,url});
  window.GasMetrics=Object.freeze({record(){},flush(){}});
  const fetchOriginal=window.fetch.bind(window);
- window.fetch=(input,init)=>{const u=new URL(input instanceof Request?input.url:input,location.href);if(u.origin===location.origin&&u.pathname.startsWith('/api/')){u.pathname=prefix+u.pathname;return fetchOriginal(new Request(u,new Request(input instanceof Request?input:new URL(input,location.href),init)));}return fetchOriginal(input,init);};
+ window.fetch=(input,init)=>{
+  const u=new URL(input instanceof Request?input.url:input,location.href);
+  if(u.origin===location.origin&&u.pathname.startsWith('/api/')){
+   u.pathname=prefix+u.pathname;
+   const request=new Request(u,new Request(input instanceof Request?input:new URL(input,location.href),init));
+   // Public readers may omit credentials; this rewritten path requires Access auth.
+   return fetchOriginal(new Request(request,{credentials:'same-origin'}));
+  }
+  return fetchOriginal(input,init);
+ };
  const beaconOriginal=navigator.sendBeacon?.bind(navigator);
  if(beaconOriginal)navigator.sendBeacon=(value,data)=>{const u=new URL(value,location.href);if(u.hostname.endsWith('cloudflareinsights.com')||u.origin===location.origin&&/^\/(?:cdn-cgi\/rum|api\/metrics\/)/.test(u.pathname))return true;return beaconOriginal(value,data);};
  document.addEventListener('click',event=>{const a=event.target.closest?.('a[href]');if(a&&!a.hasAttribute('download'))a.href=url(a.href);},true);

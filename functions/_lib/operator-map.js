@@ -9,7 +9,7 @@ export function isPublicPage(path){return /^\/(?:index\.html|faq(?:\.html|\/)?|(
 export function operatorHtml(html){
  // Read the same live asset. Never create a second map/data copy.
  return html.replace(/<script\b[^>]*src=["'][^"']*(?:cloudflareinsights\.com\/[^"']*|\/assets\/metrics-client\.js[^"']*)["'][^>]*>[\s\S]*?<\/script>/gi,'')
- .replace(/<head([^>]*)>/i,'<head$1><meta name="gasmap-operator-mode" content="excluded"><script src="/assets/operator-map.js"></script>')
+ .replace(/<head([^>]*)>/i,'<head$1><meta name="gasmap-operator-mode" content="excluded"><script src="/assets/operator-map.js?v=20261203-api-auth"></script>')
  .replaceAll('location.assign(pageRoutes[key])','location.assign(window.GasOperatorMode.url(pageRoutes[key]))');
 }
 export async function handleOperatorMap(context,deps={}){

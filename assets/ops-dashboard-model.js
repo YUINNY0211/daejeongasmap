@@ -44,7 +44,7 @@ export function dayModel(day,traffic,rows=[],stations={},collection={}){
  return {day,visits,pages,...observationModel(events,collection),devices,refs,apps,routeTotal,features:Object.fromEntries(features.map(([m])=>[m,count(m)])),detail,partial:day===kstToday()||!!t?.partial,state:t?(t.collection_state||'provisional'):'미수집',observedAt:t?.queried_at||null};
 }
 export function periodModel(days){
- const result={visits:sum(days.map(d=>d.visits)),pages:sum(days.map(d=>d.pages)),home:null,returning:null,features:{},partial:days.some(d=>d.partial),state:days.some(d=>d.state==='미수집')?'일부 날짜 미수집':'관측 합계'};
+ const result={visits:sum(days.map(d=>d.visits)),pages:sum(days.map(d=>d.pages)),home:null,returning:null,features:{},partial:days.some(d=>d.partial),state:!days.length?'수집 시작 전/미수집':days.some(d=>d.state==='미수집')?'일부 날짜 미수집':'관측 합계'};
  Object.assign(result,observationModel(days.flatMap(d=>[...visitClasses.filter(([id])=>finite(d.classifications[id])).map(([id])=>({metric:'visit_classification',dimension:id,value:d.classifications[id]})),...(finite(d.home)?[{metric:'launch_mode',dimension:'standalone',value:d.home},{metric:'launch_mode',dimension:'browser',value:d.launchSamples-d.home}]:[])]),{returningStart:days[0]?.returningStart,homeStart:days[0]?.homeStart,scope:days[0]?.observationScope}));
  result.devices=['mobile','desktop','tablet'].map((name,i)=>{const value=sum(days.map(d=>d.devices[i].value));return {name,value,percent:pct(value,result.visits)};});
  result.refs=refNames.map((name,i)=>{const value=sum(days.map(d=>d.refs[i].value));return {name,value,percent:pct(value,result.visits)};});
@@ -53,6 +53,10 @@ export function periodModel(days){
  const known=result.apps.map(a=>a.value).filter(finite);result.routeTotal=known.length?sum(known):null;result.apps.forEach(a=>a.percent=pct(a.value,result.routeTotal));return result;
 }
 export function dashboardDays(start,end,traffic,rows,stations,collection){return dates(start,end).map(day=>dayModel(day,traffic,rows,stations,collection));}
+export function groupDashboardMonths(days){
+ const groups=new Map();for(const d of days){const key=d.day.slice(0,7);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(d);}
+ return [...groups].map(([key,items])=>{const rows=items.filter(d=>d.day>='2026-11-24'),model=periodModel(rows),detail=new Map();for(const d of rows)for(const r of d.detail){const id=JSON.stringify([r.metric,r.target,r.stationId,r.district,r.cashback,r.app]);if(!detail.has(id))detail.set(id,{...r,day:key,value:0});detail.get(id).value+=r.value;}return {...model,day:key,start:items[0].day,end:items.at(-1).day,detail:[...detail.values()],observedAt:rows.map(r=>r.observedAt).filter(Boolean).sort().at(-1)||null};});
+}
 const safe=value=>{let s=String(value??'미수집');if(/^[\s\u0000-\u001f]*[=+@-]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"';};
 export const encodeCsv=rows=>'\ufeff'+rows.map(row=>row.map(safe).join(',')).join('\r\n');
 export function dashboardCsv(days,kind='summary'){

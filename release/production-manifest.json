@@ -1,7 +1,7 @@
 {
-  "baseline": "2026-12-03-approved-dashboard",
+  "baseline": "2026-12-03-integrated-admin",
   "site": "https://daejeongasmap.kr/",
-  "deployment": "06484f91-de89-4116-a499-c1dec142695b",
+  "deployment": "d5853850-c5d5-469e-a827-604718652979",
   "workerBundleSha256": "bd5e26c180f43b3ce7a685a26cb22124d4f7c3c2b566dc4304f10d5bad15704f",
   "files": [
     {
@@ -210,15 +210,15 @@
     },
     {
       "path": "assets/ops-traffic.js",
-      "sha256": "ead86cd0065eff18e4626a7beefa0059aa7b113c234180fdc001a7011d3c84e8"
+      "sha256": "6fb40bd8188930440947a9c0c094acb553463317f2b94c4098a81f40ac8cf957"
     },
     {
       "path": "assets/ops.css",
-      "sha256": "6c78bd8db99dd5d297c8298824602a0bc18dae776a3a3a7d8c97db4d7957e32a"
+      "sha256": "bcf31afe1949a04d63f2a6b941b271b06d11bc4e6b054b7084e8e4e6ef0cd9bb"
     },
     {
       "path": "assets/ops.js",
-      "sha256": "a2b44ee37d247868d57cda07087bc0c663ff8f58f85a35c370d474fedeb143c5"
+      "sha256": "d46c1ff1afd958fe00a9a29749dd93994e66a9f1378b630321b5b28f5c266f47"
     },
     {
       "path": "assets/policy-display.js",
@@ -406,7 +406,7 @@
     },
     {
       "path": "functions/_lib/metrics.js",
-      "sha256": "31d3d7bc4fd309ac1d141e619d1597878afc11a15c5636befe60bce8a8dfa606"
+      "sha256": "90ad23af849a178a9f63075de4996392aea4ceaaf3c88e54aec2aae00a70da07"
     },
     {
       "path": "functions/_lib/operations-ai.js",
@@ -426,7 +426,7 @@
     },
     {
       "path": "functions/_lib/operations-sources.js",
-      "sha256": "2428547a13784b58917aee1dd5c4bf0af166bd75e965ed46827a68329c0a9b8f"
+      "sha256": "9476999bdc587c41f2356257e05357e2694d9181cffb340defea648cc983850d"
     },
     {
       "path": "functions/_lib/operations-store.js",
@@ -482,7 +482,7 @@
     },
     {
       "path": "functions/ops/api/metrics/[[path]].js",
-      "sha256": "17fddc9e4174fd5417cfdb1ac442a8be559264d98bf48a24811d5275e03a6528"
+      "sha256": "2bec8ece6f5f8623f6bc6b3fda7b29203efc7c407890c71948cc2c2b6499f3d8"
     },
     {
       "path": "gas-station-hero.png",
@@ -506,7 +506,7 @@
     },
     {
       "path": "ops/index.html",
-      "sha256": "c7bc34bcfd8ad479e9d694cf8e9eb4e5452941e4b09f4427bcfcb565b401252c"
+      "sha256": "7ada86aef634a4d002718ba6329b688b08288ca62bd44e08883937ec193bb96b"
     },
     {
       "path": "pin-visibility.js",
@@ -550,15 +550,15 @@
     },
     {
       "path": "assets/operator-map.js",
-      "sha256": "843a739733bdb50087017a20cb6c7d8d885bfea04be93c790fc8399acb3476f5"
+      "sha256": "0540fb2a124ea002c315c8f3e9d5aa4739e1c9e0d19cd61a79b20142a35bae69"
     },
     {
       "path": "assets/ops-dashboard-model.js",
-      "sha256": "f112ab4b75908a95df1ddb03e3f5f72eb280919528f071b6eb4ea85e77515490"
+      "sha256": "5aea0bc99a92a1de9cfd8040b5ab9bc63e19436da43e8e13432ade086ba8aa8d"
     },
     {
       "path": "assets/ops-dashboard-view.js",
-      "sha256": "3e6f68ab4686df6f02109797669f478496bed9f91989e9cb560ac28141e2cc0c"
+      "sha256": "ad1f41d08c4ea4141a8adc020c3ca349acab3418f5a740f0c69cde424dda9b34"
     },
     {
       "path": "assets/visit-observation.js",
@@ -566,7 +566,7 @@
     },
     {
       "path": "functions/_lib/operator-map.js",
-      "sha256": "60118a3b228c5362b73025fb327436fac743a08c0a518eb4634e62d4c7956882"
+      "sha256": "2a431cc040738e73823fc9fa6a1a63b257d99167ad6ca0dbfbfde67e8e98dbb5"
     },
     {
       "path": "functions/_lib/visit-observation-policy.js",
@@ -575,7 +575,19 @@
     {
       "path": "functions/ops/map/[[path]].js",
       "sha256": "518306f2cf66b3c26330622a72c18416166f2f9f370dea47d1ea0a2591e5bb67"
+    },
+    {
+      "path": "assets/ops-period.js",
+      "sha256": "7e0e8db67ce3c072a76069d416d21d5ad82c93d664941ae47c95c9565373fc0d"
+    },
+    {
+      "path": "assets/ops-performance.js",
+      "sha256": "dfa91b1639f4c37e88ddfdbf052bcd25afde637b1d4836819ce27574d36187fa"
+    },
+    {
+      "path": "functions/_lib/service-achievements.js",
+      "sha256": "81dd31c42acaa338bcf25c1c6ded324ab5479948d00ce2e5c515c110f8af539d"
     }
   ],
-  "previousDeployment": "d94a07c5-299b-4ee4-8f9f-7b0d8ab583ec"
+  "previousDeployment": "06484f91-de89-4116-a499-c1dec142695b"
 }
