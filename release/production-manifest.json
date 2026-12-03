@@ -1,7 +1,7 @@
 {
   "baseline": "2026-12-03-integrated-admin",
   "site": "https://daejeongasmap.kr/",
-  "deployment": "d5853850-c5d5-469e-a827-604718652979",
+  "deployment": "c45182cc-2f99-4bfe-8a15-8dafd9e3e7ea",
   "workerBundleSha256": "bd5e26c180f43b3ce7a685a26cb22124d4f7c3c2b566dc4304f10d5bad15704f",
   "files": [
     {
@@ -10,11 +10,11 @@
     },
     {
       "path": "404.html",
-      "sha256": "b26018e3556bfe8d58562f7d2176f8311d3620fe8cacd879eb28d0a57299d99b"
+      "sha256": "6d47414891c849378ecd6995cc8addf9b9820ec2dc79cabb15739eae9cb9ac63"
     },
     {
       "path": "about/index.html",
-      "sha256": "8cbe2f256a2ea1479a8242e12380203074041355c09643b239373ff2bc4b5310"
+      "sha256": "8634cffd61fba2b494ca36cb5732686413c2b7664b4ecd74a74127ea7ad19c16"
     },
     {
       "path": "apple-touch-icon.png",
@@ -294,7 +294,7 @@
     },
     {
       "path": "cashback-guide/index.html",
-      "sha256": "2d6502a1915ee2209eb1ed13d5b517cbe417021a74316348a6060493616b5573"
+      "sha256": "62191b52c33ebc747664d58f0d83140ff16f10db354ca8882bb5a62e2dd0be44"
     },
     {
       "path": "citizen-client.js",
@@ -310,7 +310,7 @@
     },
     {
       "path": "contact/index.html",
-      "sha256": "db6f99c1fb77cb5796cc99ac1b508d3a700643676f566aab969b3234f895a34d"
+      "sha256": "9704ebc8e705cad925b1dae07f880f53c2e085450f9be18015f7fb91b9d6164d"
     },
     {
       "path": "content/about.md",
@@ -350,7 +350,7 @@
     },
     {
       "path": "faq.html",
-      "sha256": "8f4d1e2396c7ae3e5bb2d819d594356d48bb1d046d371314f407857a05f1f9dd"
+      "sha256": "28bbbbe824e415c5260afeae77f39a393aabd8b1150b60d3a6c02ff660b57469"
     },
     {
       "path": "fuel-data.js",
@@ -490,7 +490,7 @@
     },
     {
       "path": "index.html",
-      "sha256": "df7f287812fb6ddc6e45c167259ae5275cd95d3677fc8980bdf8668fd419b7f9"
+      "sha256": "f973768677c39d277293c5d29037d2e20c811c98e413f3aaf34e126a03671cf0"
     },
     {
       "path": "manifest.webmanifest",
@@ -498,11 +498,11 @@
     },
     {
       "path": "notice/current-location/index.html",
-      "sha256": "9185a3e3d7467417dc223b111126021101e539d4e0d3887bdb5201744da22c53"
+      "sha256": "463eb00d870b78ba8dad0357c388b71d1bf769342e0d0d5054ce51ef9162a86e"
     },
     {
       "path": "notice/index.html",
-      "sha256": "b565045b660bb5c205ed13e3cd11d1a8d7233dc98b63b46d2dda8f556cc06fa5"
+      "sha256": "36f8256ea82f12b30fb69b1f67073bc45cccb23c2e43f4bba3bc304ad892dd74"
     },
     {
       "path": "ops/index.html",
@@ -514,7 +514,7 @@
     },
     {
       "path": "privacy/index.html",
-      "sha256": "9b32584647c56ec816b2e34efce53ceb311fff2d2dd0a0913288ea0577f4ce87"
+      "sha256": "c2935132b2531082f4a51fe1af261950715331744399a12ce09a56a71525e2ac"
     },
     {
       "path": "robots.txt",
@@ -530,11 +530,11 @@
     },
     {
       "path": "sources/index.html",
-      "sha256": "9d66a9dda761af295c53ff78f3cd2de6155ee80aca974719fc5502c9c2cea351"
+      "sha256": "4f94d52d410dbc6955cc68387558328fc64b4f4c3085ad9baf7cb9bc0b609228"
     },
     {
       "path": "terms/index.html",
-      "sha256": "1f43e32dc1b4c4a16a72af6b8a2d90498e828d91e6787a225e097815bb3bf59f"
+      "sha256": "c8ce1d4ea1496ac6772653b4952920a9ddbfd83a1a8d27437cd9b524eb2c9120"
     },
     {
       "path": "ui-config.js",
@@ -542,7 +542,7 @@
     },
     {
       "path": "updates/index.html",
-      "sha256": "745bf6e3c861abcf7365fa831c8e9d32f6bae368db26d04abd8ebebfc95cec8b"
+      "sha256": "91b8c489b41f5d8340912db3ba2adeb87c30458d2714285fd63a5340d783f2c2"
     },
     {
       "path": "workers/fuel/index.js",
@@ -589,5 +589,5 @@
       "sha256": "81dd31c42acaa338bcf25c1c6ded324ab5479948d00ce2e5c515c110f8af539d"
     }
   ],
-  "previousDeployment": "06484f91-de89-4116-a499-c1dec142695b"
+  "previousDeployment": "d5853850-c5d5-469e-a827-604718652979"
 }
