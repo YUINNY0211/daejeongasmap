@@ -1,4 +1,4 @@
-﻿/* Layout only; existing controls and event handlers are retained. */
+/* Layout only; existing controls and event handlers are retained. */
 body:not(.map-fullscreen) #search-section{margin-bottom:0;border-bottom:0;border-radius:16px 16px 0 0;box-shadow:none;padding-bottom:4px}
 body:not(.map-fullscreen) #map-section{margin-top:0;border-top:0;border-radius:0 0 16px 16px;box-shadow:none}
 #searchStatus:empty{display:none}
@@ -38,3 +38,11 @@ body.map-fullscreen #stationPanel,body.map-fullscreen #map-section.has-station #
 }
 /* Full tile area to the menu; sheets float above the SDK attribution band. */
 body.map-fullscreen #stationPanel,body.map-fullscreen #map-section.has-station #stationPanel,body.map-fullscreen #feedbackLookupPanel{bottom:calc(var(--map-dock-height,54px) + 34px)}
+/* Mobile-only compact spacing, retaining the existing 44px search hit targets. */
+@media(max-width:767px){
+ .searchbox .search-row{border:0;box-shadow:inset 0 0 0 1px #dbe8e0;min-height:44px}
+ body.map-fullscreen #stationPanel,body.map-fullscreen #map-section.has-station #stationPanel{bottom:calc(var(--map-dock-height,54px) + 21px)}
+ .map-fuel-reveal{position:relative}
+ .map-fuel-reveal.has-more::after{content:'›';position:absolute;right:0;top:0;bottom:0;display:grid;place-items:center;width:14px;background:linear-gradient(90deg,transparent,#f1f7f3 45%);color:#176b45;font-size:18px;pointer-events:none}
+ .map-fuel-reveal:not(.is-open)::after{display:none}
+}
