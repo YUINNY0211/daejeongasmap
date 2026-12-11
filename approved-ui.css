@@ -238,3 +238,9 @@ body.map-fullscreen #map{flex:1 1 0%;height:0;min-height:0;max-height:none;width
 
 /* Only the SDK map surface owns pan/pinch; page zoom remains available elsewhere. */
 #map{touch-action:none}
+
+/* Approved cashback notice only: compact spacing, unchanged surrounding controls. */
+.hero.approved-banner .approved-disclaimer{margin:4px 0 0}
+@media(min-width:768px) and (hover:hover) and (pointer:fine){
+ .hero.approved-banner .approved-disclaimer{position:relative;top:10px;align-items:center}
+}

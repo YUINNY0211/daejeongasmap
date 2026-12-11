@@ -1,0 +1,247 @@
+{
+  "at": "2026-12-11T10:35:13.037Z",
+  "base": "b9cbe7f",
+  "palette": {
+    "background": "#11945C",
+    "selectedText": "#FFFFFF",
+    "border": "#A6C1B0"
+  },
+  "scopedFiles": [
+    "approved-ui.css",
+    "assets/mobile-map-controls.css",
+    "assets/nearby-location.js",
+    "index.html"
+  ],
+  "browserWidths": [
+    {
+      "width": 320,
+      "mobile": true,
+      "passed": true,
+      "homeNotice": [
+        {
+          "whitespaceBefore": 24,
+          "whitespaceAfter": 19,
+          "zoomBefore": 12,
+          "zoomAfter": 12
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "mobile": true,
+      "passed": true,
+      "homeNotice": [
+        {
+          "whitespaceBefore": 24,
+          "whitespaceAfter": 19,
+          "zoomBefore": 12,
+          "zoomAfter": 12
+        }
+      ]
+    },
+    {
+      "width": 690,
+      "mobile": true,
+      "passed": true,
+      "homeNotice": [
+        {
+          "whitespaceBefore": 24,
+          "whitespaceAfter": 19,
+          "zoomBefore": 12,
+          "zoomAfter": 12
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "mobile": true,
+      "passed": true,
+      "homeNotice": [
+        {
+          "whitespaceBefore": 29,
+          "whitespaceAfter": 22,
+          "zoomBefore": 12,
+          "zoomAfter": 12
+        }
+      ]
+    },
+    {
+      "width": 1024,
+      "mobile": true,
+      "passed": true,
+      "homeNotice": [
+        {
+          "whitespaceBefore": 29,
+          "whitespaceAfter": 22,
+          "zoomBefore": 13,
+          "zoomAfter": 13
+        }
+      ]
+    },
+    {
+      "width": 1024,
+      "mobile": false,
+      "passed": true,
+      "homeNotice": [
+        {
+          "whitespaceBefore": 35,
+          "whitespaceAfter": 28,
+          "zoomBefore": 13,
+          "zoomAfter": 13
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "mobile": false,
+      "passed": true,
+      "homeNotice": [
+        {
+          "whitespaceBefore": 35,
+          "whitespaceAfter": 28,
+          "zoomBefore": 13,
+          "zoomAfter": 13
+        }
+      ]
+    }
+  ],
+  "branches": [
+    {
+      "name": "iPhone Safari",
+      "passed": true,
+      "changed": true
+    },
+    {
+      "name": "iPhone Chrome",
+      "passed": true,
+      "changed": false
+    },
+    {
+      "name": "iPad Safari desktop",
+      "passed": true,
+      "changed": true
+    },
+    {
+      "name": "iPad Chrome",
+      "passed": true,
+      "changed": false
+    },
+    {
+      "name": "iPad Edge desktop",
+      "passed": true,
+      "changed": false
+    },
+    {
+      "name": "iPhone Firefox",
+      "passed": true,
+      "changed": false
+    },
+    {
+      "name": "Galaxy Samsung Internet",
+      "passed": true,
+      "changed": false
+    },
+    {
+      "name": "Fold Chrome desktop width",
+      "passed": true,
+      "changed": false
+    },
+    {
+      "name": "Android Firefox",
+      "passed": true,
+      "changed": false
+    },
+    {
+      "name": "Android Edge",
+      "passed": true,
+      "changed": false
+    },
+    {
+      "name": "PC Chrome",
+      "passed": true,
+      "changed": false
+    },
+    {
+      "name": "PC Edge",
+      "passed": true,
+      "changed": false
+    },
+    {
+      "name": "PC Firefox",
+      "passed": true,
+      "changed": false
+    },
+    {
+      "name": "Mac Safari",
+      "passed": true,
+      "changed": false
+    },
+    {
+      "name": "PC Opera",
+      "passed": true,
+      "changed": false
+    },
+    {
+      "name": "Unknown",
+      "passed": true,
+      "changed": false
+    }
+  ],
+  "permissionDOM": [
+    {
+      "name": "iPhone Safari",
+      "width": 320,
+      "height": 700,
+      "passed": true,
+      "realDevice": false
+    },
+    {
+      "name": "iPad Safari desktop",
+      "width": 768,
+      "height": 1024,
+      "passed": true,
+      "realDevice": false
+    },
+    {
+      "name": "Galaxy Samsung Internet",
+      "width": 390,
+      "height": 390,
+      "passed": true,
+      "realDevice": false
+    },
+    {
+      "name": "PC Chrome",
+      "width": 1440,
+      "height": 900,
+      "passed": true,
+      "realDevice": false
+    }
+  ],
+  "colours": [
+    {
+      "width": 320,
+      "passed": true
+    },
+    {
+      "width": 390,
+      "passed": true
+    },
+    {
+      "width": 690,
+      "passed": true
+    },
+    {
+      "width": 768,
+      "passed": true
+    },
+    {
+      "width": 1024,
+      "passed": true
+    },
+    {
+      "width": 1440,
+      "passed": true
+    }
+  ],
+  "physicalDevicesVerified": false
+}

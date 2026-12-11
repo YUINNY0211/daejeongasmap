@@ -1,12 +1,12 @@
 {
-  "baseline": "permission-emerald-8844-20261211",
-  "tag": "approved-8844-20261211-permission-emerald",
+  "baseline": "pin-notice-safari-8844-20261211",
+  "tag": "approved-8844-20261211-pin-notice-safari",
   "publicManifest": {
     "_headers": "d4afd5a5b4e234f6b4fff71525dac6619fed08dcdfe1333a6c8a29fac1181d7c",
     "404.html": "6d47414891c849378ecd6995cc8addf9b9820ec2dc79cabb15739eae9cb9ac63",
     "about/index.html": "8634cffd61fba2b494ca36cb5732686413c2b7664b4ecd74a74127ea7ad19c16",
     "apple-touch-icon.png": "3ce7859d884b463e251d6193ddde17c01ce73e98f3b844f11516988ca2198380",
-    "approved-ui.css": "d45f4c3fd332ccb95d43886ee380687614d51a7c498858aead27a0ccd6748834",
+    "approved-ui.css": "f1575d63115c7e21363d68cce025eda72d3c3b158c1f284834d47bd810689925",
     "assets/banner-mobile-reference.png": "5846617896a3f6a9a97bb82768b22fea69433f7f15a4a99352940859dce1c659",
     "assets/banner-pc-reference.png": "25555b6bde54ea318bae7ace5e70d82605a543d344ca8cbe802a663aee91e1e4",
     "assets/calculator-stations.js": "fc9dc2227d499ea716eccf33998024a9b8d5460d054481209f5bf569e4193861",
@@ -50,11 +50,11 @@
     "assets/map-layout.js": "2c0394991f4b128b665b44d1c049934ec27492a20c2b6ca581643621985f0faf",
     "assets/metrics-client.js": "4d9a85546297640f370147449a49502d3d47a69fc8e078f13e6f1e94dbfdf1ea",
     "assets/metrics-contract.js": "5e501b4d298c7df44452c2aacef2de2221440433d92132c282d7da7d92a27c54",
-    "assets/mobile-map-controls.css": "c24cf3f927c2387c80b23393d28d4646729d6d028644520ec2eca31cd621400b",
+    "assets/mobile-map-controls.css": "d5ad7c00c729276f76f75d85f7a9f77f157142b2ec58c5be37a0c41fe71904aa",
     "assets/mobile-map-controls.js": "475dff68f6045aa0342aa01326ddf23d1d8e09828caadb82b3d795294385f152",
     "assets/nearby-config.js": "63e3862047c034259fa7dfd71049e88deafb171137f6fdf137e07d49c3ac1259",
     "assets/nearby-list-layout.js": "95897cb621694e501f3e79e82018ccb3c76b7cdfc9acb28b831806a1abd65f69",
-    "assets/nearby-location.js": "da3407f8d8ef56c4afa7a3199cb979a8d50e6c2ec36fb3de750b7fed56f3a629",
+    "assets/nearby-location.js": "54d8813c657ced594ad82344fc6d1503d7db8c6e953343d585d81b8d8f3cdb92",
     "assets/nearby-rules.js": "4805cef2a395c6332dd83314258550d113311111eda84d2fea65178b8866be71",
     "assets/nearby.css": "df3ea1313ec9718a05004324a7eaaa3b4a8add373fc7007fb7558856b386f8fb",
     "assets/notice-format.js": "ada62d7ad99b8e7e20d0a7c693b2bd65f6177e2a2eb42a8c44ba33d19f2e2631",
@@ -117,7 +117,7 @@
     "faq.html": "28bbbbe824e415c5260afeae77f39a393aabd8b1150b60d3a6c02ff660b57469",
     "fuel-data.js": "5f8fa567f8a4ac2fe75890960b2da8aa4a26f76e5e274b2fdaafee82d24e9348",
     "gas-station-hero.png": "6799dec132e5046d5f90f89a4fd71a09c0e357ebe8e9e060c471d3a75807197a",
-    "index.html": "4da4f4c7f16ba04e611d8b3ee62d3d3eb01076f49a562e6a31d467bbfb95bb24",
+    "index.html": "efd7912b8027717a8b5d2c6f6b4dcc8cf2ab3f7acb78b34da81ef769dc278f31",
     "manifest.webmanifest": "bea9e4a51d0de4bea1acf09d39150109c823d6ec70e8f9d4360971f49de2497c",
     "notice/current-location/index.html": "463eb00d870b78ba8dad0357c388b71d1bf769342e0d0d5054ce51ef9162a86e",
     "notice/index.html": "e757647a73b3bee901d4f135bcad6ee08f8eccfc9ab1644c85e47f15ab37230d",
@@ -179,5 +179,5 @@
     "assets/ui-test.css (same bytes published as assets/site-layout.css)"
   ],
   "noStaticFuelSnapshot": true,
-  "previousDeployment": "631ea275-46b6-4187-8edf-397a6c6913a3"
+  "previousDeployment": "372387fa-2063-4cb9-9ef5-0358f21f1e7f"
 }

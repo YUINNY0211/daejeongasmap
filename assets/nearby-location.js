@@ -5,7 +5,7 @@ window.createCurrentLocation=function(bridge){
   const ua=navigator.userAgent||'',ipad=/iPad/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),ios=ipad||/iPhone|iPod/i.test(ua),android=/Android/i.test(ua);
   const edge=/Edg(?:e|A|iOS)?\//i.test(ua),firefox=/Firefox\/|FxiOS\//i.test(ua),chrome=/Chrome\/|CriOS\//i.test(ua),samsung=/SamsungBrowser\//i.test(ua),opera=/OPR\/|OPiOS\//i.test(ua),safari=/Safari\//i.test(ua)&&!edge&&!firefox&&!chrome&&!opera;
   const device=ipad?'아이패드':'아이폰',app=edge?'Edge':firefox?'Firefox':opera?'Opera':chrome?'Chrome':safari?'Safari':null;
-  if(ios&&safari)return device+' Safari: 주소창 왼쪽 페이지 메뉴 → 필요하면 ‘…’ → 웹사이트 설정 → 위치 → 허용';
+  if(ios&&safari)return device+' Safari: 주소창 왼쪽 메뉴(≡) → 웹사이트 설정(보이지 않으면 ‘…’ 선택) → 위치 → 허용';
   if(ios&&app)return device+' '+app+': 기기의 설정 앱 → 앱 → '+app+' → 위치 → 앱을 사용하는 동안. 이전 iOS에서는 설정에서 '+app+'을 바로 선택하세요.';
   if(android&&samsung)return '삼성 인터넷: 메뉴(≡) → 설정 → 사이트 및 다운로드 → 사이트 권한 → 위치에서 이 사이트를 허용하세요. 앱 권한도 차단된 경우 기기 설정 → 애플리케이션 → 삼성 인터넷 → 권한 → 위치 → 앱 사용 중에만 허용을 선택하세요.';
   if(android&&chrome&&!edge&&!opera)return '안드로이드 Chrome: ⋮ → 설정 → 사이트 설정 → 위치 → 차단된 daejeongasmap.kr → 허용. 앱 권한도 차단된 경우 기기 설정 → 앱 → Chrome → 권한 → 위치 → 앱 사용 중에만 허용을 선택하세요.';
