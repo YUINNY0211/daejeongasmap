@@ -13,17 +13,41 @@ export function connectCalculatorStations({root,model,render,open}){
  handle.onclick=()=>{if(swiped){swiped=false;return;}fold(!compare.classList.contains('is-collapsed'));};
  handle.onpointerdown=e=>{startY=e.clientY;swiped=false;handle.setPointerCapture?.(e.pointerId);};handle.onpointerup=e=>{if(startY!==null&&Math.abs(e.clientY-startY)>25){fold(e.clientY>startY);swiped=true;}startY=null;};
  let returnFocus=null,closing=false,homeExpanded=false,previousOverflow='',pending=null;
- function showSheet(){if(sheet.open||closing)return;returnFocus=document.activeElement;homeExpanded=root.classList.contains('is-open');sheet.querySelector('[data-calculator-mount]').append(root);sheet.hidden=false;previousOverflow=document.body.style.overflow;document.body.style.overflow='hidden';open(true);sheet.showModal();requestAnimationFrame(()=>sheet.classList.add('is-visible'));sheet.querySelector('button').focus();}
+ // Both station entry routes mount the one existing form in the approved map
+ // comparison panel. No legacy modal is opened for a station calculation.
+ function showStationComparison(station,fuel,source='detail'){
+  const selectedFuel=window.GasMapFuel.fuels.some(([code])=>code===fuel)?fuel:window.GasMapFuel.selection(station).fuel;
+  if(!pending){homeExpanded=root.classList.contains('is-open');pending={fuel:selectedFuel,type:model.type,source};}
+  else{pending.fuel=selectedFuel;pending.source=source;}
+  // Apply the entry pair together before any open/render event can observe it.
+  // A new entry always discards manual or previous-station price overrides.
+  const type=model.type;model.selectStation(station,selectedFuel);model.type=type;pending.stationId=station.id;
+  document.body.classList.add('map-calculator-mode');lane.hidden=false;fold(false);
+  root.dataset.calculatorContext='map';compare.querySelector('[data-map-calculator-mount]').append(root);render(true);open(true);handle.querySelector('span').textContent=station.name;compare.hidden=false;
+  window.dispatchEvent(new Event('gasmap:fuel-display'));
+  window.dispatchEvent(new Event('gasmap:calculator-station-shown'));
+ }
  function close(after){if(!sheet.open){after?.();return;}if(closing)return;closing=true;sheet.classList.remove('is-visible');setTimeout(()=>{sheet.close();sheet.hidden=true;home.after(root);open(homeExpanded);document.body.style.overflow=previousOverflow;closing=false;if(after)after();else returnFocus?.focus({preventScroll:true});},matchMedia('(prefers-reduced-motion:reduce)').matches?0:280);}
- function cancelPick(){if(!pending)return;pending=null;lane.hidden=true;compare.hidden=true;document.body.classList.remove('map-calculator-mode');home.after(root);open(homeExpanded);window.GasMap?.close();window.dispatchEvent(new Event('gasmap:calculator-pick-ended'));render(true);}
+ function cancelPick(){if(!pending)return;pending=null;lane.hidden=true;compare.hidden=true;document.body.classList.remove('map-calculator-mode');home.after(root);delete root.dataset.calculatorContext;open(homeExpanded);window.GasMap?.close();window.dispatchEvent(new Event('gasmap:calculator-pick-ended'));render(true);}
  window.GasCalculatorPick={get active(){return !!pending;},cancel:cancelPick,hideOnMapTap(){if(pending)compare.hidden=true;}};
  lane.querySelector('button').onclick=cancelPick;
- picker.querySelector('[data-map-pick]').onclick=()=>{if(pending||closing)return;pending={fuel:model.fuel,type:model.type};close(()=>{document.body.classList.add('map-calculator-mode');lane.hidden=false;window.dispatchEvent(new CustomEvent('gasmap:calculator-pick-station',{detail:{fuel:pending.fuel}}));});};
+ picker.querySelector('[data-map-pick]').onclick=()=>{if(pending||closing)return;pending={fuel:model.fuel,type:model.type,source:'map-pick'};close(()=>{document.body.classList.add('map-calculator-mode');lane.hidden=false;window.dispatchEvent(new CustomEvent('gasmap:calculator-pick-station',{detail:{fuel:pending.fuel}}));});};
  sheet.querySelector('button').onclick=()=>close();sheet.addEventListener('cancel',e=>{e.preventDefault();close();});sheet.addEventListener('click',e=>{if(e.target===sheet)close();});
- window.addEventListener('gasmap:calculator-open',event=>{const selection=event.detail,s=(window.GasMap?.stations||[]).find(s=>s.id===selection?.id);if(!s||sheet.open||closing)return;model.selectStation(s,selection.fuel);render(true);showSheet();});
- window.addEventListener('gasmap:station-picked',event=>{if(!pending)return;const station=(window.GasMap?.stations||[]).find(s=>s.id===event.detail?.id&&s.visible!==false);if(!station)return;fold(false);const type=model.type,fuel=model.fuel;if(model.station?.id!==station.id)model.selectStation(station,fuel);model.type=type;compare.querySelector('[data-map-calculator-mount]').append(root);open(true);render(true);handle.querySelector('span').textContent=station.name;compare.hidden=false;window.dispatchEvent(new Event("gasmap:calculator-station-shown"));});
+ window.addEventListener('gasmap:calculator-open',event=>{const selection=event.detail,s=(window.GasMap?.stations||[]).find(s=>s.id===selection?.id);if(!s||sheet.open||closing)return;showStationComparison(s,selection.fuel);});
+ function fuelForNewStation(detail){
+  const api=window.GasMapFuel,valid=code=>api.fuels.some(([fuel])=>fuel===code);
+  // Only a new station pick consumes map intent. Map tab changes alone do not
+  // touch this form; a default LPG price bubble carries its own visible fuel.
+  if(valid(api.filterFuel))return api.filterFuel;
+  if(detail?.priceFuel==='K015')return 'K015';
+  return valid(model.fuel)?model.fuel:'B027';
+ }
+ window.addEventListener('gasmap:station-picked',event=>{if(!pending)return;const station=(window.GasMap?.stations||[]).find(s=>s.id===event.detail?.id&&s.visible!==false);if(station)showStationComparison(station,fuelForNewStation(event.detail),pending.source);});
+ window.addEventListener('gasmap:calculator-fuel-selected',event=>{if(pending&&window.GasMapFuel.fuels.some(([code])=>code===event.detail?.fuel))pending.fuel=event.detail.fuel;});
  function restoreAverageIfUnselected(){if(!pending&&model.station&&window.GasMap?.getSelectedStation&&!window.GasMap.getSelectedStation()){model.selectStation(null);render(true);}}
+ // A completed home return resets the price source only; folding stays untouched.
+ window.addEventListener('gasmap:home-returned',()=>{model.selectStation(null,'B027');render(true);});
  window.addEventListener('gasmap:calculator-will-open',restoreAverageIfUnselected);
  window.addEventListener('gasmap:station-cleared',restoreAverageIfUnselected);
- window.addEventListener('gasmap:calculator-rendered',()=>{const p=model.price();status.textContent=(model.station?model.station.name+' · '+(model.station.cashback===true?'캐시백 가능':model.type==='none'?'캐시백 미확인 · 미적용으로 계산':'캐시백 미확인 · 선택한 비율을 가정한 계산'):'대전 평균 유가 기준')+(p.price===null?' · 가격 미확인: 유가를 직접 입력해 주세요.':p.source==='manual'?' · 직접 입력 가격 적용':' · 오피넷 저장 유가 적용');});
+ window.addEventListener('gasmap:calculator-rendered',()=>{const p=model.price();status.textContent=(model.station?model.station.name+' · '+(model.station.cashback===true?'캐시백 가능':model.type==='none'?'캐시백 미확인 · 미적용으로 계산':'캐시백 미확인 · 선택한 비율을 가정한 계산'):'대전 평균 유가 기준')+(p.price===null?(model.station?' · 이 유종은 계산할 수 없어요':' · 가격 미확인: 유가를 직접 입력해 주세요.'):p.source==='manual'?' · 직접 입력 가격 적용':' · 오피넷 저장 유가 적용');});
 }

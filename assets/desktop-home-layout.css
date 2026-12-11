@@ -1,0 +1,99 @@
+/* Latest approved PC layout; preserve the existing mobile presentation. */
+@media(min-width:768px) and (hover:hover) and (pointer:fine){
+ .approved-banner-wrap,body:not(.map-fullscreen)>main.wrap{width:min(calc(100% - 40px),980px);max-width:none}
+ .approved-banner-art{aspect-ratio:974/220}
+ .approved-banner-art img{position:static;display:block;width:100%;height:auto;max-width:100%;aspect-ratio:974/220;object-fit:contain}
+ #search-section,body.map-fullscreen #search-section{box-sizing:border-box;display:grid;grid-template-columns:minmax(248px,.95fr) minmax(0,1.05fr);gap:6px 12px;align-items:center;padding:10px;background:var(--bg)}
+ body:not(.map-fullscreen) #search-section{max-width:none;margin-inline:0;padding-bottom:4px}
+ #search-section .search-row{grid-column:1/-1;grid-row:1;flex-wrap:nowrap;min-width:0;margin-right:146px}
+ #search-section #currentLocationButton,body.map-fullscreen #search-section #currentLocationButton{position:relative;grid-column:2;grid-row:1;justify-self:end;align-self:center;top:auto;right:auto;width:auto;min-width:0;margin:0;z-index:32;pointer-events:auto}
+ #searchStatus{grid-column:1/-1;grid-row:3}
+ #search-section .district-summary{grid-column:1;grid-row:2;width:100%;min-width:0;margin:0;align-self:center}
+ #search-section #districts{display:grid;grid-template-columns:minmax(64px,1.2fr) repeat(5,minmax(0,1fr));gap:4px;padding:3px 5px;overflow:visible;border-radius:10px;background:#e8f2ec}
+ #search-section #districts .chip{display:flex;align-items:center;justify-content:center;gap:3px;min-width:0;min-height:32px;padding:6px;margin:0;white-space:nowrap}
+ #search-section .map-filter-toolbar,body.map-fullscreen #search-section .map-filter-toolbar{grid-column:2;grid-row:2;display:grid;grid-template-columns:max-content max-content minmax(0,1fr);align-items:center;gap:6px;margin:0;min-width:0;width:100%}
+ #search-section .map-filter-toggle{margin:0;align-self:center}
+ #search-section .map-fuel-reveal,body.map-fullscreen #search-section .map-fuel-reveal{grid-column:auto;width:auto;max-width:none;min-width:0;padding:0;overflow:hidden}
+ #search-section .map-fuel-reveal:not(.is-open){pointer-events:none}
+ #search-section .map-fuel-options{min-width:0;overflow-x:auto;overscroll-behavior-x:contain}
+ #search-section .map-fuel-options .chip,body.map-fullscreen #search-section .map-fuel-options .chip{padding-inline:8px;min-height:36px}
+ /* Both the map and its two-row control surface use the full viewport. */
+ body.map-fullscreen #search-section{left:0;right:0;transform:none;width:100%;max-width:none;margin:0;top:env(safe-area-inset-top,0px)}
+ body.map-fullscreen>.dock,body.nearby-map-session.map-fullscreen>.dock{display:grid!important}
+ body:not(.map-fullscreen) #top5{width:100%;box-sizing:border-box;margin:12px 0}
+ body:not(.map-fullscreen) #top5>*{max-width:none}
+ body:not(.map-fullscreen) .desktop-home-lower{display:grid;grid-template-columns:minmax(0,.46fr) minmax(0,.54fr);align-items:start;gap:16px;margin-bottom:12px}
+ .desktop-home-left,.desktop-home-right{display:flex;flex-direction:column;gap:12px;min-width:0}
+ .desktop-home-left>#fuelCalculator,.desktop-home-right>#feedbackLookupHome,.desktop-home-right>#feedback{width:100%;min-width:0;box-sizing:border-box;margin:0;align-self:start}
+ body:not(.map-fullscreen) :is(#adSlotFirst,#adSlotSecond,.ad-reserved,.cashback-ad-slot){display:none!important}
+}
+@media(min-width:768px) and (max-width:1099px) and (hover:hover) and (pointer:fine){
+ body:not(.map-fullscreen) .desktop-home-lower{grid-template-columns:minmax(0,1fr)}
+ #search-section,body.map-fullscreen #search-section{grid-template-columns:minmax(248px,.85fr) minmax(0,1.15fr);column-gap:8px}
+ #search-section #districts{gap:3px;padding-inline:3px}
+}
+
+@media(min-width:768px) and (hover:hover) and (pointer:fine){
+ /* Home columns grow independently; the enclosing grid clears the longer column. */
+ body:not(.map-fullscreen) .desktop-home-lower{align-items:start;grid-auto-rows:auto;height:auto;min-height:0}
+ body:not(.map-fullscreen) :is(.desktop-home-left,.desktop-home-right){align-self:start;justify-content:flex-start;height:auto;min-height:0;margin:0;padding:0}
+ body:not(.map-fullscreen) .desktop-home-left>#fuelCalculator,
+ body:not(.map-fullscreen) .desktop-home-right>:is(#feedbackLookupHome,#feedback){flex:0 0 auto;height:auto;min-height:0;margin-top:0}
+ /* Keep the fixed bar intact; reserve its measured height plus 14px for the source. */
+ body:not(.map-fullscreen){padding-bottom:calc(var(--map-dock-height,70px) + 14px)}
+ body:not(.map-fullscreen) #opinetCard{margin-bottom:0!important}
+ /* Fullscreen second row only: fixed region/switch tracks and five right-aligned fuels. */
+ body.map-fullscreen #search-section{grid-template-columns:max-content minmax(0,1fr)}
+ body.map-fullscreen #search-section .district-summary{width:min(43vw,560px)}
+ body.map-fullscreen #search-section .map-fuel-options{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);width:100%;gap:5px;overflow:visible}
+ body.map-fullscreen #search-section .map-fuel-options .chip{width:100%;min-width:0;padding-inline:3px;white-space:nowrap}
+}
+@media(min-width:768px) and (max-width:1099px) and (hover:hover) and (pointer:fine){
+ body.map-fullscreen #search-section .district-summary{width:274px}
+}
+
+/* PC fullscreen nearby card: reserve the existing dock's measured height. */
+@media(min-width:768px) and (hover:hover) and (pointer:fine){
+ body.map-fullscreen #nearbyCard{left:10px;right:auto;transform:none;bottom:calc(var(--map-dock-height,70px) + 34px)}
+}
+
+/* PC home right column only: recover 14px above, spend it on readable rows. */
+@media(min-width:768px) and (hover:hover) and (pointer:fine){
+ body:not(.map-fullscreen) .desktop-home-right>#feedbackLookupHome{padding-block:10px}
+ body:not(.map-fullscreen) .desktop-home-right>#feedbackLookupHome .feedback-heading{margin-bottom:4px}
+ body:not(.map-fullscreen) .desktop-home-right>#feedbackLookupHome #feedbackLookupPick{margin-top:2px}
+ body:not(.map-fullscreen) .desktop-home-right>#feedback #allFeedback .feedback-row{display:grid;grid-template-columns:minmax(0,1fr) max-content max-content;column-gap:4px;align-items:center;padding-block:7.25px}
+ body:not(.map-fullscreen) .desktop-home-right>#feedback #allFeedback .report-station{min-width:0;font-size:11px;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ body:not(.map-fullscreen) .desktop-home-right>#feedback #allFeedback :is(.report-status,time){justify-self:end;white-space:nowrap}
+}
+
+
+/* PC overview surfaces only; keep geometry, icons and existing press feedback. */
+@media(min-width:768px) and (hover:hover) and (pointer:fine){
+ #site-guide{background:#fff;box-shadow:none}
+ #site-guide .guide-grid>.guide-link,
+ #site-guide .cashback-resources>.cashback-entry{background:#fff;box-shadow:0 2px 4px rgba(22,74,52,.07)}
+}
+/* PC keeps tabs visible: cashback, the unchanged district group, price, fuels. */
+@media(min-width:768px) and (hover:hover) and (pointer:fine){
+ #search-section .map-filter-toolbar,body.map-fullscreen #search-section .map-filter-toolbar{grid-column:1/-1;grid-template-columns:max-content minmax(280px,1.2fr) max-content minmax(0,1fr);gap:6px}
+ #search-section .map-filter-toolbar>.district-summary,body.map-fullscreen #search-section .map-filter-toolbar>.district-summary{grid-column:2;grid-row:1;width:100%;min-width:0}
+ #search-section .map-filter-toolbar>[for=cashbackOnly]{grid-column:1;grid-row:1}
+ #search-section .map-filter-toolbar>[for=fuelDisplay]{grid-column:3;grid-row:1}
+ #search-section .map-filter-toolbar>.map-fuel-reveal{grid-column:4;grid-row:1}
+ #search-section #districts{grid-template-columns:minmax(85px,1.4fr) repeat(5,minmax(0,1fr));gap:3px;padding-inline:3px}
+}
+
+/* PC home only: share unused fuel-tab space with district and fuel buttons. */
+@media(min-width:768px) and (hover:hover) and (pointer:fine){
+ body:not(.map-fullscreen) #search-section .map-filter-toolbar{grid-template-columns:max-content minmax(280px,1.3fr) max-content minmax(0,1fr)}
+ body:not(.map-fullscreen) #search-section .map-fuel-options{display:grid;grid-template-columns:repeat(5,minmax(max-content,1fr));width:100%}
+ body:not(.map-fullscreen) #search-section .map-fuel-options .chip{width:100%}
+}
+
+/* PC: keep the 36px fuel references and the original row size/inline geometry. */
+@media(min-width:768px) and (hover:hover) and (pointer:fine){
+ #search-section #districts{padding-block:1px}
+ #search-section #districts .chip{height:36px;min-height:36px;padding-block:0}
+ #search-section .map-filter-toolbar>.map-filter-toggle::before{height:36px}
+}

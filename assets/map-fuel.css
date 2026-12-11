@@ -75,3 +75,9 @@ body #stationPanel .station-side .station-feedback-inline:after{display:none}
 body #stationPanel .station-side .station-feedback-inline{top:auto;right:auto;bottom:auto;left:auto}
 #fuelCalculator .calc-primary{background:var(--control-selected);color:var(--control-primary);border-color:var(--control-border);border-radius:var(--station-action-radius,12px)}
 @media(max-width:767px){.district-summary #districts{grid-template-columns:repeat(6,minmax(0,1fr));gap:3px}#districts .chip{gap:3px;padding:6px 2px;font-size:clamp(11px,2.9vw,12px)}}
+
+
+/* Three slides share the original two-column source-card space. */
+.approved-source-row .source-average{position:absolute;inset:0}
+.approved-source-row .source-slide{grid-template-columns:1fr 1fr}
+.approved-source-row .source-average #fuelAverage{color:var(--selected,#E88B32);font-weight:700;white-space:nowrap}

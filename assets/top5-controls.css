@@ -1,0 +1,24 @@
+/* Color only: preserve each existing size, hit target, icon and click handler. */
+.fuel-calculator .calc-title,.fuel-calculator .calc-primary,#top5Play,#allRefresh,#allMore,#allCollapse{scale:1;filter:none;transform:none;transition:none}
+.fuel-calculator .calc-title:active{background:#fff;filter:none;transform:none}
+.fuel-calculator .calc-primary:active{filter:none;transform:none}
+#fuelCalculator .calc-arrow[data-local-pressed],#fuelCalculator .calc-primary[data-local-pressed],#top5Play[data-local-pressed]{background-color:color-mix(in srgb,var(--local-press-bg,#fff) 85%,#183d2d);transition:none}
+/* Only the arrow is a control; the title row has no click handler. */
+.fuel-calculator .calc-title{cursor:default;border-radius:7px}
+.fuel-calculator .calc-title>.calc-arrow{pointer-events:auto;cursor:pointer;padding:0;border:0;border-radius:50%;background:#eaf4ed;color:#176b45;scale:1;filter:none;transform:none}
+.fuel-calculator.is-open .calc-title>.calc-arrow{transform:rotate(180deg)}
+/* Keep the original hit rectangles; paint a small circle behind the icon only. */
+:is(#allRefresh,#allMore,#allCollapse){position:relative;isolation:isolate}
+:is(#allRefresh,#allMore,#allCollapse)::before{content:'';position:absolute;left:50%;top:50%;width:30px;height:30px;transform:translate(-50%,-50%);border-radius:50%;background:transparent;pointer-events:none;z-index:0}
+:is(#allRefresh,#allMore,#allCollapse)>svg{position:relative;z-index:1;pointer-events:none}
+:is(#allRefresh,#allMore,#allCollapse)[data-local-pressed]::before{background:#176b45}
+:is(#allRefresh,#allMore,#allCollapse)[data-local-pressed]>svg{color:#fff}
+.map-fuel-scroll-next{display:none}
+@media(max-width:767px){
+ .map-filter-toolbar,body.map-fullscreen .map-filter-toolbar{flex-wrap:wrap}
+ .map-fuel-reveal.is-open,.map-fuel-reveal.is-open.has-more{padding-right:30px;min-width:110px}
+ .map-fuel-reveal.has-more::after{content:none;display:none}
+ .map-fuel-reveal.is-open>.map-fuel-scroll-next{display:grid;place-items:center;position:absolute;right:0;top:0;bottom:0;width:30px;padding:0;border:0;background:#f1f7f3;color:#0B6948;font:700 18px/1 system-ui;border-radius:0 10px 10px 0;touch-action:manipulation}
+ .map-fuel-scroll-next:disabled{visibility:hidden;pointer-events:none}
+ .map-fuel-scroll-next:focus-visible{outline:2px solid #176b45;outline-offset:-2px}
+}

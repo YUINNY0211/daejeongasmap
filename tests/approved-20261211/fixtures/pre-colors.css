@@ -1,0 +1,334 @@
+.mobile-district-toggle{display:none}
+@media(max-width:767px),(max-width:1024px) and (pointer:coarse){
+ #search-section .map-filter-toolbar,body.map-fullscreen #search-section .map-filter-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+ #search-section .mobile-district-toggle{display:flex;align-items:center;justify-content:center;flex:none;min-height:36px;padding:5px 7px;border:1px solid var(--control-border,#d7dfd9);border-radius:10px;background:#fff;color:#176b45;font:inherit;font-size:11px;white-space:nowrap;cursor:pointer}
+ #search-section .mobile-district-toggle[aria-expanded=true]{border-color:#176b45;background:#eaf4ed}
+ #search-section .map-filter-toolbar>.map-filter-toggle{flex:0 0 auto}
+ #search-section .map-fuel-reveal,body.map-fullscreen #search-section .map-fuel-reveal{flex:1 1 90px;width:auto;min-width:90px;max-width:100%;box-sizing:border-box}
+ #search-section .map-fuel-reveal:not(.is-open){display:none}
+ #search-section .district-summary{display:none;background:transparent}
+ #search-section[data-mobile-district=true] .district-summary{display:flex;margin-top:4px}
+ #search-section #districts{display:flex;gap:3px;padding-block:0;overflow-x:auto;scrollbar-width:none;background:transparent}
+ #search-section #districts .chip{flex:none;background:rgba(255,255,255,.88);opacity:1}
+}
+/* Only the existing map-mounted mobile form is compacted. */
+@media(max-width:767px),(max-width:1024px) and (orientation:landscape) and (pointer:coarse){
+ body.map-fullscreen #mapCalculator{overflow-y:auto;overscroll-behavior:contain;max-height:calc(100% - var(--map-controls-height,150px) - 75px)}
+ body.map-fullscreen #mapCalculator .map-calc-handle{padding-block:2px;min-height:44px}
+ body.map-fullscreen #mapCalculator #fuelCalculator{padding:5px 8px}
+ body.map-fullscreen #mapCalculator #fuelCalculator .calc-context{margin:1px 0 4px}
+ body.map-fullscreen #mapCalculator #fuelCalculator .calc-fuels{padding:2px;margin:2px 0 5px}
+ body.map-fullscreen #mapCalculator #fuelCalculator .calc-inputs label{padding:4px 8px;gap:1px;min-height:44px;box-sizing:border-box}
+ body.map-fullscreen #mapCalculator #fuelCalculator .calc-inputs input{height:24px;line-height:24px}
+ body.map-fullscreen #mapCalculator #fuelCalculator .calc-fast{margin:4px 0 0}
+ body.map-fullscreen #mapCalculator #fuelCalculator .calc-types{margin:4px 0 5px;padding-top:5px}
+ body.map-fullscreen #mapCalculator #fuelCalculator .calc-result{padding:7px 8px}
+ body.map-fullscreen #mapCalculator #fuelCalculator .calc-result-main{margin-top:6px;padding-top:6px}
+ body.map-fullscreen #mapCalculator #fuelCalculator .calc-conditions{margin-top:4px}
+ body.map-fullscreen #mapCalculator #fuelCalculator .calc-notes{margin-block:4px}
+}
+@media(max-height:500px) and (max-width:1024px) and (pointer:coarse){body.map-fullscreen #mapCalculator{max-height:min(42dvh,calc(100% - var(--map-controls-height,150px) - 75px))}}
+
+/* Paint only: retain the line box and all other amount metrics. */
+#fuelCalculator [data-litre-saving],#mapCalculator #fuelCalculator [data-litre-saving]{background:#176b45;color:#fff;font-weight:700;border-radius:5px;padding:1.5px 3px;margin-left:3px;font-size:calc(clamp(10px,2.6vw,12px) + 1px);white-space:nowrap}
+@media(max-width:350px){#fuelCalculator [data-litre-saving],#mapCalculator #fuelCalculator [data-litre-saving]{font-size:11px;padding-inline:.5px;margin-left:0;letter-spacing:-.4px}#fuelCalculator .calc-result-main{margin-inline:-8px;gap:0}}
+
+/* Mobile-only presentation. Keep native switch/tab hit rectangles. */
+@media(max-width:767px),(max-width:1024px) and (pointer:coarse){
+ #search-section .mobile-district-toggle,#search-section #mapFuelOptions .chip{position:relative;isolation:isolate;min-height:36px;background:transparent!important;border-color:transparent!important;align-self:center}
+ #search-section .mobile-district-toggle::before,#search-section #mapFuelOptions .chip::before{content:'';position:absolute;left:-1px;right:-1px;top:50%;height:var(--nearby-toggle-paint-height,30px);transform:translateY(-50%);box-sizing:border-box;border:1px solid var(--control-border);border-radius:10px;background:#fff;z-index:-1;pointer-events:none}
+ #search-section .mobile-district-toggle[aria-expanded=true]::before,#search-section #mapFuelOptions .chip[aria-pressed=true]::before{background:var(--control-selected);border-color:var(--control-primary)}
+ #search-section .district-summary{position:absolute;left:10px;right:10px;top:var(--mobile-district-top,100%);margin:0!important;z-index:32}
+ #search-section #districts{display:grid;grid-template-columns:minmax(0,1.2fr) repeat(5,minmax(0,1fr));width:100%;gap:3px;overflow:visible}
+ #search-section #districts .chip{min-width:0}
+ #modal:has(.guide-steps) .modal-inner{box-sizing:border-box;display:flex;flex-direction:column;max-height:min(78dvh,640px);padding:10px 12px;overflow:hidden}
+ #modal:has(.guide-steps) .modal-head{flex:none;min-height:44px;margin:0 0 4px;padding:0}
+ #modal:has(.guide-steps) #modalContent{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+ #modal:has(.guide-steps) .guide-step{gap:8px;padding-block:8px}
+ #modal:has(.guide-steps) .guide-step:first-child{padding-top:2px}
+ #modal:has(.guide-steps) .guide-step:last-child{padding-bottom:2px}
+ #modal:has(.guide-steps) .guide-step h3{margin-bottom:5px}
+ .nearby-heading{height:30px;min-height:30px;padding:0 6px;gap:4px}
+ #nearbyCard.is-collapsed .nearby-heading{height:26px;min-height:26px}
+ .nearby-conditions{gap:4px;font-size:11px}
+ #nearbySort{gap:3px}
+ #nearbySort button{font-size:11px;min-height:26px;min-width:44px;padding:0 5px;box-sizing:border-box}
+ #currentLocationButton[aria-busy=true]:not([hidden]):not(.gps-page-hidden) .nearby-location-icon svg circle:nth-of-type(2){stroke-dasharray:8 8;transform-box:view-box;transform-origin:50% 50%;animation:mobile-location-inner-spin .85s linear infinite}
+ #nearbyWaveLayer.is-home-repeat i{animation-duration:3s;animation-iteration-count:infinite}
+ #nearbyWaveLayer.is-map-five i{animation-duration:3s;animation-iteration-count:5}
+ #nearbyWaveLayer.is-map-five i:last-child{animation-delay:.18s}
+}
+@media(max-width:350px){.nearby-heading{height:29px;min-height:29px;padding-inline:5px}.nearby-conditions{font-size:11px;gap:3px}}
+@media(max-height:600px) and (max-width:767px),(max-height:600px) and (max-width:1024px) and (pointer:coarse){.nearby-heading{height:28px;min-height:28px}}
+@media(max-height:600px) and (max-width:350px){.nearby-heading{height:27px;min-height:27px}}
+@keyframes mobile-location-inner-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce) and (max-width:767px),(prefers-reduced-motion:reduce) and (max-width:1024px) and (pointer:coarse){#currentLocationButton .nearby-location-icon{border-radius:50%;box-shadow:0 0 0 2px #16815340}#currentLocationButton[aria-busy=true] .nearby-location-icon svg circle:nth-of-type(2){animation:none!important}}
+
+/* Shared readable conditions and only the existing inner SVG ring. */
+.nearby-conditions,#nearbySort button{font-size:13px}
+#nearbySort button{padding-block:2px;line-height:17px}
+#nearbyWaveLayer.is-map-five i{animation-duration:3s;animation-iteration-count:5}
+#nearbyWaveLayer.is-map-five i:last-child{animation-delay:.18s}
+#currentLocationButton[aria-busy=true]:not([hidden]):not(.gps-page-hidden) .nearby-location-icon svg circle:nth-of-type(2){fill:none;stroke:#087a41;stroke-width:2.5;stroke-dasharray:10 6;stroke-linecap:round;transform-box:view-box;transform-origin:50% 50%;animation:mobile-location-inner-spin .85s linear infinite}
+@media(max-width:767px),(max-width:1024px) and (pointer:coarse){
+ #search-section .district-summary{right:var(--mobile-district-right,10px)}
+ #search-section #districts{display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x;gap:4px}
+ #search-section #districts .chip{flex:0 0 auto;min-width:44px}
+ .nearby-heading{padding-inline:4px;gap:2px}
+ .nearby-conditions{gap:3px;flex:none}
+ #nearbySort{gap:2px}
+ #nearbySort button{padding-inline:3px;min-width:44px}
+}
+@media(prefers-reduced-motion:reduce){#currentLocationButton[aria-busy=true] .nearby-location-icon svg circle:nth-of-type(2){animation:none!important}}
+
+/* Reviewed five presentation refinements. */
+.nearby-conditions,#nearbySort button{font-size:12px}
+#nearbyWaveLayer.is-home-repeat i{animation-duration:3s;animation-iteration-count:infinite}
+#currentLocationButton[aria-busy=true]:not([hidden]):not(.gps-page-hidden) .nearby-location-icon svg circle:nth-of-type(2){animation:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-dasharray:none;stroke-linecap:round}
+#currentLocationButton[aria-busy=true]:not([hidden]):not(.gps-page-hidden) .nearby-location-ticks{transform-box:view-box;transform-origin:50% 50%;animation:none}
+@media(max-width:767px),(max-width:1024px) and (pointer:coarse){
+ .map-fuel-reveal.is-open>.map-fuel-scroll-next{top:50%;bottom:auto;height:var(--nearby-toggle-paint-height,30px);min-height:0;transform:translateY(-50%)}
+}
+@media(prefers-reduced-motion:reduce){#currentLocationButton[aria-busy=true] .nearby-location-ticks{animation:none!important}}
+
+#nearbySort button{min-width:51px}
+@media(max-width:767px),(max-width:1024px) and (pointer:coarse){#nearbySort button{min-width:47px}}
+
+/* Requested four-item mobile toolbar. Arrows have no inner separators. */
+.mobile-filter-cycle{display:none}
+@media(max-width:767px),(max-width:1024px) and (pointer:coarse){
+ #search-section .map-filter-toolbar,body.map-fullscreen #search-section .map-filter-toolbar{display:grid;grid-template-columns:minmax(56px,.8fr) max-content max-content minmax(70px,1fr);gap:4px;flex-wrap:nowrap}
+ #search-section .district-summary,#search-section .map-fuel-reveal,body.map-fullscreen #search-section .map-fuel-reveal{display:none!important}
+ #search-section .mobile-filter-cycle{display:flex;align-items:center;justify-content:space-between;min-width:0;height:30px;box-sizing:border-box;border:1px solid var(--control-border,#d7dfd9);border-radius:10px;background:#fff;color:#176b45;touch-action:pan-y;user-select:none}
+ .mobile-filter-cycle button{display:grid;place-items:center;flex:0 0 18px;width:18px;min-width:0;height:36px;padding:0;border:0;background:transparent;color:inherit;font-size:22px;font-weight:700;touch-action:pan-y}
+ .mobile-filter-cycle span{min-width:0;white-space:nowrap;font-size:12px;font-weight:750;pointer-events:none}
+ #search-section .map-filter-toolbar>.map-filter-toggle{min-width:0;padding-inline:4px;gap:3px;font-size:11px}
+ #nearbyWaveLayer{position:absolute;left:0!important;top:0!important;z-index:0;transform:translateZ(0)}
+ .nearby-location-icon.is-mobile-scrolling #nearbyWaveLayer{visibility:hidden}
+}
+/* Both sort titles share the same visual inset; neighbours retain their layout. */
+#nearbyTitle{position:relative;left:14px;top:-3px}
+
+@media(max-width:767px),(max-width:1024px) and (pointer:coarse){
+ .mobile-filter-cycle button{line-height:1}
+ .mobile-filter-cycle button svg{display:block;width:8px;height:12px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+ .mobile-filter-cycle>span.mobile-filter-hint{animation:mobile-filter-label-hint .4s ease-in-out 1}
+}
+@keyframes mobile-filter-label-hint{0%,100%{transform:translateX(0)}50%{transform:translateX(-4px)}}
+@media(prefers-reduced-motion:reduce){.mobile-filter-cycle>span.mobile-filter-hint{animation:none}}
+
+/* The mobile-only wrapper takes no space on desktop. */
+.mobile-fuel-reveal{display:none!important}
+/* Handle gestures cannot start a map pan; other map gestures stay unchanged. */
+.nearby-handle{touch-action:none;user-select:none;-webkit-user-select:none;cursor:ns-resize}
+@media(max-width:767px),(max-width:1024px) and (pointer:coarse){
+ /* Keep the fourth grid track and both switch positions fixed while revealing. */
+ #search-section .map-filter-toolbar>.mobile-fuel-reveal,
+ body.map-fullscreen #search-section .map-filter-toolbar>.mobile-fuel-reveal{display:grid!important;grid-column:auto;align-self:center;min-width:0;width:auto;max-width:none;padding:0;overflow:hidden}
+ #search-section .mobile-fuel-reveal::after{content:none}
+ #search-section .mobile-fuel-reveal>.mobile-fuel-cycle{overflow:hidden}
+ #search-section .mobile-fuel-reveal:not(.is-open){pointer-events:none}
+ /* Inset the painted surface only; the 44px button, icon and label stay intact. */
+ #currentLocationButton{isolation:isolate;background:transparent!important;border-color:transparent;box-shadow:none}
+ #currentLocationButton::after{content:'';position:absolute;inset:1.75px -1px;z-index:-1;box-sizing:border-box;border:1px solid #d5e4dc;border-radius:inherit;background:#fff;box-shadow:0 2px 7px #183d2d25;pointer-events:none}
+ #currentLocationButton:active::after,#currentLocationButton[aria-busy=true]::after{background:#E5F3EB}
+ body.map-fullscreen #currentLocationButton{top:calc(var(--map-controls-height,180px) + 4px)}
+}
+@media(prefers-reduced-motion:reduce){#search-section .mobile-fuel-reveal{transition:none}}
+
+/* Paint offsets only: preserve hit boxes, card layout and sort controls. */
+#nearbyRadius{position:relative;top:-3px;left:-6px}
+@media(max-width:767px),(max-width:1024px) and (pointer:coarse){
+ #currentLocationButton::after,
+ #currentLocationButton>.nearby-location-icon,
+ #currentLocationButton>.gps-button-label{translate:0 -2px}
+}
+
+/* Two visible turns of the existing four outer ticks, independent of aria-busy. */
+#currentLocationButton.nearby-click-feedback:not([hidden]):not(.gps-page-hidden) .nearby-location-ticks{transform-box:view-box;transform-origin:50% 50%;animation:nearby-click-ticks 1.6s cubic-bezier(.3,0,.2,1) 1}
+#currentLocationButton.nearby-click-feedback .nearby-location-icon{border-radius:50%;background:radial-gradient(circle,#a7ead3 0 29%,transparent 32%)}
+@keyframes nearby-click-ticks{from{transform:rotate(0deg)}to{transform:rotate(720deg)}}
+@media(prefers-reduced-motion:reduce){#currentLocationButton.nearby-click-feedback .nearby-location-ticks{animation:none!important}}
+
+/* Local mobile spacing only; preserve all search/filter hit rectangles. */
+@media(max-width:767px),(max-width:1024px) and (pointer:coarse){
+ body:not(.map-fullscreen)>main.wrap{padding-top:7px}
+ body:not(.map-fullscreen) #search-section{padding-bottom:0}
+ body.map-fullscreen #search-section{padding-top:4px}
+ body.map-fullscreen #search-section .map-filter-toolbar{margin-top:1px}
+}
+/* Dock stays at bottom:0: its own 2px bottom padding cannot safely give 3?5px. */
+
+/* One result form is reused by the home and station-detail entry routes. */
+#fuelCalculator .calc-result-main>span:last-child{display:inline-flex;align-items:center;column-gap:3px;white-space:nowrap}
+#fuelCalculator [data-litre-saving]:not([hidden]),
+#mapCalculator #fuelCalculator [data-litre-saving]:not([hidden]){display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;flex:none;font-family:inherit;line-height:normal;text-align:center}
+@media(max-width:767px),(max-width:1024px) and (pointer:coarse){
+ #fuelCalculator [data-litre-saving],#mapCalculator #fuelCalculator [data-litre-saving]{font-size:calc(clamp(10px,2.6vw,12px) + 2px);padding-block:2.25px}
+}
+@media(max-width:350px){
+ #fuelCalculator [data-litre-saving],#mapCalculator #fuelCalculator [data-litre-saving]{font-size:12px;margin-inline:0}
+ #fuelCalculator .calc-result-main>span:last-child{column-gap:0}
+}
+/* Same-row mobile pickers; original PC controls and filter handlers are retained. */
+.mobile-picker{display:none}
+@media(max-width:767px),(max-width:1024px) and (pointer:coarse){
+ #search-section .map-filter-toolbar,body.map-fullscreen #search-section .map-filter-toolbar{position:relative;display:grid;grid-template-columns:60px 68px max-content minmax(44px,1fr);gap:2px;align-items:center;isolation:isolate}
+ #search-section .district-summary,#search-section .map-fuel-reveal,body.map-fullscreen #search-section .map-fuel-reveal{display:none!important}
+ #search-section .mobile-picker{display:block;min-width:0}
+ #search-section .mobile-district-picker{grid-column:1;grid-row:1}
+ #search-section [for=fuelDisplay]{grid-column:2;grid-row:1}
+ #search-section [for=cashbackOnly]{grid-column:3;grid-row:1}
+ #search-section .mobile-fuel-picker{grid-column:4;grid-row:1;width:44px;justify-self:end;opacity:1;transition:opacity .16s ease}
+ #search-section .mobile-fuel-picker.is-disabled{opacity:0;pointer-events:none}
+ #search-section .mobile-picker-toggle{width:100%;height:36px;padding:0 2px;border:1px solid var(--control-border,#d7dfd9);border-radius:10px;background:#fff;color:#176b45;font:inherit;font-size:11px;font-weight:750;white-space:nowrap}
+ #search-section .mobile-picker-toggle[aria-expanded=true]{background:#eaf4ed;border-color:#176b45}
+ #search-section .map-filter-toolbar>.map-filter-toggle{box-sizing:border-box;justify-content:center;min-width:0;width:100%;padding-inline:2px;gap:2px;font-size:10px}
+ #search-section .map-filter-toggle .cashback-switch{scale:.65; margin-inline:-5px}
+ #search-section .mobile-picker-list{position:absolute;top:0;height:36px;display:flex;align-items:center;gap:3px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;background:#f1f7f3;border-radius:10px;z-index:3;box-shadow:0 0 0 1px #d7dfd9}
+ #search-section .mobile-picker-list[hidden]{display:none}
+ #search-section .mobile-district-picker .mobile-picker-list{left:0;width:var(--mobile-list-split,135px);animation:mobile-district-open .14s ease-out}
+ #search-section .mobile-fuel-picker .mobile-picker-list{right:0;left:calc(var(--mobile-list-split,135px) + 3px);flex-direction:row-reverse;animation:mobile-fuel-open .14s ease-out}
+ #search-section .mobile-picker-list button{flex:none;min-width:43px;height:34px;padding:0 6px;background:#fff;border:0;border-radius:8px;font:inherit;font-size:11px;color:#176b45;white-space:nowrap}
+ #search-section .mobile-picker-list button[aria-pressed=true]{background:#dceee2;font-weight:750}
+}
+@keyframes mobile-district-open{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0)}}
+@keyframes mobile-fuel-open{from{opacity:0;clip-path:inset(0 0 0 100%)}to{opacity:1;clip-path:inset(0)}}
+@media(prefers-reduced-motion:reduce){#search-section .mobile-picker-list{animation:none!important}#search-section .mobile-fuel-picker{transition:none}}
+@media(max-width:767px),(max-width:1024px) and (pointer:coarse){
+ #search-section .mobile-picker-toggle{transform:none!important;translate:none!important}
+}
+/* State-dependent lists occupy the same second row; switch values never change here. */
+@media(max-width:767px),(max-width:1024px) and (pointer:coarse){
+ #search-section .map-filter-toolbar,body.map-fullscreen #search-section .map-filter-toolbar{display:grid;grid-template-columns:max-content 60px 68px 44px;justify-content:space-between;gap:0;min-height:36px}
+ #search-section .mobile-picker{display:contents}
+ #search-section .mobile-picker-toggle{grid-row:1;width:100%;min-width:0}
+ #search-section .mobile-district-picker>.mobile-picker-toggle{grid-column:2}
+ #search-section .mobile-fuel-picker>.mobile-picker-toggle{grid-column:4;opacity:1;clip-path:inset(0);transition:opacity .18s ease,clip-path .18s ease;visibility:visible}
+ #search-section .mobile-fuel-picker>.mobile-picker-toggle.is-disabled{opacity:0;clip-path:inset(0 0 0 100%);pointer-events:none;visibility:hidden;transition:opacity .18s ease,clip-path .18s ease,visibility 0s .18s}
+ #search-section [for=cashbackOnly]{grid-column:1;grid-row:1;width:max-content}
+ #search-section [for=fuelDisplay]{grid-column:3;grid-row:1}
+ #search-section .mobile-picker-list{position:static;grid-row:1;min-width:0;width:auto!important;max-width:100%;height:36px;box-sizing:border-box;overflow-x:auto;overflow-y:hidden;touch-action:pan-x;left:auto;right:auto}
+ #search-section .mobile-district-picker .mobile-picker-list{grid-column:2;animation:mobile-district-open .14s ease-out}
+ #search-section .mobile-fuel-picker .mobile-picker-list{grid-column:4;flex-direction:row-reverse;animation:mobile-fuel-open .14s ease-out}
+ #search-section .map-filter-toolbar[data-picker-state=district],body.map-fullscreen #search-section .map-filter-toolbar[data-picker-state=district]{grid-template-columns:max-content minmax(0,1fr) 44px;gap:5px}
+ #search-section [data-picker-state=district] [for=fuelDisplay],#search-section [data-picker-state=district] .mobile-district-picker>.mobile-picker-toggle{display:none}
+ #search-section [data-picker-state=district] .mobile-fuel-picker>.mobile-picker-toggle{grid-column:3}
+ #search-section .map-filter-toolbar[data-picker-state=both],body.map-fullscreen #search-section .map-filter-toolbar[data-picker-state=both]{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
+ #search-section [data-picker-state=both]>.map-filter-toggle,#search-section [data-picker-state=both] .mobile-picker-toggle{display:none}
+ #search-section [data-picker-state=both] .mobile-district-picker .mobile-picker-list{grid-column:1}
+ #search-section [data-picker-state=both] .mobile-fuel-picker .mobile-picker-list{grid-column:2}
+ #search-section .map-filter-toolbar[data-picker-state=fuel],body.map-fullscreen #search-section .map-filter-toolbar[data-picker-state=fuel]{grid-template-columns:60px 68px minmax(0,1fr);gap:5px}
+ #search-section [data-picker-state=fuel] [for=cashbackOnly],#search-section [data-picker-state=fuel] .mobile-fuel-picker>.mobile-picker-toggle{display:none}
+ #search-section [data-picker-state=fuel] .mobile-district-picker>.mobile-picker-toggle{grid-column:1}
+ #search-section [data-picker-state=fuel] [for=fuelDisplay]{grid-column:2}
+ #search-section [data-picker-state=fuel] .mobile-fuel-picker .mobile-picker-list{grid-column:3}
+}
+
+/* Share spare width between closed buttons, not the gaps. Common to both map modes. */
+@media(max-width:767px),(max-width:1024px) and (pointer:coarse){
+ #search-section .map-filter-toolbar,body.map-fullscreen #search-section .map-filter-toolbar{grid-template-columns:minmax(90px,1fr) minmax(60px,1fr) minmax(68px,1fr) minmax(44px,1fr);justify-content:stretch;gap:3px}
+ #search-section [for=cashbackOnly]{width:100%}
+ #search-section .mobile-fuel-picker .mobile-picker-list{flex-direction:row;justify-content:flex-start}
+ #search-section .map-filter-toolbar[data-picker-state=district],body.map-fullscreen #search-section .map-filter-toolbar[data-picker-state=district]{grid-template-columns:minmax(90px,1fr) minmax(0,2fr) minmax(44px,1fr);gap:3px}
+ #search-section .map-filter-toolbar[data-picker-state=fuel],body.map-fullscreen #search-section .map-filter-toolbar[data-picker-state=fuel]{grid-template-columns:90px 60px minmax(0,1fr);gap:3px}
+ #search-section [data-picker-state=fuel] [for=cashbackOnly]{display:inline-flex;grid-column:1}
+ #search-section [data-picker-state=fuel] [for=fuelDisplay]{display:none}
+ #search-section [data-picker-state=fuel] .mobile-district-picker>.mobile-picker-toggle{grid-column:2}
+ #search-section [data-picker-state=fuel] .mobile-fuel-picker .mobile-picker-list{grid-column:3;min-width:0}
+ #search-section .map-filter-toolbar[data-picker-state=both],body.map-fullscreen #search-section .map-filter-toolbar[data-picker-state=both]{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
+}
+
+/* Paint the switches at the existing 36px district-button height; hit boxes are unchanged. */
+@media(max-width:767px),(max-width:1024px) and (pointer:coarse){
+ #search-section .map-filter-toolbar>.map-filter-toggle::before{height:36px}
+}
+
+/* Mobile: restore the approved 30px surface, retaining every 36px hit target. */
+@media(max-width:767px),(max-width:1024px) and (pointer:coarse){
+ #search-section .map-filter-toolbar>.map-filter-toggle::before{height:30px}
+ #search-section .mobile-picker-toggle{position:relative;isolation:isolate;background:transparent!important;border-color:transparent!important}
+ #search-section .mobile-picker-toggle::before{content:'';position:absolute;left:-1px;right:-1px;top:50%;height:30px;transform:translateY(-50%);box-sizing:border-box;border:1px solid var(--control-border,#d7dfd9);border-radius:10px;background:#fff;z-index:-1;pointer-events:none}
+ #search-section .mobile-picker-toggle[aria-expanded=true]::before{background:var(--control-selected,#eaf4ed);border-color:var(--control-primary,#176b45)}
+ #search-section .map-filter-toolbar[data-picker-state=closed],body.map-fullscreen #search-section .map-filter-toolbar[data-picker-state=closed]{height:30px;min-height:30px}
+ #search-section [data-picker-state=closed]>.map-filter-toggle,#search-section [data-picker-state=closed] .mobile-picker-toggle{margin-block:-3px;min-height:36px;height:36px}
+}
+
+/* Mobile spacing only: reduce the visible search-to-filter gap by 4px/3px. */
+@media(max-width:767px),(max-width:1024px) and (pointer:coarse){
+ body:not(.map-fullscreen) #search-section .map-filter-toolbar{margin-top:4px}
+ body.map-fullscreen #search-section .map-filter-toolbar{margin-top:-2px}
+}
+
+/* All mobile picker states use one 30px painted row and retain the old hit areas. */
+@media(max-width:767px),(max-width:1024px) and (pointer:coarse){
+ #search-section .map-filter-toolbar[data-picker-state],body.map-fullscreen #search-section .map-filter-toolbar[data-picker-state]{height:30px;min-height:30px}
+ #search-section .map-filter-toolbar[data-picker-state]>.map-filter-toggle,#search-section .map-filter-toolbar[data-picker-state] .mobile-picker-toggle{margin-block:-3px;min-height:36px;height:36px}
+ #search-section .mobile-picker-list{height:36px;margin-block:-3px;background:linear-gradient(to bottom,transparent 3px,#f1f7f3 3px,#f1f7f3 33px,transparent 33px);box-shadow:none}
+ #search-section .mobile-picker-list button{position:relative;isolation:isolate;background:transparent!important}
+ #search-section .mobile-picker-list button::before{content:'';position:absolute;left:0;right:0;top:50%;height:30px;transform:translateY(-50%);background:#fff;border-radius:8px;z-index:-1;pointer-events:none}
+ #search-section .mobile-picker-list button[aria-pressed=true]::before{background:#dceee2}
+ /* Move only the filter artwork/targets: search and location-button layout stays fixed. */
+ body.map-fullscreen #search-section .map-filter-toolbar{top:4px}
+}
+
+/* Upper menu only. Keep the approved search rectangle; use measured room for choices. */
+body:not(.map-fullscreen) #search-section[data-responsive-filters=true][data-responsive-filters]{position:relative;left:50%;width:min(960px,100vw);max-width:none;transform:translateX(-50%);margin-inline:0;padding-inline:4px}
+body.map-fullscreen #search-section[data-responsive-filters=true][data-responsive-filters]{left:50%;right:auto;width:min(960px,100vw);max-width:none;transform:translateX(-50%);margin-inline:0;padding-inline:4px}
+#search-section[data-responsive-filters=true][data-responsive-filters] .search-row{width:min(470px,100%);box-sizing:border-box;min-width:0;margin-inline:auto}
+#search-section[data-responsive-filters=true][data-responsive-filters] .district-summary,#search-section[data-responsive-filters=true][data-responsive-filters] .map-fuel-reveal{display:none!important}
+#search-section[data-responsive-filters=true][data-responsive-filters] .map-filter-toolbar[data-picker-state]{position:relative;top:0!important;display:grid!important;grid-template-columns:minmax(max-content,1fr) minmax(var(--district-width),1fr) minmax(max-content,1fr) minmax(var(--fuel-width),1fr)!important;grid-template-rows:36px!important;gap:4px!important;align-items:center;justify-content:stretch!important;height:36px!important;min-height:36px!important;max-width:100%;margin:4px auto 0}
+#search-section[data-responsive-filters=true][data-responsive-filters] .map-filter-toolbar[data-picker-state]>.map-filter-toggle{display:inline-flex!important;grid-column:var(--price-col,3)!important;grid-row:var(--price-row,1)!important;width:100%!important;min-width:0;box-sizing:border-box;height:36px;min-height:36px;margin:0;align-items:center;justify-content:center;padding-inline:0;white-space:nowrap}
+#search-section[data-responsive-filters=true][data-responsive-filters] .map-filter-toolbar[data-picker-state]>[for=cashbackOnly]{grid-column:1!important;grid-row:1!important}
+#search-section[data-responsive-filters=true][data-responsive-filters] .map-filter-toolbar[data-picker-state]>.map-filter-toggle::before{height:36px}
+#search-section[data-responsive-filters=true][data-responsive-filters] .map-filter-toolbar[data-picker-state]>.mobile-picker{display:contents!important}
+#search-section[data-responsive-filters=true][data-responsive-filters] .map-filter-toolbar[data-picker-state] .mobile-picker-toggle{display:inline-flex!important;align-items:center;justify-content:center;position:relative;isolation:isolate;box-sizing:border-box;min-width:44px;width:100%;height:36px;min-height:36px;margin:0;padding:0 4px;border:1px solid transparent!important;border-radius:10px;background:transparent!important;color:#176b45;font:inherit;font-size:11px;font-weight:750;white-space:nowrap;transition:none;grid-column:2!important;grid-row:1!important}
+#search-section[data-responsive-filters=true][data-responsive-filters] .map-filter-toolbar[data-picker-state] .mobile-picker-toggle::before{content:'';position:absolute;inset:-1px;box-sizing:border-box;height:36px;top:50%;transform:translateY(-50%);border:1px solid #d7dfd9;border-radius:10px;background:#fff;z-index:-1;pointer-events:none}
+#search-section[data-responsive-filters=true][data-responsive-filters] .map-filter-toolbar[data-picker-state] .mobile-picker-toggle[aria-expanded=true]::before{background:#eaf4ed;border-color:#91baa1}
+#search-section[data-responsive-filters=true][data-responsive-filters] .map-filter-toolbar[data-picker-state] .mobile-picker-toggle::after,#search-section[data-responsive-filters=true][data-responsive-filters] .mobile-picker::after{content:none!important}
+#search-section[data-responsive-filters=true][data-responsive-filters] .map-filter-toolbar[data-picker-state] .mobile-fuel-picker>.mobile-picker-toggle{grid-column:var(--fuel-col,4)!important;grid-row:var(--fuel-row,1)!important}
+#search-section[data-responsive-filters=true][data-responsive-filters] .map-filter-toolbar[data-picker-state] .mobile-picker-list{position:static!important;grid-column:3!important;grid-row:1!important;display:flex;align-items:center;gap:3px;box-sizing:border-box;min-width:0;width:100%!important;max-width:100%;height:36px;margin:0;padding:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;overflow-anchor:none;touch-action:pan-x;flex-direction:row!important;justify-content:flex-start;background:none;border-radius:8px;box-shadow:none;animation:none!important}
+#search-section[data-responsive-filters=true][data-responsive-filters] .map-filter-toolbar[data-picker-state] .mobile-picker-list[hidden]{display:none!important}
+#search-section[data-responsive-filters=true][data-responsive-filters] .map-filter-toolbar[data-picker-state] .mobile-fuel-picker>.mobile-picker-list{grid-column:var(--fuel-list-col,5)!important;grid-row:var(--fuel-row,1)!important}
+#search-section[data-responsive-filters=true][data-responsive-filters] .map-filter-toolbar[data-picker-state] .mobile-picker-list>button{position:relative;isolation:isolate;flex:none;min-width:44px;height:36px;min-height:36px;margin:0;padding:0 4px;border:0;background:transparent!important;border-radius:8px;font:inherit;font-size:11px;color:#176b45;white-space:nowrap}
+#search-section[data-responsive-filters=true][data-responsive-filters] .map-filter-toolbar[data-picker-state] .mobile-picker-list>button::before{content:'';position:absolute;inset:0;top:50%;height:36px;transform:translateY(-50%);background:#fff;border-radius:8px;z-index:-1;pointer-events:none}
+#search-section[data-responsive-filters=true][data-responsive-filters] .map-filter-toolbar[data-picker-state] .mobile-picker-list>button[aria-pressed=true]::before{background:#dceee2}
+#search-section[data-responsive-filters=true][data-responsive-filters] .map-filter-toolbar[data-picker-state] .mobile-picker-list>button[aria-pressed=true]{font-weight:750}
+#search-section[data-responsive-filters=true][data-responsive-filters] .mobile-picker-list::-webkit-scrollbar{display:none}
+#search-section[data-responsive-filters=true][data-responsive-filters] .mobile-picker-list::-webkit-scrollbar-thumb{background:#9bbdab;border-radius:2px}
+#search-section[data-responsive-filters=true][data-responsive-filters] .map-filter-toolbar[data-picker-state=district]{grid-template-columns:var(--cash-width) var(--district-width) minmax(44px,1fr) var(--fuel-width)!important}
+#search-section[data-responsive-filters=true][data-responsive-filters] .map-filter-toolbar[data-picker-state=district][data-fuel-enabled=true]>[for=fuelDisplay]{display:none!important}
+#search-section[data-responsive-filters=true][data-responsive-filters] .map-filter-toolbar[data-picker-state=fuel]{grid-template-columns:var(--cash-width) var(--district-width) var(--price-width) var(--fuel-width) minmax(44px,1fr)!important}
+#search-section[data-responsive-filters=true][data-responsive-filters] .map-filter-toolbar[data-picker-state=both]{--price-col:4;--fuel-col:5;--fuel-list-col:6;grid-template-columns:var(--cash-width) var(--district-width) minmax(80px,1fr) var(--price-width) var(--fuel-width) minmax(80px,1fr)!important}
+#search-section[data-responsive-filters=true][data-responsive-filters] .map-filter-toolbar[data-picker-state=both][data-compact=true]{--price-col:1;--price-row:2;--fuel-col:2;--fuel-row:2;--fuel-list-col:3;grid-template-columns:var(--switch-width) var(--opener-width) minmax(44px,1fr)!important;grid-template-rows:36px 36px!important;height:76px!important;min-height:76px!important}
+#search-section[data-responsive-filters=true][data-responsive-filters] .map-filter-toolbar[data-fuel-enabled=false]>.mobile-fuel-picker{display:none!important}
+#search-section[data-responsive-filters=true][data-responsive-filters] .map-filter-toolbar[data-fuel-enabled=false]>.mobile-fuel-picker>*{display:none!important}
+#search-section[data-responsive-filters=true][data-responsive-filters] .map-filter-toolbar[data-picker-state=closed][data-fuel-enabled=false]{grid-template-columns:repeat(3,minmax(max-content,1fr))!important}
+#search-section[data-responsive-filters=true][data-responsive-filters] .map-filter-toolbar[data-picker-state=district][data-fuel-enabled=false]{--price-col:4;grid-template-columns:var(--cash-width) var(--district-width) minmax(44px,1fr) var(--price-width)!important}
+#search-section[data-responsive-filters=true][data-responsive-filters] .map-filter-toolbar[data-picker-state] .mobile-picker[data-enter]>.mobile-picker-list{animation:menu-choices-open .16s ease-out!important}
+@keyframes menu-choices-open{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@media(prefers-reduced-motion:reduce){#search-section[data-responsive-filters=true][data-responsive-filters] .map-filter-toolbar[data-picker-state] .mobile-picker[data-enter]>.mobile-picker-list{animation:none!important}}
+
+/* Choice borders only; selected colours and the shared button/price styles stay intact. */
+/* Home controls use the existing card content box; fullscreen and PC keep their layout. */
+body:not(.map-fullscreen) #search-section[data-responsive-filters=true][data-responsive-filters]{left:auto;width:100%;max-width:none;transform:none;margin-inline:0;padding-inline:9px}
+body:not(.map-fullscreen) #search-section[data-responsive-filters=true][data-responsive-filters] .map-filter-toolbar[data-picker-state=fuel][data-home-fuel-wrap=true]{grid-template-columns:minmax(max-content,1fr) minmax(var(--district-width),1fr) minmax(max-content,1fr) minmax(var(--fuel-width),1fr)!important;grid-template-rows:36px 36px!important;height:76px!important;min-height:76px!important}
+body:not(.map-fullscreen) #search-section[data-responsive-filters=true][data-responsive-filters] .map-filter-toolbar[data-picker-state=fuel][data-home-fuel-wrap=true] .mobile-fuel-picker>.mobile-picker-list{grid-column:1/-1!important;grid-row:2!important}
+#search-section[data-responsive-filters=true] .mobile-picker-list>button::before{box-sizing:border-box;border:1px solid #d7dfd9}
+#search-section[data-responsive-filters=true] .mobile-picker-list>button[aria-pressed=true]::before{border-color:#9ab9a4}
+/* A mouse-driven PC never uses the narrow touch-picker rules. */
+@media(max-width:767px) and (hover:hover) and (pointer:fine){
+ #search-section[data-responsive-filters=false][data-responsive-filters] .mobile-picker{display:none!important}
+ #search-section[data-responsive-filters=false][data-responsive-filters] .map-filter-toolbar{display:grid!important;grid-template-columns:max-content minmax(280px,1fr) max-content minmax(0,1fr)!important;gap:6px;grid-template-rows:auto!important;height:auto!important;min-height:36px}
+ #search-section[data-responsive-filters=false][data-responsive-filters] .district-summary{display:block!important;position:static!important;grid-column:2;grid-row:1;width:100%;margin:0!important}
+ #search-section[data-responsive-filters=false][data-responsive-filters] #districts{display:grid;grid-template-columns:minmax(85px,1.4fr) repeat(5,minmax(0,1fr));gap:3px;padding:1px 3px;overflow:visible}
+ #search-section[data-responsive-filters=false][data-responsive-filters] #districts .chip{height:36px;min-height:36px;min-width:0;padding-block:0}
+ #search-section[data-responsive-filters=false][data-responsive-filters] [for=cashbackOnly]{grid-column:1;grid-row:1}
+ #search-section[data-responsive-filters=false][data-responsive-filters] [for=fuelDisplay]{grid-column:3;grid-row:1}
+ #search-section[data-responsive-filters=false][data-responsive-filters] .map-fuel-reveal{display:grid!important;grid-column:4;grid-row:1;min-width:0}
+ #search-section[data-responsive-filters=false][data-responsive-filters] .map-fuel-options{display:flex;overflow-x:auto;min-width:0}
+ #search-section[data-responsive-filters=false][data-responsive-filters] .map-filter-toolbar>.map-filter-toggle{width:auto;min-height:36px;font-size:12px;padding:5px 8px;gap:6px}
+ #search-section[data-responsive-filters=false][data-responsive-filters] .map-filter-toggle .cashback-switch{scale:none;margin-inline:0}
+ #search-section[data-responsive-filters=false][data-responsive-filters] .map-filter-toolbar>.map-filter-toggle::before{height:36px}
+}
+

@@ -1,16 +1,16 @@
 {
-  "baseline": "2026-12-03-integrated-admin",
+  "baseline": "final-approved-8844-20261211",
   "site": "https://daejeongasmap.kr/",
-  "deployment": "e7517fa5-b547-4e6c-8975-0ad2bb889690",
-  "workerBundleSha256": "bd5e26c180f43b3ce7a685a26cb22124d4f7c3c2b566dc4304f10d5bad15704f",
+  "previousDeployment": "e64ac628-0d3b-4dc4-a6d7-c3a14bf6a4dc",
+  "deploymentReference": "annotated tag approved-8844-20261211",
   "files": [
-    {
-      "path": "_headers",
-      "sha256": "d4afd5a5b4e234f6b4fff71525dac6619fed08dcdfe1333a6c8a29fac1181d7c"
-    },
     {
       "path": "404.html",
       "sha256": "6d47414891c849378ecd6995cc8addf9b9820ec2dc79cabb15739eae9cb9ac63"
+    },
+    {
+      "path": "_headers",
+      "sha256": "d4afd5a5b4e234f6b4fff71525dac6619fed08dcdfe1333a6c8a29fac1181d7c"
     },
     {
       "path": "about/index.html",
@@ -34,7 +34,7 @@
     },
     {
       "path": "assets/calculator-stations.js",
-      "sha256": "c0c126a83237b6b5a4ca941a842c34884f0dff5d113ce2325f00b5d33ec09a76"
+      "sha256": "fc9dc2227d499ea716eccf33998024a9b8d5460d054481209f5bf569e4193861"
     },
     {
       "path": "assets/cashback-guide-original.png",
@@ -89,6 +89,18 @@
       "sha256": "c06589a2883503651d8a8e088be52b82619f8cfa577b735081f85031f79e9c47"
     },
     {
+      "path": "assets/daejeongasmap-pc-banner.webp",
+      "sha256": "c1752f1e0ef6b1fd298e4818b18349e06b22e3f29ff4acd0d4f65270067c13bb"
+    },
+    {
+      "path": "assets/desktop-home-layout.css",
+      "sha256": "782c5da4479eee6bfbd580950f25e4e9aae2a51e12a6585de56195bcc843f1ed"
+    },
+    {
+      "path": "assets/desktop-home-layout.js",
+      "sha256": "7113ddda55926e257911368d66b800f5d0c3d2b0a512bd6a515f3bcedfb2e0bb"
+    },
+    {
       "path": "assets/faq-accordion.js",
       "sha256": "f875b464d00be224dfa74c11f937077cb4a4d57f297a29d07ee816ad06f28303"
     },
@@ -110,7 +122,7 @@
     },
     {
       "path": "assets/feedback-lookup.js",
-      "sha256": "02970528e26de2844337a1aa91c8911d8732b73faa46598d2ac9e2863c13814e"
+      "sha256": "426213346231824c9eeead43d4683c0e714954742949fa7c5f8c3298ee954a91"
     },
     {
       "path": "assets/feedback-position.js",
@@ -130,11 +142,11 @@
     },
     {
       "path": "assets/fuel-calculator.css",
-      "sha256": "dfc62f398572a07fb50af0e9a39dbd2f8cf770a70bccfa58e03b5a28c5367c28"
+      "sha256": "4836f2a22208b30f7ff031d9aeff82bb6363f27fc95b75e537676c9a2d76917f"
     },
     {
       "path": "assets/fuel-calculator.js",
-      "sha256": "87ad5768f5a330ec003d9e37d04e9a4e53533de7fce02cf718a731ce82c1cc29"
+      "sha256": "18bf33a9277835d47bee2d04791f24dc001056c35b53504ef5dac4c953c3c42b"
     },
     {
       "path": "assets/fuel-prices.js",
@@ -158,15 +170,23 @@
     },
     {
       "path": "assets/map-fuel.css",
-      "sha256": "138e6ea38329ef7b33a26fa569afef49e8670886760b2bbfa54608c3e1c1fbbc"
+      "sha256": "7aa00afb8c5bd700a28d60c80846a3d4cc5bfd6aad34be11db0657908f653db4"
     },
     {
       "path": "assets/map-fuel.js",
-      "sha256": "b07922693fb3918b3b6ebbea99e6386a650cb46417cb037a02556186241d8282"
+      "sha256": "0dfabd3ddff6bc0139b6b3a4596f58115d9bc8ccf77eeca9d8a3be51beb56d9f"
     },
     {
       "path": "assets/map-gestures.js",
       "sha256": "a7fd7884ce8ce3bbffac3a997d838c090d3097ee3ddd2fb204774a9d64d1b5fd"
+    },
+    {
+      "path": "assets/map-layout.css",
+      "sha256": "4e614fab535a383ded51aed335a7712306d67b6f075dea7b7cdc88add3ceb86f"
+    },
+    {
+      "path": "assets/map-layout.js",
+      "sha256": "2c0394991f4b128b665b44d1c049934ec27492a20c2b6ca581643621985f0faf"
     },
     {
       "path": "assets/metrics-client.js",
@@ -175,6 +195,34 @@
     {
       "path": "assets/metrics-contract.js",
       "sha256": "5e501b4d298c7df44452c2aacef2de2221440433d92132c282d7da7d92a27c54"
+    },
+    {
+      "path": "assets/mobile-map-controls.css",
+      "sha256": "de6dce70037aaa27b335ad253cf6555fa9afa3b6b6e24f5738294890764c32d7"
+    },
+    {
+      "path": "assets/mobile-map-controls.js",
+      "sha256": "475dff68f6045aa0342aa01326ddf23d1d8e09828caadb82b3d795294385f152"
+    },
+    {
+      "path": "assets/nearby-config.js",
+      "sha256": "63e3862047c034259fa7dfd71049e88deafb171137f6fdf137e07d49c3ac1259"
+    },
+    {
+      "path": "assets/nearby-list-layout.js",
+      "sha256": "95897cb621694e501f3e79e82018ccb3c76b7cdfc9acb28b831806a1abd65f69"
+    },
+    {
+      "path": "assets/nearby-location.js",
+      "sha256": "95d09a004a082810e1ed962ef8e134ecbf315623508d014e1d9062fe332e1b5c"
+    },
+    {
+      "path": "assets/nearby-rules.js",
+      "sha256": "4805cef2a395c6332dd83314258550d113311111eda84d2fea65178b8866be71"
+    },
+    {
+      "path": "assets/nearby.css",
+      "sha256": "df3ea1313ec9718a05004324a7eaaa3b4a8add373fc7007fb7558856b386f8fb"
     },
     {
       "path": "assets/notice-format.js",
@@ -193,8 +241,20 @@
       "sha256": "ea3767afd9067c8e9a877be221008931180c69df6a0f2e18e24e169e7b480125"
     },
     {
+      "path": "assets/operator-map.js",
+      "sha256": "0540fb2a124ea002c315c8f3e9d5aa4739e1c9e0d19cd61a79b20142a35bae69"
+    },
+    {
       "path": "assets/ops-citizen.js",
       "sha256": "5ee2128de1ce6061fd86e7c5e2f920b0f1bd637ed86a9faff6dd4ea7f4853b06"
+    },
+    {
+      "path": "assets/ops-dashboard-model.js",
+      "sha256": "5aea0bc99a92a1de9cfd8040b5ab9bc63e19436da43e8e13432ade086ba8aa8d"
+    },
+    {
+      "path": "assets/ops-dashboard-view.js",
+      "sha256": "ad1f41d08c4ea4141a8adc020c3ca349acab3418f5a740f0c69cde424dda9b34"
     },
     {
       "path": "assets/ops-fuel.js",
@@ -203,6 +263,14 @@
     {
       "path": "assets/ops-model.js",
       "sha256": "d95912a0149bce271c76ce79acfdd13c8a034f6a93878246f28d84792636b63e"
+    },
+    {
+      "path": "assets/ops-performance.js",
+      "sha256": "dfa91b1639f4c37e88ddfdbf052bcd25afde637b1d4836819ce27574d36187fa"
+    },
+    {
+      "path": "assets/ops-period.js",
+      "sha256": "7e0e8db67ce3c072a76069d416d21d5ad82c93d664941ae47c95c9565373fc0d"
     },
     {
       "path": "assets/ops-report-format.js",
@@ -218,7 +286,7 @@
     },
     {
       "path": "assets/ops.js",
-      "sha256": "d46c1ff1afd958fe00a9a29749dd93994e66a9f1378b630321b5b28f5c266f47"
+      "sha256": "98c6493d79aa94f65f1bd5912f88715d2f2235def10b01ece90bdab8b67722de"
     },
     {
       "path": "assets/policy-display.js",
@@ -270,11 +338,19 @@
     },
     {
       "path": "assets/resource-popups.css",
-      "sha256": "9aab2985bbba1a5b2b59c740512d3054ff23c0dd1d4a35f3388896e77cf784c5"
+      "sha256": "66abbf1f58aaf6200d7ece07dad10e8b2458bd9d8d7ccb8a6ddd44a992f47552"
     },
     {
       "path": "assets/resource-popups.js",
-      "sha256": "6edac941a64c04876b6dcc6981bd4e6f9fd5696218584d6d2a12dbf59f30f4f4"
+      "sha256": "98de220c58d769af9b0e6d2a7b896ad6eada43c878d942a79f4db680179372d7"
+    },
+    {
+      "path": "assets/seo/daejeongasmap-search-square-20261204-6cdf8f40d6f7.webp",
+      "sha256": "df8cbce4322257cd2b04e85cb8655661a2d9d5fdcee305d9db2d55afdec8a71c"
+    },
+    {
+      "path": "assets/site-layout.css",
+      "sha256": "f2c718aad9c0c281e6608174fcfef4d16292831f97c140357adf0b1c9603530f"
     },
     {
       "path": "assets/station-labels.css",
@@ -282,15 +358,43 @@
     },
     {
       "path": "assets/station-labels.js",
-      "sha256": "03f931a989783cf1a05febecbe7d2d92197f78a4a57c2d27f9a63bb128e9f718"
+      "sha256": "35123119c25251ded9708cf37ad42bdd11b7df5f55b6fa7a11d2a9c5cabb184d"
     },
     {
-      "path": "assets/ui-preview-sandbox.js",
-      "sha256": "8ecf7b3f7242b373520641e947d80de09350b847b64540a09f631c055342698c"
+      "path": "assets/top5-controls.css",
+      "sha256": "f46eb814c6d76c0496ba4d3abaf4c6eb016a6077f572f92739d29917fbdd4411"
     },
     {
-      "path": "assets/ui-test.css",
-      "sha256": "f2c718aad9c0c281e6608174fcfef4d16292831f97c140357adf0b1c9603530f"
+      "path": "assets/top5-controls.js",
+      "sha256": "5868178eed5557090d81cfed23625eaab87b392277f837342a11b06ffd314681"
+    },
+    {
+      "path": "assets/top5-map-priority.js",
+      "sha256": "b624007e53bdc93920a56e52594b837c4af442c4fdeaf4a603c966510b1f248a"
+    },
+    {
+      "path": "assets/top5-ranking.js",
+      "sha256": "9d7032eb196b33c6c8486d074ac1bc843d098f3c67d9639e2ac436266bdde96d"
+    },
+    {
+      "path": "assets/top5.css",
+      "sha256": "a02a423c0f64b3bfd937c7881acb7ed120272ec746c59eea153328ffcd3bcd63"
+    },
+    {
+      "path": "assets/top5.js",
+      "sha256": "64b80e689c76dd251101f1d838fce7ca2b1c4f2ffd09f4a85c218d6cced984e2"
+    },
+    {
+      "path": "assets/update-records.js",
+      "sha256": "d7067701ed9209f4438d67713f53c1f78cf80461cbab69de5af0cec0beeb577a"
+    },
+    {
+      "path": "assets/update-views.js",
+      "sha256": "9905d223f4c4373e05bcf1d44aa250bcfc3c27985a981ccf1843749252ea94a9"
+    },
+    {
+      "path": "assets/visit-observation.js",
+      "sha256": "6dbe29f748ea3ccd7d0663c74286451bf35157b298573ce6884a72cab35ab541"
     },
     {
       "path": "cashback-guide/index.html",
@@ -414,7 +518,7 @@
     },
     {
       "path": "functions/_lib/operations-collector.js",
-      "sha256": "92e5b94997bbc00c589fbe666c4b866ce5a19bf8d34fe812692a67cc3c42f4e4"
+      "sha256": "7e83b8212855675658de7bb7c6e9799e0a3647466535f145ad717d3ecc849ec3"
     },
     {
       "path": "functions/_lib/operations-google.js",
@@ -426,11 +530,15 @@
     },
     {
       "path": "functions/_lib/operations-sources.js",
-      "sha256": "9476999bdc587c41f2356257e05357e2694d9181cffb340defea648cc983850d"
+      "sha256": "3432b490893f4e6ef791d476fecc577f64742c9d160370bfef220ac77e1bb267"
     },
     {
       "path": "functions/_lib/operations-store.js",
-      "sha256": "d2f05537011a61bfd71692bdfc7978d0ee2a8e42a812589b978a1ee4a8c03d94"
+      "sha256": "bbbc6da0f20ac6567173bec5698ae6e63c6caac654f49c0537f6b40b7bf286e6"
+    },
+    {
+      "path": "functions/_lib/operator-map.js",
+      "sha256": "2a431cc040738e73823fc9fa6a1a63b257d99167ad6ca0dbfbfde67e8e98dbb5"
     },
     {
       "path": "functions/_lib/ops-citizen.js",
@@ -445,12 +553,24 @@
       "sha256": "2f2e40951f4da835bbda6647a6c03e998a80d81365434228fb15f9ef7c1bc3f1"
     },
     {
+      "path": "functions/_lib/rum-quality.js",
+      "sha256": "f79caade10a95492264c868dcbcd8a71843e20a525cec711aa9af4c32f733b09"
+    },
+    {
       "path": "functions/_lib/search-console.js",
       "sha256": "7557cb12167449ec05a4a0cf1c57638fbb2a7b1b325372bf79658f1f8b1e2d6e"
     },
     {
       "path": "functions/_lib/security.js",
       "sha256": "0d01f43b36cc5e8f03d5ec77ac1090648e9a83563c789ce8064dd7cb250c2fd7"
+    },
+    {
+      "path": "functions/_lib/service-achievements.js",
+      "sha256": "81dd31c42acaa338bcf25c1c6ded324ab5479948d00ce2e5c515c110f8af539d"
+    },
+    {
+      "path": "functions/_lib/visit-observation-policy.js",
+      "sha256": "fd9dc111c30263fb002c3544108c3b184752fedcf22a9df1e40e4cda40486ec6"
     },
     {
       "path": "functions/api/citizen/[[path]].js",
@@ -485,12 +605,16 @@
       "sha256": "2bec8ece6f5f8623f6bc6b3fda7b29203efc7c407890c71948cc2c2b6499f3d8"
     },
     {
+      "path": "functions/ops/map/[[path]].js",
+      "sha256": "518306f2cf66b3c26330622a72c18416166f2f9f370dea47d1ea0a2591e5bb67"
+    },
+    {
       "path": "gas-station-hero.png",
       "sha256": "6799dec132e5046d5f90f89a4fd71a09c0e357ebe8e9e060c471d3a75807197a"
     },
     {
       "path": "index.html",
-      "sha256": "e5687793a5e4b4fb2f17c8a706567eca9450c4cc91140a0f3fedc41b6d797426"
+      "sha256": "9c46bb2ba80c67483a117c9218bdeb1e4aa96132df53ddb0b59a0a59d4f299d3"
     },
     {
       "path": "manifest.webmanifest",
@@ -502,11 +626,11 @@
     },
     {
       "path": "notice/index.html",
-      "sha256": "36f8256ea82f12b30fb69b1f67073bc45cccb23c2e43f4bba3bc304ad892dd74"
+      "sha256": "e757647a73b3bee901d4f135bcad6ee08f8eccfc9ab1644c85e47f15ab37230d"
     },
     {
       "path": "ops/index.html",
-      "sha256": "dd94c48d6aa502cc6e14e9b85e5fc62c773769f7b84d8d9523ed916a0fb536ab"
+      "sha256": "ea6efb915dfed1dfd467d15c47965a2fcc5ba507a0228875e38b8adba036d686"
     },
     {
       "path": "pin-visibility.js",
@@ -514,15 +638,11 @@
     },
     {
       "path": "privacy/index.html",
-      "sha256": "c2935132b2531082f4a51fe1af261950715331744399a12ce09a56a71525e2ac"
+      "sha256": "5f35adacec4b7c605a0a5582600974a1a0cb617ea0d537eea48894bf6c9e05a5"
     },
     {
       "path": "robots.txt",
       "sha256": "c51fade4a577dcf596047c1024b55a92c8fe4d47122d6bb1a4150221c4604e6e"
-    },
-    {
-      "path": "scripts/build-pages.mjs",
-      "sha256": "d990069ed69aa18e65e76d4070f52f7473ec65a494e0171fee6049d53a772dc8"
     },
     {
       "path": "sitemap.xml",
@@ -538,64 +658,11 @@
     },
     {
       "path": "ui-config.js",
-      "sha256": "0e42a2488e79982402b942c9598f14feb8f0fe22e4fd3a40ff22edad1b701baa"
+      "sha256": "f517b6424dc0accc0d0335966f566161d5da75dd1c46d17eb8d09ba645a67c9f"
     },
     {
       "path": "updates/index.html",
-      "sha256": "91b8c489b41f5d8340912db3ba2adeb87c30458d2714285fd63a5340d783f2c2"
-    },
-    {
-      "path": "workers/fuel/index.js",
-      "sha256": "15c3957bcbe287837bb9a954413c615a69b55ae8c25cb74e391ff4762c40616b"
-    },
-    {
-      "path": "assets/operator-map.js",
-      "sha256": "0540fb2a124ea002c315c8f3e9d5aa4739e1c9e0d19cd61a79b20142a35bae69"
-    },
-    {
-      "path": "assets/ops-dashboard-model.js",
-      "sha256": "5aea0bc99a92a1de9cfd8040b5ab9bc63e19436da43e8e13432ade086ba8aa8d"
-    },
-    {
-      "path": "assets/ops-dashboard-view.js",
-      "sha256": "ad1f41d08c4ea4141a8adc020c3ca349acab3418f5a740f0c69cde424dda9b34"
-    },
-    {
-      "path": "assets/visit-observation.js",
-      "sha256": "6dbe29f748ea3ccd7d0663c74286451bf35157b298573ce6884a72cab35ab541"
-    },
-    {
-      "path": "functions/_lib/operator-map.js",
-      "sha256": "2a431cc040738e73823fc9fa6a1a63b257d99167ad6ca0dbfbfde67e8e98dbb5"
-    },
-    {
-      "path": "functions/_lib/visit-observation-policy.js",
-      "sha256": "fd9dc111c30263fb002c3544108c3b184752fedcf22a9df1e40e4cda40486ec6"
-    },
-    {
-      "path": "functions/ops/map/[[path]].js",
-      "sha256": "518306f2cf66b3c26330622a72c18416166f2f9f370dea47d1ea0a2591e5bb67"
-    },
-    {
-      "path": "assets/ops-period.js",
-      "sha256": "7e0e8db67ce3c072a76069d416d21d5ad82c93d664941ae47c95c9565373fc0d"
-    },
-    {
-      "path": "assets/ops-performance.js",
-      "sha256": "dfa91b1639f4c37e88ddfdbf052bcd25afde637b1d4836819ce27574d36187fa"
-    },
-    {
-      "path": "functions/_lib/service-achievements.js",
-      "sha256": "81dd31c42acaa338bcf25c1c6ded324ab5479948d00ce2e5c515c110f8af539d"
-    },
-    {
-      "path": "assets/map-layout.css",
-      "sha256": "5cb9df9f1a926167bc4eaa23894f4de3caa7ca2919e716eb423a0b3e4038e1a6"
-    },
-    {
-      "path": "assets/map-layout.js",
-      "sha256": "9418b1ed11e7cabb25e09075666da715b6703de757698dab395390c52ac432ea"
+      "sha256": "05a6a45a3a952f4499cdcd3f6d4ebe5b6cddee83aab9744f8e6d019a43b53040"
     }
-  ],
-  "previousDeployment": "97a3b41f-c14f-41b5-b835-65914fd4f9b2"
+  ]
 }

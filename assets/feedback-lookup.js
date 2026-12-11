@@ -103,6 +103,7 @@ window.createFeedbackLookup=function(bridge){
   render();
  }
  function start(){
+  window.GasTop5?.stop();
   if(active)return;active=true;document.body.classList.add('feedback-lookup');$('feedbackLookupBar').hidden=false;
   $('searchInput').setAttribute('aria-label','캐시백 피드백 조회: 주유소명 또는 주소 검색');
   bridge.clearSelection();bridge.enterMap();

@@ -40,6 +40,7 @@
    label.style.left=(chosen.left-r.left)+'px';label.style.top=(chosen.top-r.top)+'px';
    label.style.setProperty('--tail-left',clamp(p.x-chosen.left-4,7,w-13)+'px');placed.push(chosen);count++;
   }
+  window.GasTop5?.layout(map,host);
  }
  window.GasStationLabels={layout};
  window.installStationLabels=function(map){

@@ -28,7 +28,7 @@ export async function runCollector(env,{now=Date.now(),fetcher=fetch}={}){
  const db=env.METRICS_DB,id=crypto.randomUUID(),today=kstDay(now),yesterday=kstDay(now-86400000),results={};
  await db.prepare('INSERT INTO ops_runs VALUES(?,?,NULL,?,?)').bind(id,now,'running','{}').run();
  // Independent sources: one denied API must not stop all collection.
- for(const day of [today,yesterday]){try{const payload=await collectRumDay(env,day,now,fetcher);await storeSnapshot(db,{source:'cloudflare.rum',day,payload,state:day===today?'partial':'provisional'},now);results['rum:'+day]='ok';}catch{results['rum:'+day]='failed_or_unconfigured';}}
+ for(const day of [today,yesterday]){try{const payload=await collectRumDay(env,day,now,fetcher);await storeSnapshot(db,{source:'cloudflare.rum',day,payload,state:day===today?'partial':'provisional'},now);results['rum:'+day]='ok';}catch(error){results['rum:'+day]=error.code==='rum_invalid_response'?'rejected_invalid_response':'failed_or_unconfigured';if(error.issues)results['rum_validation:'+day]=error.issues;}}
  try{await storeSnapshot(db,{source:'citizen',day:today,payload:await collectCitizen(env,now),state:'partial'},now);results.citizen='ok';}catch{results.citizen='failed_or_unconfigured';}
  if(env.OPS_GMAIL_COLLECTION_ENABLED==='true')for(const day of [yesterday]){
   try{const payload=await countGmail(env,day,fetcher,now);await storeSnapshot(db,{source:'gmail',day,payload,state:'provisional'},now);results.gmail='ok';}catch{results.gmail='failed_or_unconfigured';}

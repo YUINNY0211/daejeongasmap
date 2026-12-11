@@ -46,3 +46,7 @@
 @media(min-width:768px){#fuelCalculator{padding:14px 18px}#fuelCalculator .calc-preview-prices strong{font-size:36px}}
 @media(max-width:360px){#fuelCalculator{padding:10px 12px}#fuelCalculator .calc-title{font-size:17px}#fuelCalculator .calc-preview-prices strong{font-size:30px}#fuelCalculator .calc-result-main{font-size:16px}#fuelCalculator .calc-pair .calc-cashback strong{font-size:27px}}
 @media(prefers-reduced-motion:reduce){#fuelCalculator .calc-notes summary svg{transition:none}}
+/* The same form is moved into the map panel; the home heading stays at home. */
+#fuelCalculator[data-calculator-context="map"]>.calc-title,
+#fuelCalculator[data-calculator-context="map"]>.calc-preview,
+#fuelCalculator[data-calculator-context="map"] .calc-station-picker{display:none}

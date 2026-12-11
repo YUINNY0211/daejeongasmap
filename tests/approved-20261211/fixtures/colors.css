@@ -1,0 +1,11 @@
+
+/* Approved B palette: responsive menu surfaces only; geometry and toggle tracks unchanged. */
+#search-section[data-responsive-filters=true][data-responsive-filters] .map-filter-toolbar[data-picker-state]>.map-filter-toggle,
+#search-section[data-responsive-filters=true][data-responsive-filters] .map-filter-toolbar[data-picker-state] .mobile-picker-toggle,
+#search-section[data-responsive-filters=true][data-responsive-filters] .map-filter-toolbar[data-picker-state] .mobile-picker-list>button{color:#174D36}
+#search-section[data-responsive-filters=true][data-responsive-filters] .map-filter-toolbar[data-picker-state]>.map-filter-toggle::before,
+#search-section[data-responsive-filters=true][data-responsive-filters] .map-filter-toolbar[data-picker-state] .mobile-picker-toggle::before,
+#search-section[data-responsive-filters=true][data-responsive-filters] .map-filter-toolbar[data-picker-state] .mobile-picker-list>button::before{background-color:#FFFFFF;border-color:#A6C1B0}
+#search-section[data-responsive-filters=true][data-responsive-filters] .map-filter-toolbar[data-picker-state] .mobile-picker-toggle[aria-expanded=true]::before{background-color:#E5F2E9;border-color:#A6C1B0}
+#search-section[data-responsive-filters=true][data-responsive-filters] .map-filter-toolbar[data-picker-state] .mobile-picker-list>button[aria-pressed=true]{color:#FFFFFF}
+#search-section[data-responsive-filters=true][data-responsive-filters] .map-filter-toolbar[data-picker-state] .mobile-picker-list>button[aria-pressed=true]::before{background-color:#77B394;border-color:#A6C1B0}

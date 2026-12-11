@@ -16,3 +16,48 @@ a.guide-link[data-page="updates"]{text-decoration:none}
 #modal[data-resource="cashback"] .slide-controls{position:static;margin:10px 0 0;padding:0;font:inherit}
 #modal[data-resource="cashback"] .guide-dots{gap:0}
 #modal[data-resource="cashback"] .example-note{margin:6px 0;font:inherit;padding:8px}
+
+/* These title icons clone the main tiles and share their existing colour classes. */
+#modalTitle:has(.home-icon-notice,.home-icon-guide,.home-icon-faq){display:flex;align-items:center;gap:9px}
+#modalTitle :is(.home-icon-notice,.home-icon-guide,.home-icon-faq){display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:10px}
+#modalTitle :is(.home-icon-notice,.home-icon-guide,.home-icon-faq) svg{width:22px;height:22px}
+.nearby-heading[data-fold-header=true]{cursor:pointer}
+.nearby-heading[data-fold-header=true]:focus-visible{outline:2px solid #e88b32;outline-offset:-2px}
+/* Only the mobile cashback instructions get a smaller, body-scrolling dialog. */
+@media(max-width:767px),(max-width:1024px) and (pointer:coarse){
+ #modal[data-resource="cashback"] .modal-inner{box-sizing:border-box;display:flex;flex-direction:column;max-height:80dvh;padding:12px;overflow:hidden}
+ #modal[data-resource="cashback"] .modal-head{flex:none;margin-bottom:8px}
+ #modal[data-resource="cashback"] #modalContent{flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+ #modal[data-resource="cashback"] .guide-image{max-height:34dvh;max-width:92%;margin:6px auto}
+ #modal[data-resource="cashback"] .example-note{padding:6px}
+}
+
+/* PC cashback popup only: remove spare vertical gaps, retain type and controls. */
+@media(min-width:768px) and (hover:hover) and (pointer:fine){
+ #modal[data-resource="cashback"] .modal-head{margin-bottom:6px}
+ #modal[data-resource="cashback"] .guide-slide h2{margin-bottom:4px}
+ #modal[data-resource="cashback"] .guide-image{margin:4px auto;height:auto}
+ #modal[data-resource="cashback"] .slide-controls{margin-top:6px}
+ #modal[data-resource="cashback"] .guide-dots{margin-block:0}
+ #modal[data-resource="cashback"] .example-note{margin-top:2px;margin-bottom:4px}
+ #modal[data-resource="cashback"] .resource-page-link{margin-top:6px}
+}
+/* On shorter PC viewports, lower the original 43svh image limit by 10%. */
+@media(min-width:768px) and (max-height:800px) and (hover:hover) and (pointer:fine){
+ #modal[data-resource="cashback"] .guide-image{max-height:38.7svh}
+}
+
+/* PC cashback dialog only: 5% narrower, with a 9% lower overall height cap. */
+@media(min-width:768px) and (hover:hover) and (pointer:fine){
+ #modal[data-resource="cashback"] .modal-inner{width:min(100%,570px);max-height:77.35vh;padding-block:16px;display:flex;flex-direction:column;overflow:hidden}
+ #modal[data-resource="cashback"] .modal-head{flex:none;margin-bottom:4px}
+ #modal[data-resource="cashback"] #modalContent{flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+ #modal[data-resource="cashback"] .guide-slide h2{margin-bottom:3px}
+ #modal[data-resource="cashback"] .guide-image{height:auto;max-height:39.5svh;margin:3px auto}
+ #modal[data-resource="cashback"] .slide-controls{margin-top:4px}
+ #modal[data-resource="cashback"] .example-note{margin-block:2px;padding-block:6px}
+ #modal[data-resource="cashback"] .resource-page-link{margin-top:4px}
+}
+@media(min-width:768px) and (max-height:800px) and (hover:hover) and (pointer:fine){
+ #modal[data-resource="cashback"] .guide-image{max-height:35.5svh}
+}

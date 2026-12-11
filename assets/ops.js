@@ -11,7 +11,8 @@ const icon=name=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
 document.querySelectorAll('[data-icon]').forEach(el=>{el.innerHTML=icon(el.dataset.icon);});
 const views=[['dashboard','운영 대시보드','home'],['statistics','이용 통계','chart'],['functions','기능별 이용 현황','cursor'],['citizen','시민 제보 관리','message'],['reports','운영 보고서','file'],['performance','서비스 성과','users'],['data','데이터 관리','database'],['system','시스템 상태','pulse'],['settings','설정','settings']];
 let defaultDashboard=true,applied=null;
-let currentView='dashboard',lastData=null,lastSources=null,sourcesRange='',version=0,controller;
+let currentView='dashboard',lastData=null,lastSources=null,sourcesRange='',version=0;
+const dashboardRequests=new Map();
 for(const [id,label,kind] of views){const button=document.createElement('button');button.type='button';button.className='nav-button';button.dataset.view=id;button.innerHTML=icon(kind);const text=document.createElement('span');text.textContent=label;button.append(text);button.onclick=()=>showView(id);$('opsNav').append(button);}
 function closeMenu(){$('opsSidebar').classList.remove('is-open');$('sidebarShade').classList.remove('is-open');$('sidebarShade').hidden=true;$('menuButton').setAttribute('aria-expanded','false');}
 $('menuButton').onclick=()=>{const open=!$('opsSidebar').classList.contains('is-open');$('opsSidebar').classList.toggle('is-open',open);$('sidebarShade').classList.toggle('is-open',open);$('sidebarShade').hidden=!open;$('menuButton').setAttribute('aria-expanded',String(open));};$('sidebarShade').onclick=closeMenu;
@@ -38,10 +39,9 @@ function renderFeatures(rows){
 function renderTable(rows){$('opsRows').replaceChildren();if(!rows.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=5;td.className='empty-cell';td.textContent='선택 기간 관측 자료 없음 (실제 0건 확정 아님)';tr.append(td);$('opsRows').append(tr);}for(const r of rows){const tr=document.createElement('tr');for(const value of [r.period,r.source==='server'?'서버 접수 확인':'브라우저 관측',labels[r.metric]||r.metric,r.dimension,r.value]){const td=document.createElement('td');td.textContent=String(value);tr.append(td);}$('opsRows').append(tr);}}
 function renderSystem(data){$('systemRows').replaceChildren();const statuses=[['사이트 가용성 실시간 감시','미연동'],['무료 기준 (사용량과 별도)','D1 읽기500만행·쓰기10만행 / Workers·Functions 합계10만요청, UTC 일별'],['기능별 수집',data?(data.localPreview?'로컬 검증용':'관측 자료 연결'):'연결 실패'],['Google / 네이버','미연동'],['자동정리 최근 확인','2026.11.30 04:00 성공 기록'],['자동정리 현재 상태','실시간 미확인'],['09시 보고 / AI','준비 중 / 미연동']];for(const [name,status] of statuses){const box=document.createElement('div');box.className='system-item';const label=document.createElement('strong'),text=document.createElement('span');label.textContent=name;text.textContent=status;box.append(label,text);$('systemRows').append(box);}}
 function observationTimes(){
- const source=sourcesRange===params().toString()?lastSources:null,feature=lastData?.last_observed_at,traffic=Date.parse(source?.traffic?.queried_at||'');
- const times=[feature,traffic].filter(Number.isFinite);
-
- $('collectionState').textContent='기능 관측 '+dateText(feature)+' · 운영통계 관측 '+(Number.isFinite(traffic)?dateText(traffic):'미연동');
+ const source=sourcesRange===params().toString()?lastSources:null,feature=lastData?.last_observed_at;
+ const query=Date.parse(source?.traffic?.last_query_at||''),success=Date.parse(source?.traffic?.last_success_at||'');
+ $('collectionState').textContent='기능 관측 '+dateText(feature)+' · 운영통계 수집 조회 '+(Number.isFinite(query)?dateText(query):'미연동')+' · 마지막 정상 갱신 '+(Number.isFinite(success)?dateText(success):'정상 저장본 없음')+(source?.traffic?.retaining_previous?' · 이전 정상값 유지':'');
 }
 function render(data){
  const rows=(data?.rows||[]).filter(r=>r.metric!=='suggestion_site'&&!['address_copy','phone_request'].includes(r.metric));renderFeatures(rows);renderTable(rows);renderSystem(data);
@@ -53,19 +53,25 @@ function render(data){
  // First-party test metrics stay separate from actual traffic sources.
  // Never use the separate opening snapshot or feature events for these cards.
 }
-function expired(){version++;controller?.abort();citizenVersion++;lastSources=null;lastData=null;render(null);$('sessionNotice').hidden=false;$('citizenRows').replaceChildren();$('reportContent').textContent='관리자 재인증 후 다시 조회해 주세요.';}
+function expired(){version++;for(const request of dashboardRequests.values())request.controller.abort();dashboardRequests.clear();citizenVersion++;lastSources=null;lastData=null;render(null);$('sessionNotice').hidden=false;$('citizenRows').replaceChildren();$('reportContent').textContent='관리자 재인증 후 다시 조회해 주세요.';}
 async function read(route){const response=await fetch('/ops/api/metrics/'+route,{cache:'no-store',credentials:'same-origin'});if(response.status===401||response.status===403){expired();throw Error('인증 필요 또는 만료');}const data=await response.json();if(!response.ok)throw Error(data.error||'조회 실패');return data;}
+function dashboardRequest(route,range){
+ const key=route+'?'+range,existing=dashboardRequests.get(key);if(existing)return existing.promise;
+ const request={controller:new AbortController()};dashboardRequests.set(key,request);
+ request.promise=(async()=>{try{const response=await fetch('/ops/api/metrics/'+key,{signal:request.controller.signal,cache:'no-store',credentials:'same-origin'});const data=[401,403].includes(response.status)?null:await response.json();return {response,data};}finally{if(dashboardRequests.get(key)===request)dashboardRequests.delete(key);}})();
+ return request.promise;
+}
 async function load(){
- const ticket=++version;controller?.abort();controller=new AbortController();$('opsStatus').textContent='조회 중…';
- const range=params().toString();lastData=null;lastSources=null;sourcesRange='';render(null);const sourcesTask=loadSources(ticket,controller.signal,range);
- try{const response=await fetch('/ops/api/metrics/summary?'+params(),{signal:controller.signal,cache:'no-store',credentials:'same-origin'});if(ticket!==version)return;if([401,403].includes(response.status)){expired();throw Error('인증 필요 또는 만료');}const data=await response.json();if(ticket!==version)return;if(!response.ok)throw Error(data.error||'조회 실패');lastData=data;render(data);$('sessionNotice').hidden=true;$('opsStatus').textContent=(data.localPreview?'기능별 집계는 로컬 시험 자료 — 운영 실적 아님. ':'')+'외부 원자료는 출처 및 실제 조회 시각을 별도로 표시합니다.';}
+ const ticket=++version;$('opsStatus').textContent='조회 중…';
+ const range=params().toString();lastData=null;lastSources=null;sourcesRange='';render(null);const sourcesTask=loadSources(ticket,range);
+ try{const {response,data}=await dashboardRequest('summary',range);if(ticket!==version)return;if([401,403].includes(response.status)){expired();throw Error('인증 필요 또는 만료');}if(!response.ok)throw Error(data.error||'조회 실패');lastData=data;render(data);$('sessionNotice').hidden=true;$('opsStatus').textContent=(data.localPreview?'기능별 집계는 로컬 시험 자료 — 운영 실적 아님. ':'')+'외부 원자료는 출처 및 실제 조회 시각을 별도로 표시합니다.';}
  catch(error){if(error.name==='AbortError'||ticket!==version)return;lastData=null;render(null);$('opsStatus').textContent='조회하지 못했습니다: '+error.message;}
  await sourcesTask;
- if(ticket===version)$('queryUpdated').textContent=lastData&&sourcesRange===range?'조회 시각 '+dateText(Date.now()):'일부 통계 조회 실패';
+ if(ticket===version)$('queryUpdated').textContent=lastData&&sourcesRange===range?'대시보드 조회 시각 '+dateText(Date.now()):'일부 통계 조회 실패';
 }
 
-async function loadSources(ticket,signal,range){
- try{const response=await fetch('/ops/api/metrics/integrations?'+range,{signal,cache:'no-store',credentials:'same-origin'});if(ticket!==version)return;if([401,403].includes(response.status)){expired();return;}const data=await response.json();if(ticket!==version)return;if(!response.ok)throw Error('실제 원자료 조회 실패');lastSources=data;sourcesRange=range;renderSources(data,lastData,dashboardQuery());observationTimes();}
+async function loadSources(ticket,range){
+ try{const {response,data}=await dashboardRequest('integrations',range);if(ticket!==version)return;if([401,403].includes(response.status)){expired();return;}if(!response.ok)throw Error('실제 원자료 조회 실패');lastSources=data;sourcesRange=range;renderSources(data,lastData,dashboardQuery());observationTimes();}
  catch(error){if(error.name==='AbortError'||ticket!==version)return;lastSources=null;sourcesRange='';renderSources(null,lastData,dashboardQuery());observationTimes();}
 }
 
@@ -83,8 +89,5 @@ const periods=setupPeriods({getApplied:()=>applied,onApply:value=>{applied=value
 $('opsRefresh').onclick=()=>{load();if(currentView==='citizen')loadCitizen();if(currentView==='performance')loadPerformance();};$('opsCsv').onclick=()=>{const query=params();query.set('kind',$('opsCsvKind').value);location.href='/ops/api/metrics/csv?'+query;};
 let performanceVersion=0;async function loadPerformance(){const ticket=++performanceVersion;try{const data=await read('achievements');if(ticket===performanceVersion)renderPerformance(data);}catch(error){if(ticket===performanceVersion)$('performanceCoverage').textContent='조회하지 못했습니다: '+error.message;}}
 if(location.hostname==='127.0.0.1')$('opsLogout').href='/ops/logout';$('opsLogout').addEventListener('click',()=>expired());
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')load();});window.addEventListener('pageshow',event=>{if(event.persisted)load();});
 window.addEventListener('pagehide',()=>expired());
 setupFuelPanel();showView('dashboard');render(null);load();
-
-setInterval(()=>{if(document.visibilityState==='visible'&&!document.querySelector('#citizenRows form:focus-within'))load();},60000);

@@ -1,0 +1,30 @@
+{
+  "colors": [
+    "menu-colors-20261211",
+    "qa.mjs"
+  ],
+  "same-page": [
+    "menu-colors-20261211",
+    "same-page.mjs"
+  ],
+  "geometry": [
+    "menu-followup-20261211",
+    "geometry.mjs"
+  ],
+  "resets": [
+    "menu-followup-20261211",
+    "reset-check.mjs"
+  ],
+  "functional": [
+    "menu-repair-20261211",
+    "functional.mjs"
+  ],
+  "layout": [
+    "menu-repair-20261211",
+    "layout.mjs"
+  ],
+  "protected": [
+    "menu-final-20261211",
+    "regression.mjs"
+  ]
+}

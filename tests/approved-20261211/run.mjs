@@ -1,0 +1,25 @@
+import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} from 'node:url';import {createRequire} from 'node:module';import {execFileSync} from 'node:child_process';
+const here=path.dirname(fileURLToPath(import.meta.url)),repo=path.resolve(here,'../..'),args=process.argv.slice(2),prepareOnly=args.includes('--prepare-only'),suite=args.find(a=>!a.startsWith('--'))||'all',suites=JSON.parse(fs.readFileSync(path.join(here,'suites.json')));
+if(suite!=='all'&&!Object.hasOwn(suites,suite))throw Error('Unknown suite');
+const target=new URL(process.env.APPROVED_TEST_URL||'http://127.0.0.1:8844/');if(!['127.0.0.1','localhost','[::1]'].includes(target.hostname)||target.pathname!=='/')throw Error('Regression tests require an existing loopback server');
+const source=path.resolve(process.env.APPROVED_SOURCE_DIR||repo),require=createRequire(import.meta.url);let playwright=process.env.PLAYWRIGHT_MODULE;
+if(!playwright){try{playwright=require.resolve('playwright');}catch{const cached=path.join(process.env.USERPROFILE||'','AppData/../.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');if(fs.existsSync(cached))playwright=cached;else if(!prepareOnly)throw Error('Set PLAYWRIGHT_MODULE to an installed Playwright module');else playwright='playwright';}}
+const defaultChrome='C:/Program Files/Google/Chrome/Application/chrome.exe',chrome=process.env.CHROME_PATH||(fs.existsSync(defaultChrome)?defaultChrome:null);
+for(const name of suite==='all'?Object.keys(suites):[suite]){
+ const output=path.join(repo,'.local-backups/approved-regression',name);fs.mkdirSync(path.join(output,'before/assets'),{recursive:true});fs.copyFileSync(path.join(here,'fixtures/pre-colors.css'),path.join(output,'before/assets/mobile-map-controls.css'));fs.copyFileSync(path.join(here,'fixtures/colors.css'),path.join(output,'colors.css'));
+ let code=fs.readFileSync(path.join(here,'original',name+'.mjs'),'utf8');
+ for(const audit of ['menu-colors-20261211','menu-followup-20261211','menu-repair-20261211','menu-final-20261211'])code=code.replaceAll("'.local-backups/"+audit+"'",JSON.stringify(output));
+ code=code.replaceAll("'.local-backups/mobile-polish-20261207/source/.pages-dist-v3'",JSON.stringify(source)).replaceAll('http://127.0.0.1:8844',target.origin);
+ code=code.replaceAll("'C:/Users/MUN/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright'",JSON.stringify(playwright));
+ code=code.replaceAll(",executablePath:'"+defaultChrome+"'",chrome?',executablePath:'+JSON.stringify(chrome):'');
+ code=code.replace(/^const previous=.*;$/m,'const previous=[];');
+ if(name==='functional'||name==='resets'){
+  code=code.replace(/^async function selectDistrict.*$/m,`async function selectDistrict(p,mobile,value){const current=await p.locator('#districts .active').getAttribute('data-district');if(current===value)return;if(mobile){const b=p.locator('.mobile-district-picker>.mobile-picker-toggle');if(await b.getAttribute('aria-expanded')==='false')await b.click();if(await b.getAttribute('aria-expanded')==='false')await b.click();if(value==='전체'&&await p.locator('#districts .active').getAttribute('data-district')==='전체')return;await p.locator('#mobile-district-list [data-picker-key="'+(value==='전체'?current:value)+'"]').click();}else await p.locator('#districts [data-district="'+value+'"]').click();}`);
+  code=code.replace(/^async function selectFuel.*$/m,`async function selectFuel(p,mobile,value){const current=await p.evaluate(()=>window.GasMapFuel.filterFuel);if(current===value)return;if(mobile){const b=p.locator('.mobile-fuel-picker>.mobile-picker-toggle');if(await b.getAttribute('aria-expanded')==='false')await b.click();if(await b.getAttribute('aria-expanded')==='false')await b.click();if(value===null&&await p.evaluate(()=>window.GasMapFuel.filterFuel)===null)return;await p.locator('#mobile-fuel-list [data-picker-key="'+(value||current)+'"]').click();}else await p.locator('#mapFuelOptions [data-fuel="'+(value||current)+'"]').click();}`);
+ }
+ if(name==='functional'){
+  code=code.replace(/^  if\(mobile\)\{await p\.locator\('\.mobile-district-picker.*$/m,`  if(mobile){await p.locator('.mobile-district-picker>.mobile-picker-toggle').click();assert.equal(await p.locator('#districts .active').getAttribute('data-district'),'전체');assert.equal(await p.evaluate(()=>window.GasMapFuel.filterFuel),'D047');await p.locator('.mobile-fuel-picker>.mobile-picker-toggle').click();assert.equal(await p.evaluate(()=>window.GasMapFuel.filterFuel),null);await selectDistrict(p,true,'서구');await selectFuel(p,true,'D047');}`);
+  code=code.replace("evaluateAll(a=>a.map(e=>({height:e.offsetHeight,border:","evaluateAll(a=>a.filter(e=>e.offsetWidth).map(e=>({height:e.offsetHeight,border:");
+ }
+ const generated=path.join(output,'run.mjs');fs.writeFileSync(generated,code);execFileSync(process.execPath,['--check',generated],{stdio:'inherit',windowsHide:true});if(!prepareOnly)execFileSync(process.execPath,[generated,'after'],{cwd:repo,stdio:'inherit',windowsHide:true});console.log((prepareOnly?'Prepared ':'Completed ')+name);
+}

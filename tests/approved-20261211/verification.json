@@ -1,0 +1,37 @@
+{
+  "approvedOn": "2026-12-11",
+  "resultsReused": true,
+  "functionalCombinations": 64,
+  "independentOverallResetPairs": 5,
+  "boundsWidths": [
+    320,
+    360,
+    390,
+    480,
+    690,
+    744,
+    768,
+    1024,
+    1366
+  ],
+  "desktopWidths": [
+    700,
+    1024,
+    1440
+  ],
+  "samePageColourGeometryScrollChecks": [
+    320,
+    768,
+    1440
+  ],
+  "paletteWidths": [
+    320,
+    390,
+    690,
+    768,
+    1024,
+    1440
+  ],
+  "physicalDevicesVerified": false,
+  "affectedIPhoneSafariPreservedDataVerified": false
+}

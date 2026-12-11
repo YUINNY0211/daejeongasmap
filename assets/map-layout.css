@@ -81,3 +81,27 @@ body.map-fullscreen :is(#feedbackLookupExit,#calculatorPickBar>button){position:
 @media(prefers-reduced-motion:reduce){body.map-fullscreen :is(#feedbackLookupBar,#calculatorPickBar),body.map-fullscreen :is(#feedbackLookupBar,#calculatorPickBar)::before{animation:none}}
 /* Shared savings text style in every calculator. */
 #mapCalculator #fuelCalculator [data-litre-saving]{color:#007A70;font-weight:600}
+/* Mobile: a 40px painted search surface inside the unchanged 44px hit row. */
+@media(max-width:767px){
+ #search-section.searchbox .search-row{background:transparent!important;box-shadow:none;isolation:isolate}
+ #search-section .search-row::before{content:'';position:absolute;inset:2px 0;z-index:-1;background:#fff;box-shadow:inset 0 0 0 1px #dbe8e0;border-radius:13px;pointer-events:none}
+ body.map-fullscreen #search-section .search-row::before{background:rgb(255 255 255 / .94)}
+ #search-section .search-row :is(#mapBack,#searchGo){position:relative;background:transparent!important;isolation:isolate}
+ #search-section .search-row :is(#mapBack,#searchGo)::before{content:'';position:absolute;inset:2px 0;z-index:-1;background:#f2f7f4;pointer-events:none}
+ #search-section .search-row #mapBack::before{border-radius:12px 0 0 12px}
+ #search-section .search-row #searchGo::before{border-radius:0 12px 12px 0}
+}
+/* Match only the home search row's adjacent whitespace to fullscreen. */
+@media(max-width:767px){
+ body:not(.map-fullscreen) #search-section{padding-top:7px}
+ .map-fuel-reveal.has-more{padding-right:14px}
+ .map-fuel-reveal.has-more::after{color:#0B6948;font-weight:700}
+}
+
+/* Mobile top-map autocomplete: lift its isolated parent above sibling filters. */
+@media(max-width:767px){
+ #search-section.searchbox{overflow:visible}
+ body:not(.map-fullscreen) #search-section.searchbox{z-index:31}
+ #search-section.searchbox .search-row{z-index:31;overflow:visible}
+ #search-section #suggestions{top:100%;left:0;right:0;z-index:32}
+}

@@ -1,0 +1,14 @@
+const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+export function updateBody(record){return(record.lead||[]).map(p=>'<p>'+esc(p)+'</p>').join('')+(record.heading?'<h3>'+esc(record.heading)+'</h3>':'')+'<ul>'+record.items.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'+(record.notes||[]).map(p=>'<p>'+esc(p)+'</p>').join('')+(record.checkedDate?'<p class="detail">최종 확인일: '+esc(record.checkedDate)+'</p>':'');}
+export function renderUpdateRecords(records,mode){
+ const visible=mode==='notice'||mode==='overview'?records.filter(r=>r.showInServiceNotice===true):records;
+ const rows=visible.map((r,i)=>{const title=esc(r.title),date=esc(r.date.replaceAll('-','.')),id='update-'+r.date.replaceAll('-','')+'-title',body=updateBody(r),time='<time datetime="'+r.date+'" style="white-space:nowrap;font-size:12px;font-weight:400">'+date+'</time>';
+ if(mode==='popup')return '<li><article class="update-record" data-update-date="'+r.date+'" aria-labelledby="'+id+'"><header class="update-heading"><span class="update-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 9a8 8 0 0 0-14-3L3 9m0-5v5h5M4 15a8 8 0 0 0 14 3l3-3m0 5v-5h-5"/></svg></span><div>'+time+'<h2 data-update-title id="'+id+'">'+title+'</h2></div></header><section class="update-services" data-update-body>'+body+'</section></article></li>';
+ const name=mode==='overview'?'overview-notice-accordion':mode==='notice'?'notice-accordion':'updates-accordion';return '<details class="faq-item" name="'+name+'" data-update-date="'+r.date+'"'+(i===0?' open':'')+'><summary><span data-update-title id="'+id+'" style="flex:1;min-width:0">'+title+'</span>'+time+'</summary><div class="faq-answer">'+(mode!=='updates'?'<div class="notice-full-text" data-update-body>':'<div data-update-body>')+body+'</div></div></details>';});
+ return mode==='popup'?'<ol class="update-list" aria-label="최신 업데이트">'+rows.join('')+'</ol>':'<div'+(mode==='notice'?' id="service-operation-notice"':'')+' class="faq-accordion faq-page" aria-label="'+(mode==='notice'?'공지사항 목록':'날짜별 업데이트 기록')+'">'+rows.join('')+'</div>';
+}
+export function validateUpdateMarkup(html,records,mode){
+ const expected=mode==='notice'||mode==='overview'?records.filter(r=>r.showInServiceNotice===true):records;
+ const dates=[...html.matchAll(/data-update-date="([^"]+)"/g)].map(x=>x[1]);if(JSON.stringify(dates)!==JSON.stringify(expected.map(x=>x.date)))throw Error(mode+': missing, duplicate, hidden or unordered update record');
+ for(const r of expected){const from=html.indexOf('data-update-date="'+r.date+'"'),next=html.indexOf('data-update-date="',from+18),part=html.slice(from,next<0?undefined:next);if(!part.includes('>'+esc(r.title)+'</')||!part.includes(updateBody(r)))throw Error(mode+': mismatched title/body/check date '+r.date);}
+}
