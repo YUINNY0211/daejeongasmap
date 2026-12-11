@@ -1,5 +1,22 @@
 // One explicit location request per session. Origin stays in this closure only.
 window.createCurrentLocation=function(bridge){
+ // Local, display-only detection: iPad desktop mode still reports touch-capable MacIntel.
+ function permissionGuide(){
+  const ua=navigator.userAgent||'',ipad=/iPad/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),ios=ipad||/iPhone|iPod/i.test(ua),android=/Android/i.test(ua);
+  const edge=/Edg(?:e|A|iOS)?\//i.test(ua),firefox=/Firefox\/|FxiOS\//i.test(ua),chrome=/Chrome\/|CriOS\//i.test(ua),samsung=/SamsungBrowser\//i.test(ua),opera=/OPR\/|OPiOS\//i.test(ua),safari=/Safari\//i.test(ua)&&!edge&&!firefox&&!chrome&&!opera;
+  const device=ipad?'아이패드':'아이폰',app=edge?'Edge':firefox?'Firefox':opera?'Opera':chrome?'Chrome':safari?'Safari':null;
+  if(ios&&safari)return device+' Safari: 주소창 왼쪽 페이지 메뉴 → 필요하면 ‘…’ → 웹사이트 설정 → 위치 → 허용';
+  if(ios&&app)return device+' '+app+': 기기의 설정 앱 → 앱 → '+app+' → 위치 → 앱을 사용하는 동안. 이전 iOS에서는 설정에서 '+app+'을 바로 선택하세요.';
+  if(android&&samsung)return '삼성 인터넷: 메뉴(≡) → 설정 → 사이트 및 다운로드 → 사이트 권한 → 위치에서 이 사이트를 허용하세요. 앱 권한도 차단된 경우 기기 설정 → 애플리케이션 → 삼성 인터넷 → 권한 → 위치 → 앱 사용 중에만 허용을 선택하세요.';
+  if(android&&chrome&&!edge&&!opera)return '안드로이드 Chrome: ⋮ → 설정 → 사이트 설정 → 위치 → 차단된 daejeongasmap.kr → 허용. 앱 권한도 차단된 경우 기기 설정 → 앱 → Chrome → 권한 → 위치 → 앱 사용 중에만 허용을 선택하세요.';
+  if(android&&app)return '안드로이드 '+app+': 기기 설정 → 앱 → '+app+' → 권한 → 위치 → 앱 사용 중에만 허용. 브라우저에서도 이 사이트의 위치 요청을 허용하세요.';
+  if(!ios&&!android&&edge)return 'PC Edge: 주소창 왼쪽 사이트 정보 아이콘 → 이 사이트에 대한 사용 권한 → 위치 → 허용';
+  if(!ios&&!android&&firefox)return 'PC Firefox: 주소창 왼쪽 권한 아이콘 → 위치 접근의 차단 권한을 삭제한 뒤, 다시 요청할 때 허용하세요.';
+  if(!ios&&!android&&opera)return 'PC Opera: 설정 → 고급 → 개인정보 보호 및 보안 → 사이트 설정 → 위치에서 이 사이트의 차단 예외를 삭제한 뒤, 다시 요청할 때 허용하세요.';
+  if(!ios&&!android&&chrome&&!opera)return 'PC Chrome: 주소창 왼쪽 사이트 정보 보기 아이콘 → 사이트 설정 → 위치 → 허용';
+  if(!ios&&!android&&safari)return 'Mac Safari: Safari → 설정 → 웹사이트 → 위치 → daejeongasmap.kr → 허용';
+  return '브라우저의 현재 사이트 설정에서 위치 권한을 허용하세요. 기기 설정에서도 사용 중인 브라우저의 위치 권한을 허용하세요.';
+ }
  const button=document.getElementById('currentLocationButton'),host=document.getElementById('map'),viewport=document.getElementById('mapViewport'),label=button.querySelector('.gps-button-label');
  const icon=document.createElement('span');icon.className='nearby-location-icon';icon.setAttribute('aria-hidden','true');const svg=button.querySelector('svg');svg.before(icon);icon.append(svg);const ticks=document.createElementNS('http://www.w3.org/2000/svg','g');ticks.classList.add('nearby-location-ticks');for(const path of [...svg.querySelectorAll('path')])ticks.append(path);svg.append(ticks);
  // Click feedback has its own lifetime, independent of location/results.
@@ -45,7 +62,7 @@ window.createCurrentLocation=function(bridge){
   const settings=document.createElement('button');settings.type='button';settings.textContent='설정 방법';settings.setAttribute('aria-expanded','false');settings.setAttribute('aria-controls','locationPermissionSteps');
   const dismiss=document.createElement('button');dismiss.type='button';dismiss.textContent='닫기';dismiss.setAttribute('aria-label','위치 권한 안내 닫기');
   const steps=document.createElement('div');steps.id='locationPermissionSteps';steps.className='location-permission-steps';steps.hidden=true;
-  for(const text of ['아이폰 Safari: 주소창의 사이트 주소 왼쪽 줄 세 개 → 필요하면 ‘…’ → 웹사이트 설정 → 위치 → 허용','PC 크롬: 주소창 왼쪽 사이트 설정 아이콘 → 위치 → 허용','허용한 뒤 ‘내 주변 최저가’를 다시 눌러주세요.']){const line=document.createElement('p');line.textContent=text;steps.append(line);}
+  for(const text of [permissionGuide(),'허용한 뒤 ‘내 주변 최저가’를 다시 눌러주세요.']){const line=document.createElement('p');line.textContent=text;steps.append(line);}
   settings.onclick=()=>{clearTimeout(toastTimer);content.dataset.reading='true';steps.hidden=!steps.hidden;settings.setAttribute('aria-expanded',String(!steps.hidden));};
   dismiss.onclick=()=>{clearTimeout(toastTimer);if(node.firstElementChild===content)node.hidden=true;};
   actions.append(settings,dismiss);content.append(message,actions,steps);node.replaceChildren(content);node.hidden=false;

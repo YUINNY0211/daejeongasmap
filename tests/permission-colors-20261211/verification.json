@@ -1,0 +1,192 @@
+{
+  "at": "2026-12-11T10:12:07.234Z",
+  "passed": true,
+  "palette": {
+    "selected": "#65C99C",
+    "text": "#174D36",
+    "open": "#E5F2E9",
+    "border": "#A6C1B0"
+  },
+  "colourWidths": [
+    {
+      "width": 320,
+      "mobile": true,
+      "passed": true
+    },
+    {
+      "width": 390,
+      "mobile": true,
+      "passed": true
+    },
+    {
+      "width": 690,
+      "mobile": true,
+      "passed": true
+    },
+    {
+      "width": 768,
+      "mobile": true,
+      "passed": true
+    },
+    {
+      "width": 1024,
+      "mobile": true,
+      "passed": true
+    },
+    {
+      "width": 1440,
+      "mobile": false,
+      "passed": true
+    }
+  ],
+  "samePage": [
+    {
+      "width": 320,
+      "mobile": true,
+      "geometryIdentical": true,
+      "scrollIdentical": true,
+      "toggleColoursIdentical": true,
+      "functionalStateIdentical": true,
+      "pcIdentical": false,
+      "scroll": [
+        60,
+        60
+      ]
+    },
+    {
+      "width": 768,
+      "mobile": true,
+      "geometryIdentical": true,
+      "scrollIdentical": true,
+      "toggleColoursIdentical": true,
+      "functionalStateIdentical": true,
+      "pcIdentical": false,
+      "scroll": [
+        0,
+        0
+      ]
+    },
+    {
+      "width": 1440,
+      "mobile": false,
+      "geometryIdentical": true,
+      "scrollIdentical": true,
+      "toggleColoursIdentical": true,
+      "functionalStateIdentical": true,
+      "pcIdentical": true,
+      "scroll": []
+    }
+  ],
+  "permissionBranches": [
+    {
+      "name": "iPhone Safari",
+      "passed": true
+    },
+    {
+      "name": "iPhone Chrome",
+      "passed": true
+    },
+    {
+      "name": "iPad Safari desktop",
+      "passed": true
+    },
+    {
+      "name": "iPad Chrome",
+      "passed": true
+    },
+    {
+      "name": "iPad Edge desktop",
+      "passed": true
+    },
+    {
+      "name": "iPhone Firefox",
+      "passed": true
+    },
+    {
+      "name": "Galaxy Samsung Internet",
+      "passed": true
+    },
+    {
+      "name": "Fold Chrome desktop width",
+      "passed": true
+    },
+    {
+      "name": "Android Firefox",
+      "passed": true
+    },
+    {
+      "name": "Android Edge",
+      "passed": true
+    },
+    {
+      "name": "PC Chrome",
+      "passed": true
+    },
+    {
+      "name": "PC Edge",
+      "passed": true
+    },
+    {
+      "name": "PC Firefox",
+      "passed": true
+    },
+    {
+      "name": "Mac Safari",
+      "passed": true
+    },
+    {
+      "name": "PC Opera",
+      "passed": true
+    },
+    {
+      "name": "Unknown",
+      "passed": true
+    }
+  ],
+  "permissionDOM": [
+    {
+      "name": "iPhone Safari",
+      "width": 320,
+      "height": 700,
+      "passed": true,
+      "realDevice": false
+    },
+    {
+      "name": "iPhone Chrome",
+      "width": 390,
+      "height": 844,
+      "passed": true,
+      "realDevice": false
+    },
+    {
+      "name": "Galaxy Samsung Internet",
+      "width": 390,
+      "height": 390,
+      "passed": true,
+      "realDevice": false
+    },
+    {
+      "name": "PC Chrome",
+      "width": 1440,
+      "height": 900,
+      "passed": true,
+      "realDevice": false
+    }
+  ],
+  "functional": [
+    {
+      "width": 1440,
+      "mobile": false,
+      "cases": 32,
+      "passed": true
+    },
+    {
+      "width": 390,
+      "mobile": true,
+      "cases": 32,
+      "passed": true
+    }
+  ],
+  "physicalDevicesVerified": false,
+  "outOfScopeFilesChanged": false
+}

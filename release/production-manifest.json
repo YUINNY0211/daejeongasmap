@@ -1,8 +1,8 @@
 {
-  "baseline": "final-approved-8844-20261211",
+  "baseline": "permission-emerald-8844-20261211",
   "site": "https://daejeongasmap.kr/",
-  "previousDeployment": "e64ac628-0d3b-4dc4-a6d7-c3a14bf6a4dc",
-  "deploymentReference": "annotated tag approved-8844-20261211",
+  "previousDeployment": "631ea275-46b6-4187-8edf-397a6c6913a3",
+  "deploymentReference": "annotated tag approved-8844-20261211-permission-emerald",
   "files": [
     {
       "path": "404.html",
@@ -198,7 +198,7 @@
     },
     {
       "path": "assets/mobile-map-controls.css",
-      "sha256": "de6dce70037aaa27b335ad253cf6555fa9afa3b6b6e24f5738294890764c32d7"
+      "sha256": "c24cf3f927c2387c80b23393d28d4646729d6d028644520ec2eca31cd621400b"
     },
     {
       "path": "assets/mobile-map-controls.js",
@@ -214,7 +214,7 @@
     },
     {
       "path": "assets/nearby-location.js",
-      "sha256": "95d09a004a082810e1ed962ef8e134ecbf315623508d014e1d9062fe332e1b5c"
+      "sha256": "da3407f8d8ef56c4afa7a3199cb979a8d50e6c2ec36fb3de750b7fed56f3a629"
     },
     {
       "path": "assets/nearby-rules.js",
@@ -614,7 +614,7 @@
     },
     {
       "path": "index.html",
-      "sha256": "9c46bb2ba80c67483a117c9218bdeb1e4aa96132df53ddb0b59a0a59d4f299d3"
+      "sha256": "4da4f4c7f16ba04e611d8b3ee62d3d3eb01076f49a562e6a31d467bbfb95bb24"
     },
     {
       "path": "manifest.webmanifest",
