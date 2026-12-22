@@ -40,7 +40,7 @@
     },
     {
       "path": "index.html",
-      "sha256": "3df7a8471f083e610573778b068ec2bcd3d17a8e09585622aba50b2fb138189a"
+      "sha256": "ed73c33dbc38e79f05f5a8ce3423f9a42e237ef4cee6e1a581267ae95988f5b8"
     },
     {
       "path": "manifest.webmanifest",
@@ -180,7 +180,7 @@
     },
     {
       "path": "assets/district-trends.js",
-      "sha256": "c48ffd6afac57bb21f8720af2260b1bf2a9766ff27a8dd902196700d6a95efd9"
+      "sha256": "cb34585408591c4af6afaf5e45cf799e29be44608ac3f64312968a7ca27ece1a"
     },
     {
       "path": "assets/drawer-viewport.js",
@@ -279,12 +279,16 @@
       "sha256": "8acbd0a4420b2fedea9dbed0992dbacec7fc224d205d8b35933293891c87c811"
     },
     {
+      "path": "assets/fuel-trend-selection.js",
+      "sha256": "c2edda848f1f7474a436d627ed9e62a3616094ab4d8982390af0123f79ac2645"
+    },
+    {
       "path": "assets/fuel-trends.css",
       "sha256": "8da879445834196237fc2c5f35a0fa9164f83c3abff807a986761e37125c0b0a"
     },
     {
       "path": "assets/fuel-trends.js",
-      "sha256": "6079540c7c234896f9b4897649b43cc098a15699deff85a3b9d42faf883e7f59"
+      "sha256": "601f1ccf5e3b397f0bc6f9788a2f271ddb2a0d6853f3a2412af4d2bc942b9fff"
     },
     {
       "path": "assets/fuel-trip-model.js",
@@ -312,19 +316,19 @@
     },
     {
       "path": "assets/insight-display.js",
-      "sha256": "a6140d9043a2da935dac321d0b0d664a3c5ba83b8b92877db5d93ac6d23bf001"
+      "sha256": "f3c6279b8cfd9b0dac98d8957c92910ce6cbd9c59f56d6f62aece06f7dd85234"
     },
     {
       "path": "assets/insight-model.js",
-      "sha256": "a926a9bf2a5470a92b53acbf74281e5306a142f840f6842797eec7d773e19572"
+      "sha256": "7b5ca7f0dbc9b5b2668b58c927a11be690f256f5f522dbc333e1975fb0e73c85"
     },
     {
       "path": "assets/insights.css",
-      "sha256": "3a4753cae127e9b03edf393293ec3939a12c5bd78b553706afafc4bcbee7324b"
+      "sha256": "db4e55d7e634b9b43af3ff2aec137cea477bfdf4e99a0a78885b7555cfe50822"
     },
     {
       "path": "assets/insights.js",
-      "sha256": "f3e82d13667308e231264b45064efd918778fa61df68603677849109b592ec6c"
+      "sha256": "8611bd6e3281c00f753a587d56e243e2e7581a8d17451693fe075d8a2cdd48fd"
     },
     {
       "path": "assets/install-guide.js",
@@ -732,7 +736,7 @@
     },
     {
       "path": "assets/top5-comparison.js",
-      "sha256": "43e9606f824f894f5a5d6c3aed9bd814735f74d5a067411ccbe9ceec60b7019a"
+      "sha256": "84971b56b697720e898cdf88a91ff8d91e6a3cb4c72b28b79d787e067993e84d"
     },
     {
       "path": "assets/top5-controls.css",
@@ -772,7 +776,7 @@
     },
     {
       "path": "assets/weather-art.js",
-      "sha256": "c39d43c45c1aa3e0ef1beb836faf6d1034a7b176bb8e8d658940d34d6c2dd87f"
+      "sha256": "a26deac44cb789789dfb2c48466076c7e670d01a8b10a0b92fcdf3a337b1e033"
     },
     {
       "path": "assets/weather-coverage.js",
@@ -780,7 +784,7 @@
     },
     {
       "path": "assets/weather-detail-model.js",
-      "sha256": "3fe6cdc6d98f229455915131851d9015876f8a1b4c3c61680ff16152e5ae5c48"
+      "sha256": "08b1f04e9bd2913f6b80aa963116bc3749e2bc4ccf8cd599cb764ce62dbc85e2"
     },
     {
       "path": "assets/weather-detail.css",
@@ -788,7 +792,7 @@
     },
     {
       "path": "assets/weather-detail.js",
-      "sha256": "b5862e5c06f722cdcd74aee3e3c4f6703d0e9b35f643c7bd65531116568403db"
+      "sha256": "2d92b9e13130c1eaf86531d2e9528c67ca5fe80e34f3007002b419e791bfbc0e"
     },
     {
       "path": "assets/weather-forecast-view.js",
@@ -856,7 +860,7 @@
     },
     {
       "path": "fuel-trends/index.html",
-      "sha256": "5570e2e73f1fb7accaf597501f1a49e60dcf528d6d02d29ea738ea3f11d28176"
+      "sha256": "15f1e523a3776170cf4babe1be24a8e5b2393c4ed535c3216fb44b13c46317ee"
     },
     {
       "path": "functions/index.js",
@@ -912,7 +916,7 @@
     },
     {
       "path": "wash-weather/index.html",
-      "sha256": "b7690a200c9172aa54ef6d5b1e13c2b3d8c3f10147f57fb863f28bfe02715b25"
+      "sha256": "7141d99a0a5b44fa1daa4f7ca6e0cfa1bc916a152233bd2b9ee4c398edfdd8ca"
     },
     {
       "path": "notice/current-location/index.html",
@@ -928,7 +932,7 @@
     },
     {
       "path": "functions/api/insights.js",
-      "sha256": "99f54afd6868dcaf135253238e3b9279fe20d11aa077e3759d7d6084f66fc304"
+      "sha256": "e5c22c883b1a0464b070769a3d8cd3ca4cde9a85dc722b846dcabc94ee909611"
     },
     {
       "path": "functions/api/membership.js",
@@ -952,15 +956,15 @@
     },
     {
       "path": "functions/_lib/insight-collectors.js",
-      "sha256": "7b5e22269395440a09d75a3fedb20f54f7ee9f05e8e405a9cddaa02d0be916e1"
+      "sha256": "698735543ec9665536e7ffd3a3a5920f7a919e18ee96e7b13e2ef76c9fdd2abc"
     },
     {
       "path": "functions/_lib/insight-jobs.js",
-      "sha256": "20e61b1f2e00918cbf77294498c1199ad9e3c43b4c1215cdf6ca36da9640175a"
+      "sha256": "830a80207108f841122761394b14e7974cb0baad63b4f0c9aa406d82a9ffc49e"
     },
     {
       "path": "functions/_lib/insights.js",
-      "sha256": "432cfd63013c8af245d8baaa98a75efd69f1362e196b293bfab82891ac29b870"
+      "sha256": "a2139e8b257e76b18d98ab9b56bc8a408e5a159e5f32b4ac094a7ca7aa8b77fd"
     },
     {
       "path": "functions/_lib/legacy-feedback.js",
@@ -1016,7 +1020,7 @@
     },
     {
       "path": "functions/_lib/public-performance.js",
-      "sha256": "2b661d529b44e3caa6e59cda784016b1bac9f2b070df53f6ba98355abf8d99a7"
+      "sha256": "3128a3ca6dc98cc956bbbc936091bc7e643ff16003aa3e26b86760834c6e47c0"
     },
     {
       "path": "functions/_lib/request-proof.js",
@@ -1049,6 +1053,10 @@
     {
       "path": "functions/_lib/weather-hub.js",
       "sha256": "f353cd637307f744cdeb94cf8871d53bf45c55cf23f58e4f5a05f30c95afdf60"
+    },
+    {
+      "path": "functions/_lib/weather-store.js",
+      "sha256": "04154f84a10e330fb56f3486011fb121fc8d90e20a9ba894b0b164637e6742bf"
     },
     {
       "path": "functions/_lib/fuel/api.js",
@@ -1234,7 +1242,7 @@
     },
     {
       "path": "index.html",
-      "sha256": "3df7a8471f083e610573778b068ec2bcd3d17a8e09585622aba50b2fb138189a"
+      "sha256": "ed73c33dbc38e79f05f5a8ce3423f9a42e237ef4cee6e1a581267ae95988f5b8"
     },
     {
       "path": "manifest.webmanifest",
@@ -1374,7 +1382,7 @@
     },
     {
       "path": "assets/district-trends.js",
-      "sha256": "c48ffd6afac57bb21f8720af2260b1bf2a9766ff27a8dd902196700d6a95efd9"
+      "sha256": "cb34585408591c4af6afaf5e45cf799e29be44608ac3f64312968a7ca27ece1a"
     },
     {
       "path": "assets/faq-accordion.js",
@@ -1474,7 +1482,7 @@
     },
     {
       "path": "assets/fuel-trends.js",
-      "sha256": "6079540c7c234896f9b4897649b43cc098a15699deff85a3b9d42faf883e7f59"
+      "sha256": "601f1ccf5e3b397f0bc6f9788a2f271ddb2a0d6853f3a2412af4d2bc942b9fff"
     },
     {
       "path": "assets/fuel-trip-model.js",
@@ -1502,19 +1510,19 @@
     },
     {
       "path": "assets/insight-display.js",
-      "sha256": "a6140d9043a2da935dac321d0b0d664a3c5ba83b8b92877db5d93ac6d23bf001"
+      "sha256": "f3c6279b8cfd9b0dac98d8957c92910ce6cbd9c59f56d6f62aece06f7dd85234"
     },
     {
       "path": "assets/insight-model.js",
-      "sha256": "a926a9bf2a5470a92b53acbf74281e5306a142f840f6842797eec7d773e19572"
+      "sha256": "7b5ca7f0dbc9b5b2668b58c927a11be690f256f5f522dbc333e1975fb0e73c85"
     },
     {
       "path": "assets/insights.css",
-      "sha256": "3a4753cae127e9b03edf393293ec3939a12c5bd78b553706afafc4bcbee7324b"
+      "sha256": "db4e55d7e634b9b43af3ff2aec137cea477bfdf4e99a0a78885b7555cfe50822"
     },
     {
       "path": "assets/insights.js",
-      "sha256": "f3e82d13667308e231264b45064efd918778fa61df68603677849109b592ec6c"
+      "sha256": "8611bd6e3281c00f753a587d56e243e2e7581a8d17451693fe075d8a2cdd48fd"
     },
     {
       "path": "assets/install-guide.js",
@@ -1918,7 +1926,7 @@
     },
     {
       "path": "assets/top5-comparison.js",
-      "sha256": "43e9606f824f894f5a5d6c3aed9bd814735f74d5a067411ccbe9ceec60b7019a"
+      "sha256": "84971b56b697720e898cdf88a91ff8d91e6a3cb4c72b28b79d787e067993e84d"
     },
     {
       "path": "assets/top5-controls.css",
@@ -1958,7 +1966,7 @@
     },
     {
       "path": "assets/weather-art.js",
-      "sha256": "c39d43c45c1aa3e0ef1beb836faf6d1034a7b176bb8e8d658940d34d6c2dd87f"
+      "sha256": "a26deac44cb789789dfb2c48466076c7e670d01a8b10a0b92fcdf3a337b1e033"
     },
     {
       "path": "assets/weather-coverage.js",
@@ -1966,7 +1974,7 @@
     },
     {
       "path": "assets/weather-detail-model.js",
-      "sha256": "3fe6cdc6d98f229455915131851d9015876f8a1b4c3c61680ff16152e5ae5c48"
+      "sha256": "08b1f04e9bd2913f6b80aa963116bc3749e2bc4ccf8cd599cb764ce62dbc85e2"
     },
     {
       "path": "assets/weather-detail.css",
@@ -1974,7 +1982,7 @@
     },
     {
       "path": "assets/weather-detail.js",
-      "sha256": "b5862e5c06f722cdcd74aee3e3c4f6703d0e9b35f643c7bd65531116568403db"
+      "sha256": "2d92b9e13130c1eaf86531d2e9528c67ca5fe80e34f3007002b419e791bfbc0e"
     },
     {
       "path": "assets/weather-forecast-view.js",
@@ -2042,7 +2050,7 @@
     },
     {
       "path": "fuel-trends/index.html",
-      "sha256": "5570e2e73f1fb7accaf597501f1a49e60dcf528d6d02d29ea738ea3f11d28176"
+      "sha256": "15f1e523a3776170cf4babe1be24a8e5b2393c4ed535c3216fb44b13c46317ee"
     },
     {
       "path": "functions/index.js",
@@ -2098,7 +2106,7 @@
     },
     {
       "path": "wash-weather/index.html",
-      "sha256": "b7690a200c9172aa54ef6d5b1e13c2b3d8c3f10147f57fb863f28bfe02715b25"
+      "sha256": "7141d99a0a5b44fa1daa4f7ca6e0cfa1bc916a152233bd2b9ee4c398edfdd8ca"
     },
     {
       "path": "notice/current-location/index.html",
@@ -2114,7 +2122,7 @@
     },
     {
       "path": "functions/api/insights.js",
-      "sha256": "99f54afd6868dcaf135253238e3b9279fe20d11aa077e3759d7d6084f66fc304"
+      "sha256": "e5c22c883b1a0464b070769a3d8cd3ca4cde9a85dc722b846dcabc94ee909611"
     },
     {
       "path": "functions/api/membership.js",
@@ -2138,15 +2146,15 @@
     },
     {
       "path": "functions/_lib/insight-collectors.js",
-      "sha256": "7b5e22269395440a09d75a3fedb20f54f7ee9f05e8e405a9cddaa02d0be916e1"
+      "sha256": "698735543ec9665536e7ffd3a3a5920f7a919e18ee96e7b13e2ef76c9fdd2abc"
     },
     {
       "path": "functions/_lib/insight-jobs.js",
-      "sha256": "20e61b1f2e00918cbf77294498c1199ad9e3c43b4c1215cdf6ca36da9640175a"
+      "sha256": "830a80207108f841122761394b14e7974cb0baad63b4f0c9aa406d82a9ffc49e"
     },
     {
       "path": "functions/_lib/insights.js",
-      "sha256": "432cfd63013c8af245d8baaa98a75efd69f1362e196b293bfab82891ac29b870"
+      "sha256": "a2139e8b257e76b18d98ab9b56bc8a408e5a159e5f32b4ac094a7ca7aa8b77fd"
     },
     {
       "path": "functions/_lib/legacy-feedback.js",
@@ -2202,7 +2210,7 @@
     },
     {
       "path": "functions/_lib/public-performance.js",
-      "sha256": "2b661d529b44e3caa6e59cda784016b1bac9f2b070df53f6ba98355abf8d99a7"
+      "sha256": "3128a3ca6dc98cc956bbbc936091bc7e643ff16003aa3e26b86760834c6e47c0"
     },
     {
       "path": "functions/_lib/request-proof.js",
@@ -2467,6 +2475,14 @@
     {
       "path": "workers/insights/production.toml",
       "sha256": "860eac6d8510e6d8c6f6a323957186450b3c419b808c63fc4b15692aca76e7c4"
+    },
+    {
+      "path": "assets/fuel-trend-selection.js",
+      "sha256": "c2edda848f1f7474a436d627ed9e62a3616094ab4d8982390af0123f79ac2645"
+    },
+    {
+      "path": "functions/_lib/weather-store.js",
+      "sha256": "04154f84a10e330fb56f3486011fb121fc8d90e20a9ba894b0b164637e6742bf"
     }
   ]
 }

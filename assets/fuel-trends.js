@@ -1,3 +1,4 @@
+import {trendFuelSelection} from './fuel-trend-selection.js?v=20261222-weather-unified';
 import {renderAllAdvice} from './fuel-advice.js';
 import {FUEL_COLORS} from './lowest-model.js';
 import {comparisonRows,movementClass} from './fuel-comparison.js';
@@ -6,7 +7,7 @@ import {getTrends} from './fuel-trend-data.js';import {renderChart} from './fuel
 const root=document.getElementById('fuelTrends');
 if(root){
  const preferred=globalThis.GasPreferences?.read()?.fuel,preferredRow=preferred&&root.querySelector('[data-trend-card="'+preferred+'"]');if(preferredRow)preferredRow.parentElement.prepend(preferredRow);
- let fuel=new URL(location.href).searchParams.get('fuel'),period='7d',data=null,comparison=null,view={city:{},national:{}},ticket=0;
+ let fuel=trendFuelSelection.get(),period='7d',data=null,comparison=null,view={city:{},national:{}},ticket=0;
  if(!FUELS.some(([id])=>id===fuel))fuel=globalThis.GasPreferences?.read()?.fuel||'B027';
  function render(){
   root.style.setProperty('--trend-city-color',FUEL_COLORS[fuel]);for(const button of root.querySelectorAll('[data-fuel]'))button.style.setProperty('--fuel-color',FUEL_COLORS[button.dataset.fuel]);renderAllAdvice(root.querySelector('[data-fuel-advice]'),view,comparison);const rows=comparisonRows(view,FUELS);for(const row of rows){const card=root.querySelector('[data-trend-card="'+row.code+'"]');card.style.setProperty('--fuel-color',FUEL_COLORS[row.code]);card.querySelector('[data-city]').innerHTML=row.city?money(row.city.price)+'<small>원</small>':'—';card.querySelector('[data-national]').innerHTML=row.national?money(row.national.price)+'<small>원</small>':'—';card.querySelector('[data-city]').classList.toggle('is-cheaper',row.delta!==null&&row.delta<0);card.querySelector('[data-national]').classList.toggle('is-cheaper',row.delta!==null&&row.delta>0);const gap=card.querySelector('[data-row-difference]');gap.textContent=row.delta===null?'—':Math.abs(row.delta)<.5?'― 0원':(row.delta<0?'▼ ':'▲ ')+money(Math.abs(row.delta))+'원';gap.className='trend-row-difference '+movementClass(row.delta);card.querySelector('button').setAttribute('aria-pressed',String(row.code===fuel));card.title=row.label+' · '+nationalLabel(row.city,row.national);}
@@ -23,7 +24,8 @@ if(root){
   }catch{if(id===ticket){root.querySelector('[data-trend-loading]').textContent='저장 이력을 불러오지 못했습니다. 마지막 확인 자료를 유지합니다.';render();}}
  }
  for(const[code]of FUELS){root.querySelector('[data-trend-card="'+code+'"]').addEventListener('click',()=>selectFuel(code));root.querySelector('[data-fuel="'+code+'"]').addEventListener('click',()=>selectFuel(code));}
- function selectFuel(code){fuel=code;const url=new URL(location.href);url.searchParams.set('fuel',code);history.replaceState(null,'',url);render();}
+ function selectFuel(code){trendFuelSelection.set(code);}
+ trendFuelSelection.subscribe(code=>{fuel=code;render();});
  root.querySelectorAll('[data-period]').forEach(n=>n.addEventListener('click',()=>load(n.dataset.period)));
  window.addEventListener('gasmap:fuel-snapshot',e=>{view=currentView(e.detail,view);render();});render();load('7d');setInterval(()=>{if(!document.hidden){updateBadge(root.querySelector('[data-trends-time]'),view.city[fuel]);renderAllAdvice(root.querySelector('[data-fuel-advice]'),view,comparison);}},60000);setInterval(()=>{if(!document.hidden)load(period);},300000);let lastWidth=0,chartFrame=null;if('ResizeObserver'in window)new ResizeObserver(entries=>{const width=entries[0].contentRect.width;if(Math.abs(width-lastWidth)>1){lastWidth=width;cancelAnimationFrame(chartFrame);chartFrame=requestAnimationFrame(()=>render());}}).observe(root);
 }
