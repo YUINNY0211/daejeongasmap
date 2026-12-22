@@ -9,6 +9,11 @@ workers_dev = false
 preview_urls = false
 
 [vars]
+# Explicitly set paid only while Workers Paid is active; free restores legacy budgets.
+FUEL_CAPACITY_MODE = "paid"
+# Temporary diagnostic: true checks capacity only, without maintenance or Opinet.
+# Keep false for scheduled collection.
+FUEL_CAPACITY_CHECK_ONLY = "false"
 OPINET_ENABLED = "true"
 FUEL_CONSUMER_ENABLED = "true"
 FUEL_CAPACITY_AUTO_ENABLED = "true"
