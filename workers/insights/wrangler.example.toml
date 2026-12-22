@@ -1,0 +1,10 @@
+# REVIEW ONLY; no deployment authorized. Bind existing FUEL_DB read-only and new INSIGHTS_DB separately.
+name = "gasmap-driving-insights-review"
+main = "index.js"
+compatibility_date = "2026-12-18"
+[vars]
+INSIGHT_COLLECTION_ENABLED = "false"
+AIRKOREA_REUSE_REVIEWED = "false"
+KMA_TEXT_ENABLED = "false" # Enable only after the official response scope is verified.
+# No production triggers/binding IDs included. After approval, scheduled ticks can run every 20 minutes.
+# KMA_SERVICE_KEY, AIRKOREA_SERVICE_KEY and EIA_API_KEY must be stored as secrets.

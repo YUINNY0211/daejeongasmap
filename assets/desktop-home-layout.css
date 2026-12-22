@@ -97,3 +97,8 @@
  #search-section #districts .chip{height:36px;min-height:36px;padding-block:0}
  #search-section .map-filter-toolbar>.map-filter-toggle::before{height:36px}
 }
+
+/* Cumulative review: independent favourite row; no other home card is moved. */
+@media(min-width:768px) and (hover:hover) and (pointer:fine){
+ body:not(.map-fullscreen)>main.wrap>#favoriteStations{grid-column:1/-1;width:100%;min-width:0;box-sizing:border-box;align-self:start;height:auto;min-height:0}
+}

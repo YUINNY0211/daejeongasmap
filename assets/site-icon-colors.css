@@ -1,0 +1,17 @@
+[data-site-icon="about"]{--site-icon-color:#237750;--site-icon-bg:#e0f5e8}
+[data-site-icon="notice"]{--site-icon-color:#E88B32;--site-icon-bg:#fff0d9}
+[data-site-icon="sources"]{--site-icon-color:#1583af;--site-icon-bg:#ddf1fc}
+[data-site-icon="faq"]{--site-icon-color:#9465C5;--site-icon-bg:#eee5ff}
+[data-site-icon="privacy"]{--site-icon-color:#2984cb;--site-icon-bg:#e1f2ff}
+[data-site-icon="terms"]{--site-icon-color:#64716d;--site-icon-bg:#ebeded}
+[data-site-icon="install"]{--site-icon-color:#238338;--site-icon-bg:#e5f5d7}
+[data-site-icon="contact"]{--site-icon-color:#d94d82;--site-icon-bg:#fce3ec}
+[data-site-icon="trends"]{--site-icon-color:#16966B;--site-icon-bg:#e6f4ed}
+[data-site-icon="cashback"]{--site-icon-color:#378ACB;--site-icon-bg:#e9f2fc}
+[data-site-icon="calc"]{--site-icon-color:#E07865;--site-icon-bg:#fff1e4}
+[data-site-icon="lowest"]{--site-icon-color:#B89535;--site-icon-bg:#fbf1d9}
+[data-site-icon="guide"]{--site-icon-color:#209DA6;--site-icon-bg:#e8f6f1}
+[data-site-icon="updates"]{--site-icon-color:#657D9B;--site-icon-bg:#f4ecfa}
+[data-site-icon]{color:var(--site-icon-color)!important}
+
+[data-site-icon="settings"]{--site-icon-color:#526B75;--site-icon-bg:#E6EBED}.home-menu-icon[data-site-icon="settings"]{background:#E6EBED;color:#526B75}

@@ -1,0 +1,10 @@
+// Presentation only. Keep every existing dialog node, close handler and calculator form.
+import {icons,labels} from './site-icons.js';
+const titles={...Object.fromEntries(Object.entries(labels).map(([k,v])=>[v,k])),'자주 묻는 질문(Q&A)':'faq'};
+function titleIcon(node,key){if(!node||!icons[key])return;let icon=node.querySelector('.home-menu-icon,.page-heading-symbol');if(!icon){icon=document.createElement('span');icon.className='home-menu-icon';icon.setAttribute('aria-hidden','true');node.prepend(icon);}if(icon.dataset.siteIcon!==key){icon.dataset.siteIcon=key;icon.innerHTML=icons[key];}}
+const title=document.getElementById('modalTitle');
+if(title){const sync=()=>{const key=titles[title.textContent.trim()];if(key){titleIcon(title,key);const head=title.closest('.modal-head');head?.classList.add('compact-dialog-head');if(['notice','guide','faq','updates'].includes(key))head?.setAttribute('data-native-header','');}};new MutationObserver(sync).observe(title,{childList:true,characterData:true,subtree:true});sync();}
+// Restore the original native installation dialog, including its X/escape behavior.
+titleIcon(document.getElementById('installGuideTitle'),'install');
+function calculatorTitle(){const root=document.getElementById('fuelCalculator'),head=root?.querySelector('.calc-title');if(!head)return;const icon=head.querySelector(':scope > svg');if(icon&&icon.dataset.siteIcon!=='calc'){const temp=document.createElement('span');temp.innerHTML=icons.calc;const svg=temp.firstElementChild;svg.dataset.siteIcon='calc';icon.replaceWith(svg);}const inside=!!root.closest('#mapCalculator');head.classList.toggle('compact-calculator-title',inside);const text=[...head.childNodes].find(n=>n.nodeType===3&&n.textContent.includes('주유비'));if(text)text.textContent=inside?'주유비 계산':'온통대전으로 주유하면 얼마나 아낄까?';const sheet=document.querySelector('.calculator-sheet-head>span');if(sheet)titleIcon(sheet,'calc');}
+for(const event of ['gasmap:calculator-rendered','gasmap:calculator-station-shown','gasmap:calculator-pick-ended'])window.addEventListener(event,calculatorTitle);calculatorTitle();

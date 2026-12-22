@@ -1,0 +1,5 @@
+@media(min-width:1100px) and (hover:hover) and (pointer:fine){
+:root{--pc22-washes:1}
+body>.page-header,body>main.page-content{width:calc(min(100vw - 32px,920px) * .74);margin-left:auto;margin-right:auto;box-sizing:border-box}
+
+}

@@ -1,0 +1,39 @@
+@import url('/assets/site-icon-colors.css');
+/* Natural nine-item menu; the final group is ordering, not viewport fixation. */
+#topMenu{height:auto;max-height:calc(100dvh - 24px);overflow-y:auto;display:flex;flex-direction:column;gap:5px}
+#topMenu .drawer-brand{text-align:center;border:0!important;box-shadow:none!important;background:none;padding:8px 0 12px;margin:0}
+#topMenu .drawer-brand:before,#topMenu .drawer-brand:after{content:none!important;display:none!important}
+#topMenu .drawer-main,#topMenu .drawer-bottom{flex:none;min-height:0;max-height:none;overflow:visible;gap:5px;margin:0;padding:0;border:0;background:none}
+#topMenu .drawer-icon{display:grid;place-items:center;flex:none}
+#topMenu .drawer-icon svg{display:block;width:24px;height:24px}
+#topMenu .drawer-chevron{display:grid;place-items:center;flex:none}
+#topMenu .drawer-chevron svg{width:18px;height:18px}
+#site-guide .guide-link:nth-child(n+5) .home-menu-icon{color:var(--site-icon-color)!important}
+#site-guide .home-menu-label{font-size:12px;white-space:nowrap}
+#site-guide .guide-link[data-page=updates] .home-menu-label{font-size:12px}
+.compact-dialog-head .home-menu-icon,#installGuideTitle .home-menu-icon,.calculator-sheet-head .home-menu-icon{display:inline-grid;place-items:center;width:25px;height:25px;margin-right:8px;flex:none;background:transparent;border-radius:0;vertical-align:middle}
+.compact-dialog-head .home-menu-icon svg,#installGuideTitle .home-menu-icon svg,.calculator-sheet-head .home-menu-icon svg{display:block;width:22px;height:22px}
+#modal .compact-dialog-head #modalTitle,#installGuideTitle,.calculator-sheet-head>span{display:flex;align-items:center;flex:1;min-width:0;padding:8px 10px;border:1px solid #e0ece4;border-radius:10px;background:#edf7f0}
+#installGuide .dialog-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+#installGuideTitle{display:flex;align-items:center;min-width:0}
+#mapCalculator .compact-calculator-title{background:#edf7f0;border:1px solid #e0ece4;border-radius:10px;padding:8px 10px;min-height:0}
+/* TOP5: preserve the mobile list and existing pill/circle controls. */
+:is(#top5,#lowestFilters) .top5-fuels [data-top5-fuel]{background:color-mix(in srgb,var(--fuel-color) 5%,white);color:color-mix(in srgb,var(--fuel-color) 78%,#58665d)}
+:is(#top5,#lowestFilters) .top5-fuels [data-top5-fuel][aria-pressed=true]{background:color-mix(in srgb,var(--fuel-color) 11%,white);color:var(--fuel-color);border-color:var(--fuel-color);font-weight:750}
+#top5 .top5-title-badge{display:inline-block;padding:2px 7px;margin-left:6px;border-radius:5px;background:#fff1bd;color:#987224;font-size:11px;vertical-align:2px;white-space:nowrap}
+#top5 .top5-number[data-rank="2"]{background:#e9edf0;color:#697782}
+#top5 .top5-list strong{font-size:14px}#top5 .top5-list small{font-size:12px}#top5 .top5-list b{font-size:15px}
+@media(min-width:768px){#top5 .top5-list button{min-height:54px}#top5 .top5-list .top5-tied-station{min-height:42px}}
+@media(min-width:1100px){body:not(.map-fullscreen) #top5>*{max-width:720px}}
+/* Same play/pause artwork and hit area as TOP5, independent state. */
+.city-average-tools [data-roll-toggle]{display:grid;place-items:center;width:36px;height:36px;min-width:36px;padding:0;border:0;border-radius:50%;background:#eaf4ed;color:#176b45;font-size:19px;font-weight:800;line-height:0}
+.city-average-tools [data-roll-toggle] svg{display:block;width:22px;height:22px;pointer-events:none}
+.city-average-tools [data-roll-toggle]:active{background:#d7e8dc;scale:1}
+.city-average-tools [data-roll-toggle][data-local-pressed]{background-color:color-mix(in srgb,var(--local-press-bg,#eaf4ed) 85%,#183d2d)}
+/* Lower regional scope controls reuse existing TOP5 tabs; no new fuel icons. */
+#lowestFilters .lowest-region-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:10px}
+#lowestFilters .lowest-region-tabs button{min-width:0;white-space:nowrap;font-size:12px}
+@media(min-width:900px){#lowestFilters .lowest-region-tabs{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.lowest-notes p{margin:5px 0}
+@media(max-width:359px){#site-guide .home-menu-label,#site-guide .guide-link[data-page=updates] .home-menu-label{font-size:10px}#top5 .top5-list strong{font-size:12px}#top5 .top5-list small{font-size:11px}#top5 .top5-list b{font-size:12px}}
+@media(max-width:359px){:is(#top5,#lowestFilters) .top5-fuels [data-top5-fuel=B034]{white-space:normal;padding:2px 1px;line-height:1.2}}

@@ -1,0 +1,5 @@
+@media(min-width:1100px) and (hover:hover) and (pointer:fine){
+#stationHistory:has(>.history-controls){align-items:stretch}
+#stationHistory>.history-controls{display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+#stationHistory>.history-controls>:is(h2,.station-history-fuels,.history-periods,.history-region-controls,.history-search){margin-block:0}
+}

@@ -1,8 +1,8 @@
 /* Color only: preserve each existing size, hit target, icon and click handler. */
-.fuel-calculator .calc-title,.fuel-calculator .calc-primary,#top5Play,#allRefresh,#allMore,#allCollapse{scale:1;filter:none;transform:none;transition:none}
+.fuel-calculator .calc-title,.fuel-calculator .calc-primary,:is(#top5Play,#lowestPlay),#allRefresh,#allMore,#allCollapse{scale:1;filter:none;transform:none;transition:none}
 .fuel-calculator .calc-title:active{background:#fff;filter:none;transform:none}
 .fuel-calculator .calc-primary:active{filter:none;transform:none}
-#fuelCalculator .calc-arrow[data-local-pressed],#fuelCalculator .calc-primary[data-local-pressed],#top5Play[data-local-pressed]{background-color:color-mix(in srgb,var(--local-press-bg,#fff) 85%,#183d2d);transition:none}
+#fuelCalculator .calc-arrow[data-local-pressed],#fuelCalculator .calc-primary[data-local-pressed],:is(#top5Play,#lowestPlay)[data-local-pressed]{background-color:color-mix(in srgb,var(--local-press-bg,#fff) 85%,#183d2d);transition:none}
 /* Only the arrow is a control; the title row has no click handler. */
 .fuel-calculator .calc-title{cursor:default;border-radius:7px}
 .fuel-calculator .calc-title>.calc-arrow{pointer-events:auto;cursor:pointer;padding:0;border:0;border-radius:50%;background:#eaf4ed;color:#176b45;scale:1;filter:none;transform:none}

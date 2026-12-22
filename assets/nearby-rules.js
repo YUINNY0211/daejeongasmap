@@ -7,3 +7,10 @@ window.GasNearbyRules={
   return rows.sort((a,b)=>sort==='distance'?a.distance-b.distance||a.quote.price-b.quote.price||a.station.id-b.station.id:a.quote.price-b.quote.price||Number(b.station.cashback===true)-Number(a.station.cashback===true)||a.distance-b.distance||a.station.id-b.station.id);
  }
 };
+// Same litres for every candidate; common Daejeon price converts both amount and travel fuel.
+window.GasNearbyRules.economy=function(rows,average,{amount=50000,efficiency=12,now=Date.now()}={}){
+ const stamp=q=>q?.at||q?.lastSuccessAt||q?.collectedAt,day=at=>Number.isFinite(Date.parse(at))?new Date(Date.parse(at)+32400000).toISOString().slice(0,10):null,reference=day(stamp(average));
+ if(!['observed','ok'].includes(average?.state)||!Number.isFinite(average.price)||average.price<=0||!reference||Date.parse(stamp(average))>now||!Number.isFinite(amount)||amount<=0||!Number.isFinite(efficiency)||efficiency<=0)return [];
+ const seen=new Set(),valid=rows.filter(x=>{const id=x.station.uniId||x.station.id;if(seen.has(id)||!['observed','ok'].includes(x.quote?.state)||!Number.isFinite(x.quote.price)||x.quote.price<=0||!Number.isFinite(x.distance)||x.distance<0||day(stamp(x.quote))!==reference||Date.parse(stamp(x.quote))>now)return false;seen.add(id);return true;}).map(x=>({...x,comparisonDay:reference,totalCost:amount/average.price*x.quote.price+(x.distance/1000)/efficiency*average.price}));
+ if(!valid.length)return [];const worst=Math.max(...valid.map(x=>x.totalCost));return valid.map(x=>({...x,saving:Math.max(0,worst-x.totalCost)})).sort((a,b)=>a.totalCost-b.totalCost||a.distance-b.distance||a.quote.price-b.quote.price||a.station.id-b.station.id);
+};

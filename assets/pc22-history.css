@@ -1,0 +1,16 @@
+@media(min-width:1100px) and (hover:hover) and (pointer:fine){
+:root{--pc22-history:1}
+#stationHistory:has(>.history-controls){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+#stationHistory>.movement-panel{min-width:0;margin:0}
+#stationHistory>:is(.history-list-panel,.movement-status){grid-column:1/-1}
+#stationHistory>.history-list-panel>*{max-width:74%;margin-left:auto;margin-right:auto;box-sizing:border-box}
+#stationHistory>.movement-status{width:74%;margin-left:auto;margin-right:auto}
+
+}
+
+/* Keep approved outer cards; one inner column per detail card, like TOP5. */
+.station-page-frame{display:contents}
+@media(min-width:1100px) and (hover:hover) and (pointer:fine){
+.station-detail-view #stationHistory>.movement-panel>.history-detail-content{width:74%;max-width:74%;margin-inline:auto;box-sizing:border-box;min-width:0}
+.station-detail-view .history-detail-content>.daily-history-table{width:100%}
+}

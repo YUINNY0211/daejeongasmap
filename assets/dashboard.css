@@ -1,0 +1,128 @@
+/* Scoped updates for the approved existing service; fuel values come from FUEL_COLORS. */
+#topMenu :is(.drawer-main,.drawer-bottom)>:is(a,button){display:flex;align-items:center;gap:12px;width:100%;min-height:48px;margin:0;padding:6px 0;border:0;border-bottom:1px solid #d5e4dc;border-radius:0;background:#fff;color:#193e2c;text-align:left}
+#topMenu .drawer-bottom>:last-child{border-bottom:0}
+#topMenu :is(.drawer-main,.drawer-bottom)>:is(a,button):active{background:#e8f6ef}
+#topMenu .drawer-icon{width:36px;height:36px;min-width:36px;flex:0 0 36px;border-radius:10px;background:var(--site-icon-bg)}
+#topMenu .drawer-icon svg{width:22px;height:22px}
+.gas-page-header .page-home{gap:10px;min-height:46px;color:#174d36!important;font:800 20px/1.3 system-ui,-apple-system,'Malgun Gothic',sans-serif}
+.home-return-arrow{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:#e8f2e1;color:#174d36}
+.home-return-arrow svg{display:block;width:23px;height:23px}.home-return-text{white-space:nowrap}
+.gas-page-header .article-heading{grid-template-columns:30px minmax(0,1fr);padding:14px 18px;gap:5px 10px}
+.gas-page-header .page-heading-symbol{width:30px;height:30px;border-radius:9px;background:var(--site-icon-bg)}
+#modal .compact-dialog-head[data-native-header] #modalTitle,#installGuide #installGuideTitle{padding:0;border:0;border-radius:0;background:transparent;flex:1}
+#modal .compact-dialog-head .home-menu-icon,#installGuideTitle .home-menu-icon{width:30px;height:30px;border-radius:9px;background:var(--site-icon-bg)}
+#modal .compact-dialog-head .home-menu-icon svg,#installGuideTitle .home-menu-icon svg{width:22px;height:22px}
+.info-page{background:#f6fbf7}.lowest-page{background:#f6fbf7}
+.about-page #pageBody>h2{font-size:23px;font-weight:800;line-height:1.5;margin:28px 0 12px;color:#174c34}
+.about-page #pageBody>h2:before{content:none!important;display:none!important}
+.about-page #pageBody>h2~h2{border-top:1px solid #e1ebe4;padding-top:24px}
+.about-page #pageBody>h2:first-of-type{margin-top:0}
+.service-performance-card-start{margin:8px 0 0;font-size:10px;line-height:1.5;color:#718176}
+/* Home B: equal white cards, never a hero/mini chart/automatic player. */
+.city-average-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+.average-equal-card{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;padding:14px 7px;border:1px solid #e1e9e3;border-top:2px solid var(--fuel-color);border-radius:11px;background:#fff;color:#203d30;text-align:center;text-decoration:none!important}
+#cityFuelAverage .average-equal-card h3{font-size:13px;color:var(--fuel-color);margin:0;line-height:1.4}
+.average-equal-price{margin:2px 0!important;line-height:1.3;white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.average-equal-price strong{font-size:25px;font-weight:800;color:#203d30}.average-equal-price small{font-size:11px;margin-left:2px}
+.average-change,.average-national,.average-gap{font-size:11px;line-height:1.5;color:#768379;overflow-wrap:anywhere}
+.average-national{padding-top:4px;border-top:1px solid #eef2ef;width:100%}
+.average-equal-card:active{background:#f5faf7}.average-equal-card:focus-visible{outline:2px solid #176b45;outline-offset:2px}
+#cityFuelAverage .is-down,#fuelTrends .is-down,.lowest-diff.lower{color:#397FB8!important}
+.lowest-benefits strong:not(.lowest-effective){color:#397FB8}
+#top5 .top5-districts strong,#top5 .top5-list b{color:var(--top5-current-fuel,#15945b)}
+/* Compact lowest card: natural content height and a genuinely different PC arrangement. */
+.lowest-roll{min-height:0;padding:16px}
+.lowest-roll .lowest-stations{min-height:0}
+.lowest-summary{text-align:center;min-width:0}
+.lowest-benefits{min-height:0;padding:13px 0;margin:13px 0;gap:12px}
+.lowest-station-link{min-height:36px}
+.lowest-district-price{color:var(--selected-fuel-color,#15945b)}
+.lowest-district-grid{--district-gap:10px}
+.lowest-district-grid.is-single{grid-template-columns:minmax(0,1fr)}
+.lowest-district-grid.is-single>.lowest-district-card:not([hidden]){width:calc((100% - var(--district-gap))/2);justify-self:center}
+.cashback-assumption{font-size:10px!important;line-height:1.4;color:#78877d!important}
+.lowest-benefits .lowest-effective{color:#15945b}
+/* Existing national/city periods and chart remain below the new comparison rows. */
+.trend-national-summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 14px;padding:13px 15px;border:1px solid #dce9e0;border-radius:12px;background:#f3faf5;margin:0 0 20px;font-size:12px}
+.trend-national-summary>strong{grid-column:1;font-size:20px;line-height:1.4;font-weight:800}
+.trend-summary-prices{grid-column:2;grid-row:1/3;align-self:center;text-align:right;line-height:1.8;color:#65756c;font-size:12px}
+.page-content .trend-comparison-heading{font-size:16px;line-height:1.5;margin:0 0 10px;color:#294a37}.trend-comparison-heading small{font-size:11px;font-weight:400;color:#75847b}
+.page-content .trend-comparison-heading:before{content:none!important}
+.trend-comparison-list{display:grid;gap:6px;margin-bottom:25px}
+.trend-compare-row{display:grid;grid-template-columns:90px minmax(0,1fr) 83px;align-items:center;gap:12px;width:100%;min-width:0;padding:13px 12px;border:1px solid #e1e9e3;border-radius:11px;background:white;font:inherit;cursor:pointer;text-align:left}
+.trend-compare-row[aria-pressed=true]{border-color:var(--fuel-color);background:color-mix(in srgb,var(--fuel-color) 4%,white)}
+.trend-fuel-name{font-size:13px;font-weight:750;color:var(--fuel-color)}
+.trend-meter-pair{display:grid;gap:7px;min-width:0}.trend-meter-line{display:grid;grid-template-columns:106px minmax(0,1fr);align-items:center;gap:8px;min-width:0;font-size:12px;color:#65756c}
+.trend-meter-line b{font-weight:700;color:#3b5044;white-space:nowrap}
+.trend-meter-track{display:block;height:9px;background:#f2f5f3;border-radius:8px;overflow:hidden;min-width:0}
+.trend-meter-track i{display:block;width:0;height:100%;border-radius:8px;background:#929ba3}
+.trend-meter-track [data-city-meter]{background:var(--fuel-color)}
+.trend-row-difference{font-size:12px;text-align:right;line-height:1.5;color:#78867e;white-space:nowrap}
+.trend-tabs button{color:var(--fuel-color);background:color-mix(in srgb,var(--fuel-color) 6%,white)}
+.trend-tabs button[aria-pressed=true]{background:var(--fuel-color);border-color:var(--fuel-color);color:#fff}
+@media(min-width:1100px){.lowest-roll{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:16px 22px;align-items:center;padding:20px 25px}.lowest-summary{grid-column:1;grid-row:1}.lowest-roll .lowest-benefits{grid-column:2;grid-row:1;margin:0;padding:0;border:0}.lowest-roll .lowest-benefits.has-cashback{grid-template-columns:minmax(0,1fr);border-left:1px solid #e5ece7;padding-left:22px}.lowest-roll .lowest-benefits.has-cashback>div+div{border-left:0;border-top:1px solid #e5ece7;padding:12px 0 0}.lowest-roll>.lowest-stations{grid-column:1/-1;border-top:1px solid #edf0ed;padding-top:10px}.lowest-roll-price{font-size:36px}}
+@media(min-width:900px){.lowest-district-grid{--district-gap:14px}}
+@media(max-width:767px){.average-equal-price strong{font-size:22px}.average-equal-card{padding:12px 5px}.average-change,.average-national,.average-gap{font-size:10px}.trend-meter-line{grid-template-columns:91px minmax(0,1fr);gap:6px;font-size:11px}.trend-compare-row{grid-template-columns:71px minmax(0,1fr) 65px;gap:8px;padding:11px 9px}.trend-fuel-name{font-size:12px}.trend-row-difference{font-size:11px}.trend-national-summary{padding:12px}.trend-summary-prices{font-size:11px}}
+@media(max-width:599px){.city-average-grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:7px}.average-equal-card{grid-column:span 4}.average-equal-card:nth-child(4){grid-column:3/span 4;grid-row:2}.average-equal-card:nth-child(5){grid-column:7/span 4;grid-row:2}.average-equal-price strong{font-size:21px}#cityFuelAverage .average-equal-card h3{font-size:12px}.trend-compare-row{grid-template-columns:67px minmax(0,1fr) 55px;gap:6px;padding:11px 7px}.trend-meter-line{grid-template-columns:minmax(0,1fr);gap:3px}.trend-meter-line>span:first-child{line-height:1.25}.trend-meter-track{height:7px}.trend-row-difference{font-size:10px}.trend-fuel-name{font-size:11px}.lowest-benefits strong{font-size:22px}}
+@media(max-width:359px){.average-equal-price strong{font-size:17px}.average-equal-price small{font-size:10px}.average-equal-card{padding:10px 4px}#cityFuelAverage .average-equal-card h3{font-size:11px}.average-change,.average-national,.average-gap{font-size:10px}.trend-national-summary{grid-template-columns:minmax(0,1fr);gap:4px}.trend-summary-prices{grid-column:1;grid-row:auto;text-align:left}.lowest-benefits strong{font-size:19px}.gas-page-header .article-heading{padding:12px;column-gap:8px}}
+/* Narrow mouse/PC fallback only. Preserve the existing native touch picker. */
+@media(max-width:639px){
+ body #search-section[data-responsive-filters=false][data-responsive-filters] .map-filter-toolbar{display:flex!important;flex-wrap:wrap!important;min-width:0;max-width:100%}
+ body #search-section[data-responsive-filters=false][data-responsive-filters] .map-filter-toolbar>.map-filter-toggle{order:1}
+ body #search-section[data-responsive-filters=false][data-responsive-filters] .map-filter-toolbar>.district-summary{order:2;flex:1 1 100%;width:100%!important;max-width:100%;min-width:0}
+ body #search-section[data-responsive-filters=false][data-responsive-filters] #districts{width:100%;max-width:100%;min-width:0}
+ body #search-section[data-responsive-filters=false][data-responsive-filters] .map-filter-toolbar>.map-fuel-reveal{order:3;max-width:100%}
+ body #search-section[data-responsive-filters=false][data-responsive-filters] .map-filter-toolbar>.map-fuel-reveal.is-open{flex-basis:100%;min-width:0}
+}
+
+/* Requested consistency: existing fuel colors, explicit menu palette, and compact shared footer. */
+:root{--fuel-decline:#397FB8;--fuel-diesel:#65A9D9}
+#cityFuelAverage .is-down,#fuelTrends .is-down,.lowest-diff.lower,.lowest-benefits strong:not(.lowest-effective){color:var(--fuel-decline)!important}
+.page-navigation{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 18px;padding:20px 0 4px;border-top:1px solid #dce9e0;text-align:center}
+.page-navigation>a{display:flex;justify-content:center;align-items:center;min-height:36px;font-size:13px;line-height:1.5;text-decoration:none!important;white-space:nowrap}
+.page-footer{text-align:center;color:#718278;font-size:12px;padding:4px 0 14px}.page-footer p{margin:4px 0}
+.trend-comparison-list{gap:0;border:1px solid #dfe9e2;border-radius:12px;background:#fff;overflow:hidden}
+.trend-compare-row{border:0;border-radius:0;padding:15px 14px;background:transparent}
+.trend-compare-row+.trend-compare-row{border-top:1px solid #e8efea}
+.trend-compare-row[aria-pressed=true]{background:color-mix(in srgb,var(--fuel-color) 5%,white)}
+.trend-meter-track{background:transparent}.trend-meter-line{font-size:13px}.trend-meter-line b{font-size:14px}
+.trend-national-summary{background:#f3faf5}.trend-legend span:last-child:before{background:var(--trend-city-color,#15945b)}
+.official-materials{margin-top:24px;padding-top:14px;border-top:1px solid #e0e9e3;scroll-margin-top:20px}
+.official-materials h2{font-size:18px}.official-materials>p,.official-materials .news-meta{font-size:12px;color:#708075}
+.fuel-advice{border:1px solid #dfe8e2;border-radius:16px;background:#fff;padding:16px;margin:12px 0;color:#5b6861;box-sizing:border-box}
+.fuel-advice h2,#fuelTrends .fuel-advice h2{font-size:14px;font-weight:750;margin:0 0 9px;color:#526159;line-height:1.5}
+.fuel-advice h2:before{content:none!important}.fuel-advice[data-advice-state=down] h2{color:var(--fuel-decline)}.fuel-advice[data-advice-state=up] h2{color:#bd4141}
+.fuel-advice>p{font-size:13px;line-height:1.7;margin:0}
+.fuel-advice-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:13px;padding-top:11px;border-top:1px solid #edf1ee;font-size:11px;color:#7b877f}
+.fuel-advice-bottom a{color:#188356;text-decoration:none;white-space:nowrap}.fuel-advice time{font-size:11px}
+#fuelCalculator .calc-fuels button[data-value]{color:var(--calc-fuel-color);background:color-mix(in srgb,var(--calc-fuel-color) 6%,white);border:1px solid color-mix(in srgb,var(--calc-fuel-color) 18%,white);font-weight:500}
+#fuelCalculator .calc-fuels button[data-value][aria-pressed=true]{color:var(--calc-fuel-color);background:color-mix(in srgb,var(--calc-fuel-color) 13%,white);border-color:var(--calc-fuel-color);font-weight:750}
+#fuelCalculator .calc-fuels button[data-value=B027]{--calc-fuel-color:#15945b}
+#fuelCalculator .calc-fuels button[data-value=D047]{--calc-fuel-color:var(--fuel-diesel)}
+#fuelCalculator .calc-fuels button[data-value=B034]{--calc-fuel-color:#d18a43}
+#fuelCalculator .calc-fuels button[data-value=K015]{--calc-fuel-color:#9471ca}
+#fuelCalculator .calc-fuels button[data-value=C004]{--calc-fuel-color:#ae926b}
+/* The original 46/54 split. Narrow layouts remain in calculator -> lookup -> feed order. */
+.desktop-home-lower{display:block;min-width:0}.desktop-home-left,.desktop-home-right{min-width:0}
+@media(min-width:1100px){body:not(.map-fullscreen) .desktop-home-lower{display:grid;grid-template-columns:minmax(0,.46fr) minmax(0,.54fr);align-items:start;gap:16px;margin-bottom:12px}.desktop-home-left,.desktop-home-right{display:flex;flex-direction:column;gap:12px}.desktop-home-left>#fuelCalculator,.desktop-home-right>:is(#feedbackLookupHome,#feedback){width:100%;min-width:0;box-sizing:border-box;margin:0}}
+body:not(.map-fullscreen) .desktop-home-lower.has-two-columns{display:grid;grid-template-columns:minmax(0,.46fr) minmax(0,.54fr);align-items:start;gap:16px;margin-bottom:12px}
+.desktop-home-lower.has-two-columns>.desktop-home-left,.desktop-home-lower.has-two-columns>.desktop-home-right{display:flex;flex-direction:column;gap:12px}
+.desktop-home-lower.has-two-columns .desktop-home-left>#fuelCalculator,.desktop-home-lower.has-two-columns .desktop-home-right>:is(#feedbackLookupHome,#feedback){width:100%;min-width:0;box-sizing:border-box;margin:0}
+@media(max-width:767px){.page-navigation{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px}.page-navigation>a{font-size:12px}.trend-meter-line{font-size:11px}.trend-meter-line b{font-size:13px}.trend-compare-row{padding:13px 10px}}
+@media(max-width:599px){.city-average-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}.average-equal-card:nth-child(n){grid-column:span 2;grid-row:auto}.average-equal-card:nth-child(-n+2){grid-column:span 3}.average-equal-card:nth-child(-n+2) .average-equal-price strong{font-size:25px}}
+
+/* Narrowly scoped trend controls and comparison alignment. */
+#fuelTrends .trend-periods button{background:#f0f7f2;border-color:#d7e8dc;color:#406551}
+#fuelTrends .trend-periods button[aria-pressed="true"]{background:#d8eddf;border-color:#80b995;color:#174d36}
+#fuelTrends .trend-national-summary{justify-items:center;text-align:center}
+#fuelTrends .trend-row-difference{text-align:center;justify-self:center}
+
+.lowest-benefits .lowest-effective{color:#303936}.lowest-benefits strong:not(.lowest-effective){color:#397fb8!important}
+
+#fuelCalculator,#search-section{scroll-margin-top:24px}
+
+.lowest-district-price,.lowest-roll-price{color:#303936}
+
+#top5 .top5-districts button{border-color:var(--top5-current-fuel,#15945b)}#top5 .top5-districts strong,#top5 .top5-list b{color:#303936}
+
+#top5 .top5-tabs.top5-districts button[aria-pressed=true]{border-color:var(--top5-current-fuel,#15945b)}

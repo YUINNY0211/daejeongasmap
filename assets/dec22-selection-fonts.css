@@ -1,0 +1,6 @@
+/* Optional key selection typography only. No general buttons or mobile rules. */
+@media(min-width:1100px) and (hover:hover) and (pointer:fine){
+:is(#search-section .map-filter-toolbar button,#search-section .map-filter-toolbar label,#districts button,#mapFuelOptions button,#search-section .mobile-picker-toggle,#search-section .mobile-picker-list button,.favorite-fuels button,#top5 .top5-tabs button,.lowest-tabs button,.top5-fuels button,.top5-districts button,.station-history-fuels button,.trend-tabs button,.trend-fuel-name,.lowest-districts button,[data-history-picker="district"],[data-history-picker="dong"],.history-picker-menu [data-history-choice="district"],.history-picker-menu [data-history-choice="dong"],[data-stage-toggle="district"],[data-stage-toggle="dong"],[data-stage-key="district"],[data-stage-key="dong"]){font-size:13px!important}
+#districts button,#search-section .map-filter-toolbar label,#search-section .map-filter-toolbar>.map-wash-toggle{font-size:13px!important}
+[data-history-picker="district"],[data-history-picker="dong"],.history-picker-menu [data-history-choice="district"],.history-picker-menu [data-history-choice="dong"],[data-stage-toggle="district"],[data-stage-toggle="dong"],[data-stage-key="district"],[data-stage-key="dong"]{font-size:14px!important}
+}

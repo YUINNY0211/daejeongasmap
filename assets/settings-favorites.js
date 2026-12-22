@@ -1,0 +1,7 @@
+import {stations} from './lowest-stations-data.js';
+import {favoriteKey,readFavorites,saveFavorites,favoriteStar} from './favorite-store.js';
+import {escapeHTML as esc} from './lowest-model.js';
+const host=document.getElementById('settingsFavorites'),identity=s=>s.uniId||'station-'+s.id;
+function render(){const ids=readFavorites(),rows=ids.map(id=>stations.find(s=>identity(s)===id)).filter(Boolean);host.innerHTML='<div class="favorite-manager-heading settings-favorite-heading"><h2><span class="favorite-title-star" aria-hidden="true">'+favoriteStar(true)+'</span> 관심 주유소</h2><span>'+ids.length+'/3</span></div>'+(rows.length?rows.map(s=>'<div class="favorite-manage-row"><span><strong>'+esc(s.name)+'</strong><small>'+esc(s.brand||'—')+'</small></span><button type="button" data-settings-favorite-remove="'+esc(identity(s))+'" aria-label="'+esc(s.name)+' 관심 주유소 등록 해제">등록 해제</button></div>').join(''):'<p class="settings-favorite-empty">등록된 관심 주유소가 없어요.</p>')+'<a class="favorite-pick-map" href="/#map-section">지도에서 주유소 선택</a><p class="settings-status" role="status"></p>';}
+host.addEventListener('click',e=>{const b=e.target.closest('[data-settings-favorite-remove]');if(!b)return;const ids=readFavorites().filter(id=>id!==b.dataset.settingsFavoriteRemove);if(!saveFavorites(ids))host.querySelector('[role=status]').textContent='이 브라우저에서 관심 주유소를 저장하지 못했어요.';});
+window.addEventListener('gasmap:favorites-changed',render);window.addEventListener('storage',e=>{if(e.key===favoriteKey||e.key===null)render();});window.addEventListener('pageshow',render);render();

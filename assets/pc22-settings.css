@@ -1,0 +1,17 @@
+@media(min-width:1100px) and (hover:hover) and (pointer:fine){
+:root{--pc22-settings:1}
+.my-settings-page .settings-card{padding:15px;max-width:none}
+.my-settings-page .settings-field legend,.my-settings-page .settings-choices button,.my-settings-page .settings-switches label,.my-settings-page .settings-numbers label,.my-settings-page .settings-actions button{font-size:14px}
+.my-settings-page .settings-choices button{min-height:39px;padding:6px 3px}
+.my-settings-page .settings-actions button{min-height:43px;padding:8px}
+.my-settings-page .settings-number-picker,.my-settings-page .settings-number-picker .history-picker-toggle{width:78px}
+.my-settings-page .settings-number-picker .history-picker-toggle{height:39px;min-height:39px;font-size:14px}
+.my-settings-page .settings-number-picker .history-picker-menu button{font-size:14px}
+.my-settings-page .favorite-manage-row strong{font-size:14px}
+.my-settings-page .favorite-manage-row small{font-size:12px}
+.my-settings-page :is(.favorite-manage-row button,.favorite-pick-map){font-size:13px;min-height:39px;padding:7px 10px}
+.my-settings-page .settings-favorite-heading h2{font-size:16px}
+.my-settings-page .settings-storage-note{font-size:13px}
+.my-settings-page .settings-cashback label{padding:8px 12px}
+
+}

@@ -20,7 +20,7 @@ export function normalizeResponse(query,body,now){
  const out=[];
  function add(kind,region,uni,row){const price=Number(row.PRICE);if(!codes.includes(row.PRODCD)||!Number.isFinite(price)||price<=0||price>Number.MAX_SAFE_INTEGER)return;
   const registered=(row.TRADE_DT?String(row.TRADE_DT)+(row.TRADE_TM?' '+String(row.TRADE_TM):''):row.DATE?String(row.DATE):null);
-  out.push({key:[kind,region,uni,row.PRODCD].join(':'),kind,region,uni_id:uni,fuel:row.PRODCD,price,registered_at:registered,collected_at:now});
+  out.push({key:[kind,region,uni,row.PRODCD].join(':'),kind,region,uni_id:uni,fuel:row.PRODCD,price,registered_at:registered,collected_at:now,official_diff:kind!=='station'&&row.DIFF!==null&&row.DIFF!==undefined&&String(row.DIFF).trim()!==''&&Number.isFinite(Number(row.DIFF))?Number(row.DIFF):null,diff_basis:kind!=='station'?'opinet_previous_day':null,source_api:query.api});
  }
  for(const row of body.RESULT.OIL){
   if(query.api==='aroundAll'){if(allowed.has(row.UNI_ID))add('station','17',row.UNI_ID,{...row,PRODCD:query.params.prodcd});}
@@ -34,7 +34,7 @@ export function normalizeResponse(query,body,now){
 export function makeSnapshot(rows,{now=Date.now(),state='observed',local=false}={}){
  const snapshot={version:1,source:'한국석유공사 오피넷',mode:local?'local_import':'server_stored',queriedAt:new Date(now).toISOString(),nextCollectionAt:nextCollection(now),averages:{daejeon:{},districts:{},national:{}},recent:[],stations:{},coverage:{complete:false,note:'관측된 유종만 제공. 가격 누락은 미판매 판정이 아님.'}};
  const byUni=new Map();
- for(const row of rows){const p={price:row.price,state,registeredAt:row.registered_at,collectedAt:new Date(row.collected_at).toISOString(),lastSuccessAt:new Date(row.collected_at).toISOString(),source:'opinet'};
+ for(const row of rows){const p={price:row.price,state,registeredAt:row.registered_at,collectedAt:new Date(row.collected_at).toISOString(),lastSuccessAt:new Date(row.collected_at).toISOString(),source:'opinet',officialDiff:Number.isFinite(row.official_diff)?row.official_diff:null,diffBasis:row.diff_basis||null,observationDay:row.observation_day||null,observationSlot:row.observation_slot||null,...(row.kind==='station'?{movement:row.movement||null}:{})};
   if(row.kind==='station'){if(!byUni.has(row.uni_id))byUni.set(row.uni_id,{});byUni.get(row.uni_id)[row.fuel]=p;}
   else if(row.kind==='daejeon')snapshot.averages.daejeon[row.fuel]=p;
   else if(row.kind==='district'){snapshot.averages.districts[row.region]??={};snapshot.averages.districts[row.region][row.fuel]=p;}

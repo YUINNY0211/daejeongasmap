@@ -1,0 +1,3 @@
+// Zero-based, shared bar scale. Missing prices stay missing; no derived fuel averages.
+export function comparisonRows(view,fuels){const valid=p=>p&&Number.isFinite(p.price)&&p.price>0?p:null,rows=fuels.map(([code,label])=>({code,label,city:valid(view.city?.[code]),national:valid(view.national?.[code])})),max=Math.max(0,...rows.flatMap(r=>[r.city?.price||0,r.national?.price||0]));return rows.map(r=>({...r,delta:r.city&&r.national?Math.round(r.city.price)-Math.round(r.national.price):null,cityWidth:r.city&&max?r.city.price/max*100:null,nationalWidth:r.national&&max?r.national.price/max*100:null}));}
+export const movementClass=delta=>delta===null||Math.abs(delta)<.5?'':delta>0?'is-up':'is-down';

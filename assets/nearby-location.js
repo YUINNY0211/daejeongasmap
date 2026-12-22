@@ -10,10 +10,10 @@ window.createCurrentLocation=function(bridge){
   if(android&&samsung)return '삼성 인터넷: 메뉴(≡) → 설정 → 사이트 및 다운로드 → 사이트 권한 → 위치에서 이 사이트를 허용하세요. 앱 권한도 차단된 경우 기기 설정 → 애플리케이션 → 삼성 인터넷 → 권한 → 위치 → 앱 사용 중에만 허용을 선택하세요.';
   if(android&&chrome&&!edge&&!opera)return '안드로이드 Chrome: ⋮ → 설정 → 사이트 설정 → 위치 → 차단된 daejeongasmap.kr → 허용. 앱 권한도 차단된 경우 기기 설정 → 앱 → Chrome → 권한 → 위치 → 앱 사용 중에만 허용을 선택하세요.';
   if(android&&app)return '안드로이드 '+app+': 기기 설정 → 앱 → '+app+' → 권한 → 위치 → 앱 사용 중에만 허용. 브라우저에서도 이 사이트의 위치 요청을 허용하세요.';
-  if(!ios&&!android&&edge)return 'PC Edge: 주소창 왼쪽 사이트 정보 아이콘 → 이 사이트에 대한 사용 권한 → 위치 → 허용';
+  if(!ios&&!android&&edge)return 'PC Edge: 주소창 오른쪽 [[edge-pin]] → 위치 ON\n또는 주소창 왼쪽 [[edge-lock]] 또는 [[edge-info]] → 위치 ON';
   if(!ios&&!android&&firefox)return 'PC Firefox: 주소창 왼쪽 권한 아이콘 → 위치 접근의 차단 권한을 삭제한 뒤, 다시 요청할 때 허용하세요.';
   if(!ios&&!android&&opera)return 'PC Opera: 설정 → 고급 → 개인정보 보호 및 보안 → 사이트 설정 → 위치에서 이 사이트의 차단 예외를 삭제한 뒤, 다시 요청할 때 허용하세요.';
-  if(!ios&&!android&&chrome&&!opera)return 'PC Chrome: 주소창 왼쪽 사이트 정보 보기 아이콘 → 사이트 설정 → 위치 → 허용';
+  if(!ios&&!android&&chrome&&!opera)return 'PC Chrome: 주소창 왼쪽 [[chrome-site]] → 위치 ON';
   if(!ios&&!android&&safari)return 'Mac Safari: Safari → 설정 → 웹사이트 → 위치 → daejeongasmap.kr → 허용';
   return '브라우저의 현재 사이트 설정에서 위치 권한을 허용하세요. 기기 설정에서도 사용 중인 브라우저의 위치 권한을 허용하세요.';
  }
@@ -47,10 +47,12 @@ window.createCurrentLocation=function(bridge){
  for(const overlay of[document.getElementById('modal'),document.getElementById('topMenu')])if(overlay)new MutationObserver(syncWaves).observe(overlay,{attributes:true,attributeFilter:['hidden','class']});
  document.addEventListener('visibilitychange',()=>{button.classList.toggle('gps-page-hidden',document.visibilityState==='hidden');syncWaves();});window.addEventListener('gasmap:station-picked',stopWaves);window.addEventListener('gasmap:calculator-open',stopWaves);window.addEventListener('pagehide',stopWaves);
  const card=document.createElement('aside');card.id='nearbyCard';card.hidden=true;card.setAttribute('aria-labelledby','nearbyTitle');
- card.innerHTML='<button type="button" class="nearby-handle" aria-label="주변 결과 접기" aria-expanded="true" aria-controls="nearbyBody"><i aria-hidden="true"></i></button><div class="nearby-heading"><h2 id="nearbyTitle">주변 최저가</h2><div class="nearby-conditions"><span id="nearbyRadius">직선 2km</span><div id="nearbySort" role="group" aria-label="주변 주유소 정렬"><button type="button" data-nearby-sort="price" aria-pressed="true">가격순</button><button type="button" data-nearby-sort="distance" aria-pressed="false">거리순</button></div></div></div><div class="nearby-body" id="nearbyBody"><ol id="nearbyRows" aria-label="내 주변 주유소"></ol><p id="nearbyEmpty" hidden>현재 조건에 맞는 후보가 없어요.</p><div class="nearby-actions"><button type="button" id="nearbyMore" aria-label="5곳까지 보기" aria-expanded="false" aria-controls="nearbyRows" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><button type="button" id="nearbyWiden" hidden>3km까지 보기</button></div></div>';
+ card.innerHTML='<button type="button" class="nearby-handle" aria-label="주변 결과 접기" aria-expanded="true" aria-controls="nearbyBody"><i aria-hidden="true"></i></button><div class="nearby-heading"><h2 id="nearbyTitle">주변 최저가</h2><div class="nearby-conditions"><span id="nearbyRadius">직선 3km</span><div id="nearbySort" role="group" aria-label="주변 주유소 정렬"><button type="button" data-nearby-sort="price" aria-pressed="true">가격순</button><button type="button" data-nearby-sort="distance" aria-pressed="false">거리순</button><button type="button" data-nearby-sort="economy" aria-pressed="false">실속순</button></div></div></div><div class="nearby-body" id="nearbyBody"><ol id="nearbyRows" aria-label="내 주변 주유소"></ol><p id="nearbyEmpty" hidden>현재 조건에 맞는 후보가 없어요.</p><div class="nearby-actions"><button type="button" id="nearbyMore" aria-label="5곳까지 보기" aria-expanded="false" aria-controls="nearbyRows" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><button type="button" id="nearbyWiden" hidden>3km까지 보기</button></div></div>';
  viewport.append(card);
  const list=card.querySelector('#nearbyRows'),sortButtons=card.querySelectorAll('[data-nearby-sort]'),handle=card.querySelector('.nearby-handle');
- let origin=null,marker=null,active=false,suspended=false,returnView=null,busy=false,requestVersion=0,radius=2000,sort='price',limit=3,collapsed=false,all=[],ranked=new Map(),signature='',nearbyFuel=null,toastTimer,layoutTimer,ready=false;
+ let initialNearbySettings=globalThis.GasPreferences?.read();window.addEventListener('gasmap:home-returned',()=>{initialNearbySettings=globalThis.GasPreferences?.read();});
+ let origin=null,marker=null,active=false,suspended=false,returnView=null,busy=false,requestVersion=0,radius=3000,sort='price',limit=3,collapsed=false,all=[],ranked=new Map(),signature='',nearbyFuel=null,toastTimer,layoutTimer,locationTimer,ready=false;
+ const economyControls=window.createNearbyEconomyControls(card,()=>{signature='';refresh(true);});
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const distanceText=m=>m<1000?Math.round(m)+'m':(m/1000).toFixed(1)+'km';
  function toast(text){const node=document.getElementById('feedbackToast');clearTimeout(toastTimer);node.style.whiteSpace='pre-line';node.textContent=text;node.hidden=false;toastTimer=setTimeout(()=>{if(node.textContent===text)node.hidden=true;},6000);}
@@ -62,7 +64,14 @@ window.createCurrentLocation=function(bridge){
   const settings=document.createElement('button');settings.type='button';settings.textContent='설정 방법';settings.setAttribute('aria-expanded','false');settings.setAttribute('aria-controls','locationPermissionSteps');
   const dismiss=document.createElement('button');dismiss.type='button';dismiss.textContent='닫기';dismiss.setAttribute('aria-label','위치 권한 안내 닫기');
   const steps=document.createElement('div');steps.id='locationPermissionSteps';steps.className='location-permission-steps';steps.hidden=true;
-  for(const text of [permissionGuide(),'허용한 뒤 ‘내 주변 최저가’를 다시 눌러주세요.']){const line=document.createElement('p');line.textContent=text;steps.append(line);}
+  const permissionSymbols={
+   'chrome-site':['사이트 정보 슬라이더 아이콘','<path d="M3 7h5m6 0h7M3 17h11m6 0h1"/><circle cx="11" cy="7" r="3"/><circle cx="17" cy="17" r="3"/>'],
+   'edge-pin':['위치 핀 아이콘','<path d="M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/>'],
+   'edge-lock':['자물쇠 아이콘','<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>'],
+   'edge-info':['사이트 정보 아이콘','<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/>']
+  };
+  for(const text of [permissionGuide(),"허용한 뒤 '내 주변 최저가'를 다시 눌러주세요."]){const line=document.createElement('p');line.style.whiteSpace='pre-line';for(const part of text.split(/(\[\[(?:chrome-site|edge-pin|edge-lock|edge-info)\]\])/)){const symbol=permissionSymbols[part.slice(2,-2)];if(symbol&&part.startsWith('[[')){const icon=document.createElement('span');icon.innerHTML='<svg role="img" aria-label="'+symbol[0]+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:19px;height:19px;vertical-align:middle">'+symbol[1]+'</svg>';line.append(icon);}else line.append(document.createTextNode(part));}steps.append(line);}
+
   settings.onclick=()=>{clearTimeout(toastTimer);content.dataset.reading='true';steps.hidden=!steps.hidden;settings.setAttribute('aria-expanded',String(!steps.hidden));};
   dismiss.onclick=()=>{clearTimeout(toastTimer);if(node.firstElementChild===content)node.hidden=true;};
   actions.append(settings,dismiss);content.append(message,actions,steps);node.replaceChildren(content);node.hidden=false;
@@ -72,36 +81,43 @@ window.createCurrentLocation=function(bridge){
  function fold(value){collapsed=Boolean(value);card.classList.toggle('is-collapsed',collapsed);handle.setAttribute('aria-expanded',String(!collapsed));handle.setAttribute('aria-label',collapsed?'주변 결과 펼치기':'주변 결과 접기');syncFoldHeader();scheduleLayout();}
  function render(resetScroll=false){
   const scroll=resetScroll?0:list.scrollTop,cashback=document.getElementById('cashbackOnly').checked;
-  card.querySelector('#nearbyTitle').classList.toggle('is-price-title',sort==='price');card.querySelector('#nearbyTitle').textContent=sort==='price'?'주변 최저가':'가까운 주유소';card.querySelector('#nearbyRadius').textContent='직선 '+radius/1000+'km';sortButtons.forEach(n=>n.setAttribute('aria-pressed',String(n.dataset.nearbySort===sort)));
-  const shown=all.slice(0,limit);
+  card.querySelector('#nearbyTitle').classList.toggle('is-price-title',sort==='price');card.querySelector('#nearbyTitle').textContent=sort==='distance'?'가까운 주유소':'주변 최저가';card.querySelector('#nearbyRadius').textContent='직선 '+radius/1000+'km';sortButtons.forEach(n=>n.setAttribute('aria-pressed',String(n.dataset.nearbySort===sort)));
+  economyControls.show(sort==='economy');card.querySelector('#nearbyEmpty').textContent=sort==='economy'?'같은 기준일의 정상 유가와 대전 평균을 확인 중이에요.':'현재 조건에 맞는 후보가 없어요.';
+ const shown=all.slice(0,limit);
   window.GasNearbyListLayout.render({container:list,resultCount:shown.length,afterResult:window.GasNearbyConfig.insertAfterResult,createResult(index,order){
-   const x=shown[index],i=order-1,node=document.createElement('li');node.innerHTML='<button type="button" class="nearby-row" data-nearby-station="'+x.station.id+'"><span class="nearby-list-number">'+order+'</span><span class="nearby-name"><strong>'+esc(window.GasMapFuel.name(x.station))+'</strong>'+(cashback?'':'<small>'+ (x.station.cashback===true?'캐시백 가능':'캐시백 미확인')+'</small>')+'</span><span class="nearby-distance">'+distanceText(x.distance)+'</span><span class="nearby-price">'+Math.round(x.quote.price).toLocaleString('ko-KR')+'원</span></button>';return node;
+   const x=shown[index],i=order-1,node=document.createElement('li');node.innerHTML='<button type="button" class="nearby-row" data-nearby-station="'+x.station.id+'"><span class="nearby-list-number">'+order+'</span><span class="nearby-name"><strong>'+esc(window.GasMapFuel.name(x.station))+'</strong>'+(sort==='economy'?'<small class="nearby-saving">'+Math.round(x.saving).toLocaleString('ko-KR')+'원 절약</small>':'')+'<small class="nearby-cashback">'+(window.GasMap.getWashOnly()?'주유 ':'')+(x.station.cashback===true?'캐시백 가능':'캐시백 미확인')+'</small>'+'</span><span class="nearby-distance">'+distanceText(x.distance)+'</span><span class="nearby-price">'+Math.round(x.quote.price).toLocaleString('ko-KR')+'원</span></button>';return node;
   }});
   list.scrollTop=scroll;card.querySelector('#nearbyEmpty').hidden=all.length!==0;const more=card.querySelector('#nearbyMore');more.hidden=all.length<=3;more.setAttribute('aria-label',limit===5?'3곳만 보기':'5곳까지 보기');more.setAttribute('aria-expanded',String(limit===5));card.querySelector('#nearbyWiden').hidden=radius!==2000||all.length>=3;syncVisibility();fold(collapsed);
  }
  function refresh(resetScroll=false){
+  try{return refreshResults(resetScroll);}catch{stop();toast('주변 주유소를 검색하지 못했어요. 잠시 후 다시 시도해 주세요.');}
+ }
+ function refreshResults(resetScroll=false){
   if(!active||!origin)return;
   const fuel=window.GasMapFuel,listFuel=fuel.filterFuel??'B027';
-  // A real map-fuel change starts a fresh 2km search at the retained origin.
-  if(nearbyFuel!==listFuel){nearbyFuel=listFuel;radius=2000;}
-  const rows=window.GasNearbyRules.candidates(bridge.filtered(),origin,id=>fuel.price(id,listFuel),{radius,sort});
-  const key=JSON.stringify([listFuel,radius,sort,limit,document.getElementById('cashbackOnly').checked,rows.map(x=>[x.station.id,x.quote.price,x.distance])]);
+  // A real map-fuel change starts a fresh 3km search at the retained origin.
+  if(nearbyFuel!==listFuel){nearbyFuel=listFuel;radius=3000;}
+  const candidates=window.GasNearbyRules.candidates(bridge.filtered(),origin,id=>fuel.price(id,listFuel),{radius,sort:sort==='economy'?'price':sort}),values=economyControls.values(),rows=sort==='economy'?window.GasNearbyRules.economy(candidates,fuel.snapshot?.averages?.daejeon?.[listFuel],values):candidates;
+  if(!rows.length){stop();toast('선택한 조건에 맞는 주변 주유소가 없어요.');return;}
+  const key=JSON.stringify([listFuel,radius,sort,values.amount,values.efficiency,limit,document.getElementById('cashbackOnly').checked,window.GasMap.getWashOnly(),rows.map(x=>[x.station.id,x.quote.price,x.distance,x.station.cashback])]);
   if(key===signature){syncVisibility();scheduleLayout();return;}
   signature=key;all=rows;ranked=new Map(rows.slice(0,limit).map((x,i)=>[x.station.id,i+1]));render(resetScroll);bridge.redraw();
  }
  function stop(){
-  const hadMode=active||busy;++requestVersion;active=false;suspended=false;returnView=null;busy=false;origin=null;all=[];ranked.clear();signature='';nearbyFuel=null;radius=2000;sort='price';limit=3;collapsed=false;
-  if(marker){marker.setMap(null);marker=null;}card.hidden=true;list.replaceChildren();document.body.classList.remove('nearby-active');button.classList.remove('nearby-suspended');button.disabled=false;button.removeAttribute('aria-busy');button.setAttribute('aria-pressed','false');button.setAttribute('aria-label','내 주변 최저가');label.textContent='내 주변 최저가';
-  clearTimeout(layoutTimer);if(hadMode)bridge.redraw();
+  clearTimeout(locationTimer);locationTimer=null;
+  economyControls.reset();
+  const hadMode=active||busy;++requestVersion;active=false;suspended=false;returnView=null;busy=false;origin=null;all=[];ranked.clear();signature='';nearbyFuel=null;radius=3000;sort='price';limit=3;collapsed=false;
+  if(marker){marker.setMap(null);marker=null;}card.hidden=true;list.replaceChildren();document.body.classList.remove('nearby-active');button.classList.remove('nearby-suspended');document.body.classList.remove('nearby-map-session');stopWaves();stopClickFeedback();button.disabled=false;button.removeAttribute('aria-busy');button.setAttribute('aria-pressed','false');button.setAttribute('aria-label','내 주변 최저가');label.textContent='내 주변 최저가';
+  clearTimeout(layoutTimer);if(hadMode){try{bridge.redraw();}catch{console.warn('nearby_pin_restore_failed');}}
  }
- function failure(ticket,error){if(ticket!==requestVersion)return;busy=false;++requestVersion;button.disabled=false;button.removeAttribute('aria-busy');if(error?.code===1){permissionToast();return;}toast(error?.code===3?'위치 확인 시간이 초과됐어요. 잠시 후 다시 눌러 주세요.':'현재 위치를 확인하지 못했어요. 기기의 위치 설정을 확인해 주세요.');}
+ function failure(ticket,error){if(ticket!==requestVersion)return;stop();if(error?.code===1){permissionToast();return;}toast(error?.code===3?'위치 확인 시간이 초과됐어요. 잠시 후 다시 눌러 주세요.':'현재 위치를 확인하지 못했어요. 기기의 위치 설정을 확인해 주세요.');}
  function success(ticket,position){
-  if(ticket!==requestVersion)return;
+  if(ticket!==requestVersion)return;clearTimeout(locationTimer);locationTimer=null;
   const lat=position?.coords?.latitude,lng=position?.coords?.longitude;if(!Number.isFinite(lat)||!Number.isFinite(lng)||Math.abs(lat)>90||Math.abs(lng)>180){failure(ticket,{code:2});return;}
   const map=bridge.getMap();if(!map){failure(ticket,{code:2});return;}
   try{
    window.GasTop5?.stop();if(window.GasCalculatorPick?.active)window.GasCalculatorPick.cancel();window.GasMap?.close({keepView:true});
-   origin={lat,lng};active=true;busy=false;++requestVersion;radius=2000;sort='price';limit=3;collapsed=false;signature='';button.disabled=false;button.removeAttribute('aria-busy');button.setAttribute('aria-pressed','true');button.setAttribute('aria-label','내 주변 끄기');label.textContent='내 주변 끄기 ×';document.body.classList.add('nearby-active','nearby-map-session');
+   origin={lat,lng};active=true;busy=false;++requestVersion;radius=3000;sort=initialNearbySettings?.sort||'price';economyControls.reset(initialNearbySettings);initialNearbySettings=null;limit=3;collapsed=false;signature='';button.disabled=false;button.removeAttribute('aria-busy');button.setAttribute('aria-pressed','true');button.setAttribute('aria-label','내 주변 끄기');label.textContent='내 주변 끄기 ×';document.body.classList.add('nearby-active','nearby-map-session');
    bridge.enter();bridge.beforeLocate();const point=new naver.maps.LatLng(lat,lng);marker=new naver.maps.Marker({map,position:point,clickable:false,zIndex:200,icon:{content:'<span class="gps-current-dot" role="img" aria-label="현재 위치"></span>',anchor:new naver.maps.Point(9,9)}});
    // Preserve the prior location button's initial zoom. Subsequent list/filter
    // updates never call a camera or location API.
@@ -112,9 +128,9 @@ window.createCurrentLocation=function(bridge){
   button.classList.remove('gps-emphasis');stopWaves();if(active){stop();window.dispatchEvent(new Event('resize'));return;}if(busy||document.visibilityState==='hidden')return;
   if(!bridge.getMap()){toast('지도 연결을 확인한 뒤 다시 눌러 주세요.');return;}
   if(!window.isSecureContext||!navigator.geolocation?.getCurrentPosition){toast('이 브라우저에서는 현재 위치를 확인할 수 없어요.');return;}
-  const ticket=++requestVersion;busy=true;bridge.enter();button.disabled=true;button.setAttribute('aria-busy','true');window.GasMetrics?.record('nearby_request');
-  startClickFeedback();
-  try{navigator.geolocation.getCurrentPosition(p=>success(ticket,p),e=>failure(ticket,e),{enableHighAccuracy:true,timeout:12000,maximumAge:0});}catch{failure(ticket,{code:2});}
+  const ticket=++requestVersion;busy=true;button.disabled=true;button.setAttribute('aria-busy','true');
+  // Include map-entry/SDK work in the same failure path as native geolocation.
+  try{bridge.enter();window.GasMetrics?.record('nearby_request');startClickFeedback();locationTimer=setTimeout(()=>failure(ticket,{code:3}),15000);navigator.geolocation.getCurrentPosition(p=>success(ticket,p),e=>failure(ticket,e),{enableHighAccuracy:true,timeout:12000,maximumAge:0});}catch{failure(ticket,{code:2});}
  });
  // Only the handle owns this gesture. Keep its existing click toggle below.
  let handleDrag=null,handleClickUntil=0;
@@ -134,7 +150,7 @@ window.createCurrentLocation=function(bridge){
  foldHeader.addEventListener('click',e=>{if(e.target.closest('#nearbySort,button,a,input,select'))return;if(mobileUI.matches&&Date.now()<headerClickUntil){e.preventDefault();e.stopPropagation();return;}fold(!collapsed);});
  foldHeader.addEventListener('keydown',e=>{if(!mobileUI.matches&&e.target===foldHeader&&(e.key==='Enter'||e.key===' ')){e.preventDefault();fold(!collapsed);}});
  mobileUI.addEventListener('change',syncFoldHeader);syncFoldHeader();
- handle.onclick=()=>fold(!collapsed);sortButtons.forEach(n=>n.onclick=()=>{sort=n.dataset.nearbySort;refresh(true);});
+ handle.onclick=()=>fold(!collapsed);sortButtons.forEach(n=>n.onclick=()=>{economyControls.close();sort=n.dataset.nearbySort;refresh(true);});
  card.querySelector('#nearbyMore').onclick=()=>{limit=limit===3?5:3;refresh();};card.querySelector('#nearbyWiden').onclick=()=>{radius=3000;refresh(true);};
  list.addEventListener('click',e=>{const row=e.target.closest('[data-nearby-station]');if(!row)return;const item=all.find(x=>x.station.id===Number(row.dataset.nearbyStation));if(item){rememberView();bridge.select(item.station); }});
  // Only an unmoved, single-pointer background tap folds the card. SDK markers,
@@ -181,7 +197,7 @@ window.createCurrentLocation=function(bridge){
   handleCalculatorBack(){if(!active||!suspended)return false;window.GasCalculatorPick?.cancel();resume();return true;},
   decorate(s,base){const rank=ranked.get(s.id);if(!active||suspended||!rank)return base;return base.replace('class="pin ','data-nearby-id="'+s.id+'" data-nearby-order="'+rank+'" class="pin nearby-ranked ').replace(/(<div\b[^>]*>)/,'$1<span class="nearby-pin-number">'+rank+'</span>');},
   zIndex(s,chosen,priced){if(!active||suspended)return undefined;return chosen?1000:ranked.has(s.id)?900-ranked.get(s.id):priced?10:1;},
-  snapshot(){return{active,suspended,busy,hasLocation:origin!==null,radius,sort,limit,collapsed,candidateCount:all.length,rows:all.slice(0,limit).map((x,i)=>({id:x.station.id,order:i+1,price:x.quote.price,distance:Math.round(x.distance)}))};},
+  snapshot(){return{active,suspended,busy,hasLocation:origin!==null,radius,sort,...economyControls.values(),limit,collapsed,comparisonDay:all[0]?.comparisonDay||null,candidateCount:all.length,rows:all.slice(0,limit).map((x,i)=>({id:x.station.id,order:i+1,price:x.quote.price,distance:Math.round(x.distance),saving:sort==='economy'?Math.round(x.saving):null}))};},
   ready(){ready=true;syncButtonMode();button.setAttribute('aria-pressed','false');const map=bridge.getMap();if(map)naver.maps.Event.addListener(map,'dragstart',()=>{if(mobileUI.matches)cancelBlankTouch();lastTap=null;for(const p of pointers.values())p.moved=true;});}
  };
  const districtHost=document.getElementById('districts');

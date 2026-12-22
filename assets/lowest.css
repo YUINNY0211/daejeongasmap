@@ -1,0 +1,172 @@
+/* Only the requested shortcut/TOP5/lowest surfaces. Existing map styles stay intact. */
+#site-guide{padding:14px 12px}
+#site-guide .guide-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+#site-guide .guide-link{display:flex;flex-direction:column;justify-content:center;gap:7px;min-width:0;min-height:82px;padding:7px 1px;border:0;border-radius:10px;background:white;text-decoration:none;text-align:center;font-size:12px;font-weight:500;color:#45504b;line-height:1.4}
+#site-guide .home-menu-icon{width:46px;height:46px;border-radius:15px}
+#site-guide .home-menu-icon svg{width:24px;height:24px}
+#site-guide .guide-link:nth-child(n+5){border-radius:0;min-height:60px;padding-top:14px;margin-top:7px;border-top:1px solid #edf0ed;gap:5px}
+#site-guide .guide-link:nth-child(n+5) .home-menu-icon{width:22px;height:22px;background:transparent;color:#737c77;border-radius:0}
+#site-guide .guide-link:nth-child(n+5) svg{width:19px;height:19px}
+#site-guide .home-menu-label{white-space:nowrap;overflow-wrap:normal;font-size:inherit}
+.shortcut-lowest{background:#fbf1d9;color:#b48a29}.shortcut-trends{background:#e6f4ed;color:#15945b}.shortcut-cashback{background:#e9f2fc;color:#478bca}.shortcut-calc{background:#fff1e4;color:#d68a41}
+body.map-fullscreen #site-guide{display:none}
+#top5 .top5-districts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;gap:7px}
+#top5 .top5-districts button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0;min-height:63px;font-weight:400;padding:7px 3px}
+#top5 .top5-districts strong{font-size:20px;line-height:1.2;color:#15945b;font-variant-numeric:tabular-nums}
+#top5 .top5-districts span{font-size:12px}
+#top5 .top5-districts button[aria-pressed=true] span{font-weight:750}
+.top5-trophy{display:inline-block;vertical-align:-2px;width:17px;height:17px;margin-right:6px;color:#b38b31;flex:none}
+.top5-trophy svg{display:block;width:100%;height:100%}
+#top5 .top5-number[data-rank="1"]{background:#f8edcf;color:#987224}
+#top5 .top5-tie-heading{background:transparent;padding-left:0}
+#top5 .top5-tie-heading strong{color:#987224}
+#top5 .top5-list .top5-tied-station{padding-inline:0}
+#top5 .top5-fuels,#lowestFilters .top5-fuels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));overflow:visible;gap:4px}
+:is(#top5,#lowestFilters) .top5-fuels button{min-width:0;padding-inline:2px;font-size:12px;font-weight:400}
+:is(#top5,#lowestFilters) .top5-fuels [aria-pressed=true]{color:var(--fuel-color);border-color:var(--fuel-color);background:color-mix(in srgb,var(--fuel-color) 7%,white);font-weight:750}
+:is(#top5,#lowestFilters) [data-top5-status]:active{filter:brightness(.96)}
+#top5ShowMap{width:fit-content;max-width:100%;min-height:36px;padding:8px 20px;margin-inline:auto}
+@container top5 (min-width:740px){#top5 .top5-districts{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:359px){#site-guide .guide-link{font-size:10px;gap:6px}#site-guide .home-menu-icon{width:39px;height:39px}#top5 .top5-fuels button,#lowestFilters .top5-fuels button{font-size:10px}#top5 .top5-districts strong{font-size:18px}#top5 .top5-districts span{font-size:11px}}
+/* Standalone lowest page. */
+.lowest-page{margin:0;background:#f8fbf9;color:#263b30;font-family:system-ui,-apple-system,'Malgun Gothic',sans-serif;font-size:14px;line-height:1.5;padding-bottom:24px}
+.lowest-page *{box-sizing:border-box}.lowest-page [hidden]{display:none!important}
+.lowest-wrap{width:min(calc(100% - 28px),980px);margin:auto}
+.lowest-brand{display:flex;align-items:center;gap:8px;width:fit-content;margin:16px 0 12px;color:#285a41;text-decoration:none;font-size:15px;font-weight:750}
+.lowest-brand svg{width:24px;height:24px}
+.lowest-hero{position:relative;overflow:hidden;border-radius:16px;background:#edf6f0;padding:21px 20px 19px;isolation:isolate;min-height:200px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center}
+.lowest-city-art{position:absolute;inset:0 0 70px;overflow:hidden;z-index:-1;opacity:.8}
+.lowest-city-art img{position:absolute;height:100%;width:500%;max-width:none;right:0;top:0}
+.lowest-city-art::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#edf6f0,transparent 25%,transparent 80%,#edf6f040),linear-gradient(0deg,#edf6f0,transparent 55%)}
+.lowest-hero h1{margin:0;font-size:clamp(22px,4vw,28px);line-height:1.4;color:#265a41}
+.lowest-hero p{margin:6px 0 0;font-size:12px;color:#638371}
+.lowest-section-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:18px 0 10px}
+.lowest-section-heading h2,.lowest-panel h2{font-size:15px;margin:0;font-weight:750;line-height:1.5}
+.lowest-heading-tools{display:flex;align-items:center;gap:6px;min-width:0}
+.lowest-page .fuel-update-badge{font-size:10px;background:#edf6f0;padding:4px 7px;border-radius:20px;white-space:nowrap;color:#48715b}
+.lowest-page .fuel-update-badge:before{content:'●';color:#15945b;margin-right:4px;font-size:8px}
+.lowest-page .fuel-update-badge.is-delayed{color:#8a692a;background:#faf3e4}
+.lowest-page .fuel-update-badge.is-delayed:before{color:#af8739}
+.lowest-page #lowestPlay{width:36px;height:36px}
+.lowest-roll{border:1px solid var(--fuel-color,#15945b);border-radius:16px;background:#fff;padding:17px;overflow:hidden;text-align:center;min-height:373px}
+.lowest-roll h3{margin:0 0 5px;font-size:15px;color:var(--fuel-color)}
+.lowest-roll-price{font-size:34px;font-weight:800;line-height:1.4;color:var(--fuel-color);font-variant-numeric:tabular-nums}
+.lowest-roll-price small{font-size:16px;font-weight:650}
+.lowest-muted{font-size:12px;color:#7d8780}.lowest-diff{font-size:12px}.lowest-diff.lower{color:#3d82c5}.lowest-diff.higher{color:#d95861}.lowest-diff.equal{color:#7c8780}
+.lowest-benefits{display:flex;justify-content:center;align-items:center;margin:18px 0;padding:18px 0;border-top:1px solid #edf0ed;border-bottom:1px solid #edf0ed;gap:12px;min-height:117px}
+.lowest-benefits>div{flex:1;min-width:0}.lowest-benefits.has-cashback>div+div{border-left:1px solid #e5ece7;padding-left:12px}
+.lowest-benefits p{margin:3px 0;font-size:12px;color:#818b84}.lowest-benefits strong{font-size:24px;line-height:1.5;color:#3d82c5;white-space:nowrap}.lowest-benefits .lowest-effective{color:#15945b}.lowest-benefits small{display:block;font-size:11px;color:#62806e}.lowest-benefits .extra-litres{color:#3d82c5}
+.lowest-station-list{list-style:none;padding:0;margin:0;text-align:left}.lowest-station-list li{margin:0;border-bottom:1px solid #f0f3f0}.lowest-station-list li:last-child{border:0}
+.lowest-station-link{display:grid;grid-template-columns:6px minmax(0,1fr) auto 14px;align-items:center;gap:6px;color:#3b4940;text-decoration:none;min-height:35px;padding:7px 0;font-size:12px;line-height:1.4}
+.lowest-station-link .station-name{overflow-wrap:anywhere;min-width:0}.lowest-station-link .station-dong{color:#8b938e;font-size:11px;white-space:nowrap}.lowest-station-link svg{width:13px;height:15px;color:#7b8e80}
+.lowest-status-dot{width:5px;height:5px;background:#15945b;border-radius:50%}.lowest-status-dot.unknown{background:#d95861}
+.lowest-ties{font-size:11px;color:#8b938e;margin:4px 0 6px}.lowest-more summary{width:fit-content;margin:5px auto 0;color:#547561;font-size:11px;cursor:pointer}.lowest-more{margin:0}.lowest-roll .lowest-stations{min-height:116px}
+.lowest-roll-tabs{display:flex;justify-content:center;gap:0;margin:5px 0 8px}.lowest-roll-tabs button{display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer}.lowest-roll-tabs button:before{content:'';width:7px;height:7px;border-radius:50%;background:#cfd8d2}.lowest-roll-tabs button[aria-pressed=true]:before{background:#15945b}
+#lowestFilters{background:white;border:1px solid #e2e9e3;border-radius:15px;padding:12px;margin:16px 0;--control-primary:#176b45;--control-selected:#eaf4ed;--control-border:#d7dfd9}
+#lowestFilters>*{margin:0}#lowestFilters .top5-status{margin-bottom:10px}#lowestFilters .top5-tabs button{min-width:0}
+.lowest-panel{border:1px solid #e2e9e3;background:white;border-radius:16px;padding:17px;margin:16px 0}
+.lowest-panel>p{font-size:12px;color:#818b84;margin:10px 0 14px}
+.lowest-bars{display:grid;gap:12px}.lowest-bar-label{display:flex;justify-content:space-between;gap:10px;margin-bottom:5px;font-size:12px;color:#53645a}.lowest-bar-label b{color:var(--bar-color);font-weight:650}.lowest-bar-track{height:10px;border-radius:8px;overflow:hidden;background:#f3f5f3}.lowest-bar-track span{display:block;height:100%;width:var(--bar-width);border-radius:8px;background:var(--bar-color)}
+.lowest-spread{text-align:center;font-size:12px;padding:18px 0 0;border-top:1px solid #edf0ed;margin:20px 0 0!important;color:#43554a!important}.lowest-spread strong{font-size:26px;color:#df5960;margin-left:6px}
+.lowest-district-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.lowest-district-card{border:1px solid #d9e4dc;border-radius:13px;overflow:hidden;min-width:0;background:#fff}
+.lowest-district-card header{background:#eaf4ee;padding:12px 9px;text-align:center}.lowest-district-card:first-child{border-color:#dcc383}.lowest-district-card:first-child header{background:#fbf1d9}.lowest-district-card h3{font-size:14px;color:#327457;text-align:left;margin:0 0 5px}.lowest-district-card:first-child h3{color:#99712a}.lowest-district-price{color:#15945b;font-size:29px;font-weight:800;line-height:1.5;font-variant-numeric:tabular-nums}
+.lowest-district-card .lowest-stations{padding:5px 9px 8px}.lowest-district-card .lowest-station-link{font-size:11px;grid-template-columns:5px minmax(0,1fr) auto 12px;gap:4px;min-height:36px}.lowest-district-card .station-dong{font-size:10px}.lowest-district-card .lowest-diff{font-size:11px}
+.lowest-notes{font-size:11px;color:#7a897f;line-height:1.7;margin:14px 0}.lowest-notes p{margin:5px 0}.lowest-notes a{color:#52725d}
+.lowest-page :is(button,a,summary):focus-visible,#site-guide :is(button,a):focus-visible{outline:2px solid #d5a74b;outline-offset:3px}
+@media(min-width:900px){.lowest-hero{min-height:230px}.lowest-roll{padding:20px 32px}.lowest-district-grid{gap:14px}.lowest-district-card header{padding:14px 17px}.lowest-district-card .lowest-stations{padding-inline:17px}.lowest-district-card .lowest-station-link{font-size:13px}.lowest-district-card .station-dong{font-size:12px}}
+@media(max-width:359px){.lowest-wrap{width:calc(100% - 20px)}.lowest-roll{padding:13px 10px}.lowest-section-heading h2{font-size:13px}.lowest-heading-tools{gap:3px}.lowest-page .fuel-update-badge{padding:3px 5px;font-size:9px}.lowest-benefits strong{font-size:19px}.lowest-benefits p{font-size:10px}.lowest-benefits small{font-size:10px}.lowest-panel{padding:12px}.lowest-district-grid{gap:7px}.lowest-district-price{font-size:23px}.lowest-district-card header{padding:10px 7px}.lowest-district-card h3{font-size:12px}.lowest-district-card .lowest-stations{padding-inline:6px}.lowest-district-card .lowest-station-link{grid-template-columns:5px minmax(0,1fr) 12px}.lowest-district-card .station-dong{grid-column:2;grid-row:2}.lowest-district-card .lowest-station-link svg{grid-column:3;grid-row:1/3}.lowest-district-card .lowest-diff{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.lowest-page *{scroll-behavior:auto!important}}
+
+/* Selected district uses its available row width; other cards keep their existing grid. */
+.lowest-district-grid.is-single{grid-template-columns:minmax(0,1fr)}
+.lowest-district-grid.is-single .lowest-station-link{grid-template-columns:6px minmax(0,1fr) auto 14px;gap:8px}
+.lowest-district-grid.is-single .station-dong{grid-column:auto;grid-row:auto}
+.lowest-district-grid.is-single .lowest-station-link svg{grid-column:auto;grid-row:auto}
+
+/* Fuel identity stays on borders and tabs; actual prices share one quiet color. */
+.lowest-district-card,.lowest-district-card:first-child{border-color:var(--selected-fuel-color,#15945b)}.lowest-roll-price,.lowest-district-price,.lowest-bar-label b{color:#303936}.lowest-benefits strong{color:#303936}
+
+/* Stage 02: one A comparison table, shared between average and minimum views. */
+#top5 .top5-districts button{min-height:36px;padding:7px 3px;gap:0;flex-direction:row}
+#top5 .top5-list .top5-price-unit{font-size:11px;font-weight:600;margin-left:1px}
+#top5 .top5-list :is(.top5-number,.top5-tie-heading strong)[data-rank="1"]{background:#f3e0ae;color:#8d691f;border-radius:5px}
+#top5 .top5-list :is(.top5-number,.top5-tie-heading strong)[data-rank="2"]{background:#dfe5eb;color:#5c6d7b;border-radius:5px}
+#districtFuelAverages h2{font-size:16px;margin:0 0 14px;font-weight:750}
+.regional-fuels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:12px 0 16px;overflow:visible}
+.regional-fuels button{min-width:0;min-height:36px;padding:5px 2px;border:1px solid var(--fuel-color);border-radius:10px;background:color-mix(in srgb,var(--fuel-color) 5%,white);color:color-mix(in srgb,var(--fuel-color) 78%,#58665d);font:inherit;font-size:12px;line-height:1.4;cursor:pointer}
+.regional-fuels button[aria-pressed=true]{background:color-mix(in srgb,var(--fuel-color) 11%,white);color:var(--fuel-color);font-weight:750;border-color:var(--fuel-color)}
+.regional-price-table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:16px;color:#303936;font-variant-numeric:tabular-nums}
+.regional-price-table th,.regional-price-table td{padding:12px 2px;border-bottom:1px solid #e5e8e6;text-align:center;vertical-align:middle}
+.regional-price-table thead th{font-size:13px;font-weight:650;word-break:keep-all;line-height:1.6}
+.regional-price-table th:first-child{width:22%;text-align:left}
+.regional-price-table thead th:nth-child(2){width:26%}.regional-price-table thead th:nth-child(3){width:28%}.regional-price-table thead th:last-child{width:24%;text-align:right}
+.regional-price-table tbody th{font-size:14px;font-weight:400;word-break:keep-all}.regional-price-table tbody tr:first-child th{font-weight:750}
+.regional-price-table .confirmed{color:#31866f}.regional-price-table .unconfirmed{color:#DC5555}
+.regional-price-table tbody tr:last-child :is(th,td){border-bottom:0}
+.regional-price-table .regional-price{display:inline-block;padding:5px 6px;font-weight:650;white-space:nowrap;border-radius:8px;line-height:1.4}
+.regional-price-table .is-cheaper{background:#e6f2eb;color:#31866f}
+.regional-price-table small{font-size:.72em;font-weight:600;margin-left:1px}
+.regional-price-table .regional-gap{text-align:right;font-weight:650;white-space:nowrap}.regional-price-table .is-zero{color:#9aa39e}
+.regional-caption{font-size:11px!important;line-height:1.7;color:#7c8580!important;margin:12px 0 0!important}
+.regional-source{font-size:10px;line-height:1.7;color:#7c8580;margin:5px 0 0}.regional-source a{color:inherit}
+#lowestFilters .regional-fuels{margin:12px 0 8px}
+#lowestDistrictPanel .top5-status{margin:14px 0 8px}
+#lowestDistrictPanel [data-top5-status="unknown"] i{background:#DC5555!important}
+#lowestDistrictPanel [data-top5-status="yes"] i{background:#18754b!important}
+#lowestRoll .lowest-price-unit{font-size:12px;font-weight:600;margin-left:1px}
+#lowestRoll .lowest-effective{color:#15945b!important}
+#lowestRoll .station-name{font-weight:750}
+.lowest-district-grid .lowest-station-link{grid-template-columns:5px minmax(0,1fr) 12px;row-gap:2px}
+.lowest-district-grid .station-name{font-weight:650}
+.lowest-district-grid .station-dong{grid-column:2;grid-row:2;white-space:normal}
+.lowest-district-grid .lowest-station-link svg{grid-column:3;grid-row:1/3}
+.lowest-district-grid .lowest-status-dot{grid-row:1/3}
+.lowest-district-grid .lowest-status-dot.unknown{background:#DC5555}
+@media(max-width:359px){.regional-price-table{font-size:13px}.regional-price-table tbody th{font-size:12px}.regional-price-table thead th{font-size:11px}.regional-price-table .regional-price{padding:5px 3px}.regional-fuels button{font-size:11px}}
+
+/* C review: dual eligibility prices, retained savings, and shared comparison headings. */
+.regional-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:12px}
+.regional-heading h2,#districtFuelAverages .regional-heading h2{margin:0}
+.regional-basis{flex:none;font-size:12px;font-weight:750;color:#4b6257;white-space:nowrap}
+#lowestRoll .lowest-roll-price{font-size:38px;line-height:1.3}
+#lowestRoll .lowest-roll-price small,#lowestRoll .lowest-group-price small{font-size:12px;font-weight:650;margin-left:1px}
+.lowest-average-line{font-size:11px;color:#7d8780;margin:5px 0 12px}
+.lowest-state-prices{display:grid;grid-template-columns:1fr 1fr;padding:12px 0 8px;border-top:1px solid #edf0ed;border-bottom:1px solid #edf0ed}
+.lowest-state-prices>div{min-width:0;padding:0 5px}.lowest-state-prices>div+div{border-left:1px solid #edf0ed}
+.lowest-state-prices p{margin:0 0 4px;font-size:12px;color:#31866f}
+.lowest-state-prices [data-roll-status="unknown"] p{color:#DC5555}
+.lowest-group-price{display:block;font-size:30px;line-height:1.4;font-weight:800;color:#303936;white-space:nowrap}
+#lowestRoll .lowest-state-effective{min-height:22px;line-height:22px;font-size:13px;color:#15945b;white-space:nowrap}
+.lowest-price-gap{display:flex;align-items:center;justify-content:center;gap:3px;min-height:48px;box-sizing:border-box;padding:8px 0;border-bottom:1px solid #edf0ed;color:#303936;line-height:1.4}
+.lowest-price-gap strong{font-size:21px;font-weight:800}.lowest-price-gap small{font-size:12px;font-weight:600}
+.lowest-price-gap.is-muted{color:#7d8780;font-size:13px;font-weight:600}
+#lowestRoll .lowest-status-stations{padding:8px 0;border-bottom:1px solid #edf0ed}
+#lowestRoll .lowest-status-stations:last-child{border-bottom:0;padding-bottom:0}
+#lowestRoll .lowest-status-stations .lowest-stations{min-height:0}
+#lowestRoll .station-name{font-weight:750}#lowestRoll .lowest-status-dot.unknown{background:#DC5555}
+#lowestDistrictCondition{font-size:13px;font-weight:700;line-height:1.7;color:#43594e;margin:10px 0 14px}
+@media(max-width:359px){#districtFuelAverages .regional-heading h2{font-size:14px}.regional-basis{font-size:11px}#lowestRoll .lowest-roll-price{font-size:34px}.lowest-group-price{font-size:27px}.lowest-state-prices p{font-size:11px}#lowestRoll .lowest-state-effective{font-size:12px}#lowestDistrictCondition{font-size:12px}}
+
+/* Keep desktop's existing six-column layout; compact rows only where labels fit unchanged. */
+@container top5 (min-width:304px) and (max-width:739.98px){
+ #top5 .top5-districts{grid-template-columns:minmax(60px,1.3fr) repeat(5,minmax(44px,1fr));gap:4px}
+ #top5 .top5-districts span{white-space:nowrap}
+}
+
+/* Final C palette: sales-price comparison only; policy and status colors stay intact. */
+#lowestRoll .lowest-group-price{width:fit-content;margin:auto;padding:2px 8px;border-radius:8px}
+#lowestRoll .lowest-group-price.lower-sale{background:#e9f3fa;color:#397FB8}
+.lowest-price-gap{border-bottom:1px solid #edf0ed}
+.lowest-price-gap strong,.lowest-price-gap small{position:relative;background:#e9f3fa;color:#397FB8}
+.lowest-price-gap strong{border-radius:999px 0 0 999px;padding:5px 0 5px 15px;margin-right:-3px}.lowest-price-gap small{border-radius:0 999px 999px 0;padding:10px 15px 10px 3px}
+.lowest-price-gap.is-muted{background:linear-gradient(#f0f2f1,#f0f2f1) center/100px 30px no-repeat;border-radius:999px;color:#7d8780}
+
+.lowest-price-gap .gap-pill{display:inline-flex;align-items:center;gap:2px;padding:5px 14px;border-radius:999px;background:#e9f3fa;color:#397FB8}
+.lowest-price-gap .gap-pill strong,.lowest-price-gap .gap-pill small{padding:0;margin:0;border-radius:0;background:transparent;color:inherit}
+.lowest-price-gap.is-muted{background:none;border-radius:0}.lowest-price-gap.is-muted .gap-pill{background:#f0f2f1;color:#7d8780;font-size:13px}
+
+/* 03 review: sale figures stay charcoal, only the comparison badge remains blue. */
+#lowestRoll .lowest-group-price.lower-sale{color:#303936}
+.lowest-price-gap .gap-pill{align-items:baseline;justify-content:center;line-height:1.2}
+.lowest-price-gap .gap-pill strong,.lowest-price-gap .gap-pill small{line-height:1.2}

@@ -1,0 +1,11 @@
+/* Local digits only: no external font request and no Korean/Latin-unit glyph override. */
+@font-face{font-family:GasMapTrialNumbers;src:local('Arial'),local('Helvetica'),local('Liberation Sans');font-style:normal;font-weight:400;unicode-range:U+002B-002E,U+0030-003A,U+2212}
+@font-face{font-family:GasMapTrialNumbers;src:local('Arial Bold'),local('Helvetica Bold'),local('Liberation Sans Bold');font-style:normal;font-weight:700;unicode-range:U+002B-002E,U+0030-003A,U+2212}
+html[data-number-font=trial] [data-number-font-original]{font-family:GasMapTrialNumbers,var(--number-font-original)!important;font-variant-numeric:tabular-nums}
+html[data-number-font=trial] [data-number-spacing=true]{letter-spacing:.15px}
+/* Requested comparison size increase is independent of the font trial switch. */
+.regional-price-table .regional-price,.regional-price-table .regional-gap{font-size:1.125em}
+
+/* Copyright Kil Hyung-jin; SIL OFL 1.1: /assets/fonts/pretendard/LICENSE.txt. */
+@font-face{font-family:GasMapPretendard;src:url('/assets/fonts/pretendard/PretendardVariable.woff2') format('woff2');font-style:normal;font-weight:45 920;font-display:swap}
+html[data-site-font=pretendard],html[data-site-font=pretendard] body,html[data-site-font=pretendard] body *,html[data-site-font=pretendard] body *::before,html[data-site-font=pretendard] body *::after,html[data-site-font=pretendard][data-number-font=trial] [data-number-font-original]{font-family:GasMapPretendard,sans-serif!important}

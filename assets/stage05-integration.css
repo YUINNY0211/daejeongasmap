@@ -1,0 +1,35 @@
+
+.oil-source-row{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}.oil-source-row a{white-space:nowrap}
+body:not(.map-fullscreen) #search-section .search-row{grid-template-columns:minmax(0,1fr) 44px!important}body:not(.map-fullscreen) #searchInput{grid-column:1!important}body:not(.map-fullscreen) #searchGo{grid-column:2!important}
+#districtFuelAverages .regional-price.is-cheaper{background:#e9f3fc;color:#111;font-weight:700}
+body.weather-detail-page .wd-header a{-webkit-tap-highlight-color:transparent;background:transparent!important;box-shadow:none!important}body.weather-detail-page .wd-header a:active{opacity:.72}body.weather-detail-page .wd-header a:focus-visible{outline:2px solid white;outline-offset:4px;border-radius:4px}
+#cashback-check .guide-image-link{height:clamp(250px,50vh,390px);display:flex;align-items:center;justify-content:center;width:100%;overflow:hidden}#cashback-check .guide-image{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;margin:0}#cashback-check .guide-track{align-items:flex-start}#cashback-check .guide-slide{height:auto;flex-shrink:0}#cashback-check .example-note{font-size:13px;line-height:1.7;font-weight:400;background:transparent;border:0;box-shadow:none;padding:0;margin:12px 0}
+[data-card-comparison] .ontong-table td:nth-child(n+2){font-size:13px;font-weight:400;color:#175160}[data-card-comparison]>p{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;font-size:13px;line-height:1.75}
+body:not(.map-fullscreen) #mapBack,body:not(.map-fullscreen) #mapHomeText{display:none!important}#mapBack[hidden]{display:none!important}
+.fuel-trip-table{border-collapse:collapse;width:100%;font-size:13px;text-align:center;table-layout:fixed}.fuel-trip-table th,.fuel-trip-table td{padding:12px 5px;border-bottom:1px solid #dce7e2}.fuel-trip-table thead,.fuel-trip-table .trip-subhead{background:#ebf3ef}.fuel-trip-table td.is-winner{background:#e7f2ff;color:#1473c7;font-weight:700}.fuel-trip-note{font-size:10px;line-height:1.8;color:#80938e;margin-bottom:0}#fuelTripComparison h2{font-size:17px}#fuelTripComparison>p:first-of-type{font-size:12px;color:#7c9394}.regional-gap.is-down{color:#1677c8}.regional-gap.is-up{color:#d95656}.regional-gap.is-zero{color:#81908e}
+
+
+body.info-page:has(#notice-policy-panel) #policy-2026-11 .policy-detail-link{background:#39815f!important;color:#fff!important}
+
+body.info-page:has(#notice-policy-panel) #policy-2026-11 .policy-detail-link{background:#eaf4ed!important;border-color:#cde2d5!important;color:#176b45!important}
+:is(#policy-2026-11,#policy-2026-12) summary time{font-size:12px!important;font-weight:400!important}
+/* Preserve equal treatment of the two approved card types. */
+[data-card-comparison] .faq-data-table tbody td{font-size:13px!important;font-weight:400!important;color:#175160!important}
+#districtFuelAverages{box-sizing:border-box;min-width:0;width:100%;padding:18px;border:1px solid #e1e9e3;border-radius:16px;background:#fff;margin:0}#districtFuelAverages .regional-heading{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:5px}#districtFuelAverages .regional-heading h2{margin:0;font-size:17px}#districtFuelAverages .regional-basis{font-size:11px;color:#72867d}#districtFuelAverages .regional-price-table{font-size:14px}#districtFuelAverages .regional-price-table :is(td,th){padding:10px 1px}#districtFuelAverages .regional-price{padding:5px 3px}#districtFuelAverages .regional-fuels button{font-size:12px}
+@media(max-width:359px){#districtFuelAverages{padding:12px}#districtFuelAverages .regional-price-table{font-size:12px}#districtFuelAverages .regional-price-table thead th{font-size:11px}#districtFuelAverages .regional-price-table tbody th{font-size:11px}#districtFuelAverages .regional-fuels button{font-size:11px}}
+
+#policy-2026-11 .policy-limit{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:9px;padding:9px 10px}
+#policy-2026-11 .policy-limit>span{font-size:13px;font-weight:400;line-height:1.5}
+#policy-2026-11 .policy-limit>strong{font-size:30px;font-weight:800;color:#176b45;line-height:1.2}
+#policy-2026-11 .policy-table{width:86%;max-width:540px;margin:16px auto}
+#policy-2026-11 .policy-table th,#policy-2026-11 .policy-table td{padding:7px 10px;font-size:13px;line-height:1.5}
+#policy-2026-11 .policy-table thead{background:#eaf4ed}
+#policy-2026-11 .policy-table th{text-align:center;font-weight:400}
+#policy-2026-11 .policy-table td{text-align:center;font-weight:750;color:#176b45}
+@media(max-width:420px){#policy-2026-11 .policy-table{width:96%;margin:14px auto}#policy-2026-11 .policy-table th,#policy-2026-11 .policy-table td{padding:6px 5px;font-size:12px}}
+.wash-one-line{font-weight:650}
+#fuelTrends .trend-comparison-group{gap:0}#fuelTrends .trend-comparison-group>section+section{margin-top:16px}
+
+#stationMovement [data-home-history-status]:empty{display:none;margin:0;padding:0}
+
+.fuel-trip-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:6px}.fuel-trip-heading h2{margin:0!important;min-width:0}.fuel-trip-basis{flex:none;white-space:nowrap;font-size:10px;line-height:1.5;padding:3px 5px;border:1px solid color-mix(in srgb,var(--fuel-color) 45%,white);border-radius:5px;color:var(--fuel-color);background:color-mix(in srgb,var(--fuel-color) 7%,white)}

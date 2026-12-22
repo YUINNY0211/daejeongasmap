@@ -1,0 +1,21 @@
+/* Compact shared titles within the existing content containers. No illustrations. */
+.gas-page-header{box-sizing:border-box;padding:0;margin-bottom:10px}
+.info-page .gas-page-header{padding:0;margin-bottom:10px}
+.lowest-wrap>.gas-page-header{position:static;left:auto;transform:none;width:100%;max-width:100%;margin:14px 0 10px;padding:0}
+.gas-page-header .page-home{display:inline-flex!important;align-items:center;min-height:48px;max-width:100%;padding:0!important;margin:0;border:0!important;border-radius:0;background:transparent!important;box-shadow:none!important;text-decoration:none!important;overflow:visible;cursor:pointer}
+.gas-page-header .page-home::before,.gas-page-header .page-home::after{content:none!important}
+.home-return-brand{display:block;width:150px;height:48px;max-width:100%;object-fit:contain}
+.gas-page-header .article-heading{display:grid!important;grid-template-columns:23px minmax(0,1fr);grid-template-rows:auto auto;align-items:center;align-content:center;gap:4px 9px;box-sizing:border-box;position:relative;isolation:isolate;min-height:0;height:auto;margin:8px 0 0;padding:12px 16px;border:1px solid #e0ece4;border-radius:12px;background:#edf7f0;box-shadow:none;overflow:visible}
+.gas-page-header .article-heading::before,.gas-page-header .article-heading::after{content:none!important}
+.gas-page-header .page-heading-art{display:none!important}
+.gas-page-header .page-heading-symbol{display:grid;place-items:center;grid-column:1;grid-row:1;width:23px;height:24px;min-width:0;margin:0;background:transparent;border-radius:0}
+.gas-page-header .page-heading-symbol svg{display:block;width:22px;height:22px;stroke-linecap:round;stroke-linejoin:round}
+.gas-page-header .page-heading-copy{display:contents}
+.gas-page-header .page-heading-copy h1{grid-column:2;grid-row:1;max-width:100%;min-width:0;margin:0!important;padding:0!important;color:#203f32;font:750 18px/1.45 system-ui,-apple-system,'Malgun Gothic',sans-serif;letter-spacing:-.025em;overflow-wrap:anywhere}
+.gas-page-header .page-heading-copy p{grid-column:1/-1;grid-row:2;max-width:100%;margin:0!important;padding:0!important;color:#64766b;font:400 12px/1.6 system-ui,-apple-system,'Malgun Gothic',sans-serif}
+.gas-page-header .article-heading:not(:has(.page-heading-symbol)) h1{grid-column:1/-1}
+.gas-page-header .article-heading:not(:has(p)){grid-template-rows:auto}
+.gas-page-header .page-home:focus-visible{outline:2px solid #d5a74b;outline-offset:2px}
+.gas-page-header [hidden]{display:none!important}
+.info-page .page-footer{font-size:12px}
+@media(max-width:359px){.gas-page-header .article-heading{padding:11px 12px;column-gap:7px}.gas-page-header .page-heading-copy h1{font-size:16px}.gas-page-header .page-heading-copy p{font-size:11px}}

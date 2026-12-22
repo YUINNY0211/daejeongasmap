@@ -1,3 +1,5 @@
+import {saveStationChanges,saveStationDaily,priorStationSample} from './station-history.js';
+import {historyContext,historyRows,stationMovement,kstDay} from './history.js';
 import {periodFor,makeSnapshot,nextCollection,codes,slots,slotAt,dispatchReady} from './contract.js';
 export async function ensureBudget(env,now){
  const period=periodFor(env,now),start=env.OPINET_BOOTSTRAP_PERIOD,used=Number(env.OPINET_BOOTSTRAP_USED);
@@ -52,12 +54,16 @@ export async function pruneFuel(db,now){
   db.prepare('DELETE FROM fuel_budget WHERE updated_at<?').bind(now-2*86400000)
  ]);
 }
-export async function savePrices(db,rows){
- // Defense in depth: legacy/imported recent-series rows are never collected or stored.
- const current=rows.filter(r=>r.kind!=='national_recent');
- for(let i=0;i<current.length;i+=40){const payload=JSON.stringify(current.slice(i,i+40));
-  await db.batch([db.prepare("INSERT INTO fuel_prices SELECT json_extract(value,'$.key'),json_extract(value,'$.kind'),json_extract(value,'$.region'),json_extract(value,'$.uni_id'),json_extract(value,'$.fuel'),json_extract(value,'$.price'),json_extract(value,'$.registered_at'),json_extract(value,'$.collected_at') FROM json_each(?) WHERE json_extract(value,'$.price')>0 ON CONFLICT(key) DO UPDATE SET price=excluded.price,registered_at=excluded.registered_at,collected_at=excluded.collected_at WHERE excluded.collected_at>=fuel_prices.collected_at").bind(payload)]);
+export async function savePrices(db,rows,{slot=null,historySlots=['09:30','19:30'],stationHistory=false}={}){
+ const context=historyContext(slot,historySlots);
+ const current=rows.filter(r=>['station','daejeon','district','national'].includes(r.kind)&&codes.includes(r.fuel)&&Number.isFinite(r.price)&&r.price>0&&r.price<=Number.MAX_SAFE_INTEGER&&Number.isSafeInteger(r.collected_at)&&r.collected_at>0).map(r=>({...r,observation_day:kstDay(r.collected_at),observation_slot:context&&kstDay(r.collected_at)===context.day&&(r.kind!=='national'||context.slot==='01:30')?context.slot:null}));
+ const fields=['key','kind','region','uni_id','fuel','price','registered_at','collected_at','official_diff','diff_basis','observation_day','observation_slot'];
+ const select=names=>names.map(n=>"json_extract(value,'$."+n+"')").join(',');
+ for(let i=0;i<current.length;i+=40){const part=current.slice(i,i+40),payload=JSON.stringify(part),history=historyRows(part.filter(r=>!stationHistory||r.kind!=='station'),context),batch=[db.prepare('INSERT INTO fuel_prices('+fields.join(',')+') SELECT '+select(fields)+" FROM json_each(?) WHERE 1 ON CONFLICT(key) DO UPDATE SET price=excluded.price,registered_at=excluded.registered_at,collected_at=excluded.collected_at,official_diff=excluded.official_diff,diff_basis=excluded.diff_basis,observation_day=excluded.observation_day,observation_slot=excluded.observation_slot WHERE excluded.collected_at>=fuel_prices.collected_at").bind(payload)];
+  if(history.length){const hf=[...fields,'series_basis','source_api','source_ref'];batch.push(db.prepare('INSERT OR IGNORE INTO fuel_price_history('+hf.join(',')+') SELECT '+select(hf)+' FROM json_each(?)').bind(JSON.stringify(history)));}
+  await db.batch(batch);
  }
+ if(stationHistory)await saveStationChanges(db,current,{slot});else await saveStationDaily(db,current,{slot});
 }
 export async function finishJob(db,job,attempt,state,error,now){
  const final=['success','failed','blocked'].includes(state),where=attempt?'active_attempt=?':'lease_until<=?';
@@ -71,6 +77,14 @@ export async function publicSnapshot(env,now=Date.now()){
  const run=await env.FUEL_DB.prepare('SELECT * FROM fuel_runs ORDER BY started_at DESC LIMIT 1').first();
  const day=slotAt(now).day;let due=0;
  for(let n=-1;n<=0;n++)for(const slot of slots){const date=new Date(Date.parse(day+'T00:00:00Z')+n*86400000).toISOString().slice(0,10),t=Date.parse(date+'T'+slot+':00+09:00');if(t<=now)due=Math.max(due,t);}
+ const previous=(await env.FUEL_DB.prepare("SELECT p.key,(SELECT json_object('key',h.key,'price',h.price,'collected_at',h.collected_at) FROM fuel_price_history h WHERE h.key=p.key AND h.series_basis IN ('observation','archive_observation') AND h.collected_at<p.collected_at ORDER BY h.collected_at DESC LIMIT 1) previous FROM fuel_prices p WHERE p.kind='station'").all()).results;
+ const prior=new Map(previous.filter(r=>r.previous).map(r=>[r.key,JSON.parse(r.previous)]));
+ if(env.FUEL_STATION_HISTORY_ENABLED==='true'||env.LOCAL_REVIEW==='true'){
+  const samples=(await env.FUEL_DB.prepare('SELECT * FROM fuel_station_sample_state').all()).results;
+  for(const sample of samples){const current=rows.find(r=>r.key===sample.key);if(!current)continue;const previous=priorStationSample(sample,current);if(previous)prior.set(sample.key,previous);}
+ }
+
+ for(const row of rows)if(row.kind==='station')row.movement=stationMovement(row,prior.get(row.key));
  const snapshot=makeSnapshot(rows,{now,local:env.FUEL_LOCAL_IMPORT==='true'});
  for(const collection of [snapshot.averages.daejeon,...Object.values(snapshot.averages.districts),...Object.values(snapshot.stations).map(s=>s.fuels)])for(const p of Object.values(collection))if(Date.parse(p.lastSuccessAt)<due)p.state='stale';
  const daily=Date.parse(day+'T01:30:00+09:00'),nationalDue=daily<=now?daily:daily-86400000;
@@ -86,9 +100,10 @@ export async function fuelStatus(env,now=Date.now()){
  const jobs=(await env.FUEL_DB.prepare('SELECT query_id,query_json,state,error,attempts FROM fuel_jobs WHERE run_id=?').bind(runs[0]?.id||'').all()).results;
  let quota=null;try{quota=await quotaState(env,now);}catch{}
  const capacityHealth=await env.FUEL_DB.prepare("SELECT value FROM fuel_meta WHERE key='capacity_health'").first();
+ const storage=await env.FUEL_DB.prepare("SELECT value FROM fuel_meta WHERE key='history_storage'").first();
  const snapshot=await publicSnapshot(env,now);
  const missingStationIds=Object.entries(snapshot.stations).filter(([,s])=>!Object.keys(s.fuels).length).map(([id])=>Number(id));
  const fuelCoverage=Object.fromEntries(codes.map(code=>[code,Object.values(snapshot.stations).filter(s=>s.fuels[code]).length]));
  const lastPriceAt=await env.FUEL_DB.prepare('SELECT MAX(collected_at) value FROM fuel_prices').first();
- return {configured:true,quota,capacityHealth:capacityHealth?.value||'not_measured',stopReason:quota?.reason||(!quota?'quota_baseline_unverified':null),localImport:env.FUEL_LOCAL_IMPORT==='true',coverage:snapshot.coverage,fuelCoverage,missingStationIds,lastPriceAt:lastPriceAt?.value||null,enabled:dispatchReady(env),manualEnabled:env.OPS_FUEL_MANUAL_ENABLED==='true',state:budget?.blocked?'upstream_limit_blocked':runs[0]?.state||'not_collected',nextCollectionAt:nextCollection(now),lastSuccessAt:latestSuccess?.value||null,period,used:budget?.verified?budget.used:null,remaining:quota?quota.remaining:null,limit:300,plannedDaily:169,jobs:jobs.map(j=>{const q=JSON.parse(j.query_json);return {query_id:j.query_id,state:j.state,error:j.error,attempts:j.attempts,api:q.api,fuel:q.params.prodcd||'all'};}),runs,rawResponseRetention:'disabled until terms verified',lastGoodPreserved:true};
+ return {configured:true,quota,capacityHealth:capacityHealth?.value||'not_measured',stopReason:quota?.reason||(!quota?'quota_baseline_unverified':null),localImport:env.FUEL_LOCAL_IMPORT==='true',coverage:snapshot.coverage,fuelCoverage,missingStationIds,lastPriceAt:lastPriceAt?.value||null,enabled:dispatchReady(env),manualEnabled:env.OPS_FUEL_MANUAL_ENABLED==='true',state:budget?.blocked?'upstream_limit_blocked':runs[0]?.state||'not_collected',nextCollectionAt:nextCollection(now),lastSuccessAt:latestSuccess?.value||null,period,used:budget?.verified?budget.used:null,remaining:quota?quota.remaining:null,limit:300,plannedDaily:169,jobs:jobs.map(j=>{const q=JSON.parse(j.query_json);return {query_id:j.query_id,state:j.state,error:j.error,attempts:j.attempts,api:q.api,fuel:q.params.prodcd||'all'};}),runs,historySlots:(env.FUEL_HISTORY_SLOTS||'09:30,19:30').split(',').map(s=>s.trim()),historyStorage:storage?JSON.parse(storage.value):null,historyStorageWarning:capacityHealth?.value==='storage_warning',rawResponseRetention:'local archive only; upstream terms pending',lastGoodPreserved:true};
 }

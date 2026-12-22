@@ -1,0 +1,6 @@
+/* Existing settings and favourite management remain whole, in reading order. */
+@media(min-width:1100px) and (hover:hover) and (pointer:fine){
+ .my-settings-page main.page-content{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+ .my-settings-page main.page-content>.settings-card{min-width:0;height:auto;margin:0}
+ .my-settings-page main.page-content>.settings-storage-note{grid-column:1/-1}
+}

@@ -1,0 +1,19 @@
+#nearbyCard.nearby-economy .nearby-row{grid-template-columns:20px minmax(0,1fr) 39px 65px;gap:6px}
+#nearbyCard.nearby-economy .nearby-name{display:flex;align-items:center;min-width:0;gap:6px;white-space:nowrap}
+#nearbyCard.nearby-economy .nearby-name strong{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#nearbyCard.nearby-economy .nearby-name .nearby-saving{flex:none;color:#247bc4;font-size:10px;font-weight:600;white-space:nowrap}
+#nearbyCard.nearby-economy #nearbyRows>li:first-child .nearby-row{background:#edf6fc}
+.nearby-economy-controls{display:flex;flex:none;align-items:center;justify-content:space-between;gap:8px;padding:5px 10px 2px;font-size:10px;border-top:1px solid #e1e9e5;min-width:0}
+.nearby-economy-controls[hidden]{display:none}
+.nearby-economy-values{display:flex;align-items:center;gap:7px;flex:none}.nearby-economy-values label{display:flex;align-items:center;gap:4px;white-space:nowrap}
+.nearby-economy-values button{font:inherit;font-size:11px;line-height:1.3;padding:5px 6px;min-height:29px;border:1px solid var(--control-border);border-radius:5px;background:var(--control-selected);color:var(--control-primary);white-space:nowrap}
+.nearby-economy-controls small{text-align:right;font-size:9px;line-height:1.4;color:#8d999d;min-width:0}
+.nearby-economy-wheel{position:fixed;z-index:1300;box-sizing:content-box;height:32px;padding:32px 0;max-height:32px;overflow-y:auto;overflow-x:hidden;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none;border:1px solid var(--control-border);border-radius:6px;background:white;box-shadow:0 3px 9px #24463722;color:var(--control-primary)}
+.nearby-economy-wheel[hidden]{display:none}.nearby-economy-wheel::-webkit-scrollbar{display:none}
+.nearby-economy-wheel button{display:block;box-sizing:border-box;width:100%;height:32px;min-height:32px;padding:0 2px;border:0;border-radius:3px;background:transparent;font:inherit;font-size:11px;color:inherit;scroll-snap-align:center;white-space:nowrap}
+.nearby-economy-wheel button[aria-selected=true]{background:var(--control-selected);outline:1px solid var(--control-border);outline-offset:-3px;font-weight:700}
+@media(max-width:359px){#nearbyCard.nearby-economy .nearby-row{grid-template-columns:18px minmax(0,1fr) 33px 56px;gap:4px}#nearbyCard.nearby-economy .nearby-name{gap:3px}#nearbyCard.nearby-economy .nearby-saving{font-size:9px}.nearby-economy-controls{gap:4px;padding-inline:7px}.nearby-economy-values{gap:4px}.nearby-economy-controls small{font-size:8px}}
+
+#nearbyCard.nearby-economy .nearby-name{gap:4px}#nearbyCard.nearby-economy .nearby-cashback{flex:none}@media(max-width:420px){#nearbyCard .nearby-row,#nearbyCard.nearby-economy .nearby-row{grid-template-columns:18px minmax(0,1fr) 32px 56px;gap:4px}}
+
+@media(max-width:359px){#nearbyCard .nearby-row,#nearbyCard.nearby-economy .nearby-row{grid-template-columns:16px minmax(0,1fr) 30px 52px;gap:3px}}

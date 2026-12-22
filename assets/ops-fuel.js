@@ -8,6 +8,8 @@ export function setupFuelPanel(){
   try{const response=await fetch('/ops/api/fuel/status',{credentials:'same-origin',cache:'no-store',redirect:'error'});if(!response.ok)throw Error();const s=await response.json();panel.replaceChildren();
    row('자동 갱신',s.enabled?'활성화':'비활성화');row('최근 실행',stateName[s.state]||'미확인');row('마지막 전체 수집 성공',when(s.lastSuccessAt));row('마지막 가격 관측',when(s.lastPriceAt));row('다음 수집 예정',when(s.nextCollectionAt));row('오늘 API 호출 / 잔여',s.used===null?'미확인 (호출 차단)':s.used+' / '+(s.remaining??'차단')+'회');
    row('연결 / 가격 미확인 주유소',s.coverage?s.coverage.linked+' / '+(s.coverage.total-s.coverage.linked)+'곳':'미확인');row('마지막 정상 데이터',s.lastGoodPreserved?'실패 시 보존':'미확인');
+   if(s.historySlots)row('이력 저장',s.historySlots.join(' · ')+' / 전국 01:30');
+   if(s.historyStorage)row('유가 DB 용량',(s.historyStorage.ownBytes/1048576).toFixed(1)+' MiB'+(s.historyStorage.warning?' · 무료 용량 80% 도달: 운영자 확인 필요':''));
    const labels={B027:'휘발유',D047:'경유',B034:'고급유',K015:'LPG',C004:'등유'};for(const [code,count] of Object.entries(s.fuelCoverage||{}))row(labels[code]+' 가격 관측',count+'곳 (미판매 판정 아님)');
    if(s.missingStationIds?.length)row('전체 유종 가격 미확인 ID',s.missingStationIds.join(', '));
    for(const j of s.jobs||[])row(j.api+' · '+j.fuel,(stateName[j.state]||j.state)+(j.error?' · '+j.error:''));

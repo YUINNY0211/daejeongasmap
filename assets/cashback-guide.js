@@ -7,7 +7,7 @@
   const previous = root.querySelector('#guidePrevious');
   const next = root.querySelector('#guideNext');
   const counter = root.querySelector('#guideCounter');
-  let index = 0;
+  let index = 0;const embedded=root.hasAttribute('data-guide-embedded');
   function show(value) {
     index = Math.max(0, Math.min(slides.length - 1, value));
     track.style.transform = `translateX(-${index * 100}%)`;
@@ -17,12 +17,12 @@
     });
     dots.forEach((dot, i) => dot.setAttribute('aria-current', String(i === index)));
     previous.disabled = index === 0;
-    next.textContent = index === slides.length - 1 ? '닫기' : '다음';
+    next.textContent = index === slides.length - 1 ? (embedded?'처음으로':'닫기') : '다음';
     counter.textContent = `${index + 1} / ${slides.length}`;
-    track.style.height = `${slides[index].scrollHeight}px`;
+    track.style.height = `${embedded?Math.max(...slides.map(s=>s.scrollHeight)):slides[index].scrollHeight}px`;
   }
   previous.addEventListener('click', () => show(index - 1));
-  next.addEventListener('click', () => index === slides.length - 1 ? location.assign('/#site-guide') : show(index + 1));
+  next.addEventListener('click', () => index === slides.length - 1 ? (embedded?show(0):location.assign('/#site-guide')) : show(index + 1));
   dots.forEach((dot, i) => dot.addEventListener('click', () => show(i)));
   let start;
   track.addEventListener('touchstart', e => { start = { x: e.changedTouches[0].clientX, y: e.changedTouches[0].clientY }; }, { passive: true });
@@ -36,9 +36,10 @@
   root.querySelector('.guide-slides').addEventListener('keydown', e => {
     if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); show(index + (e.key === 'ArrowRight' ? 1 : -1)); }
   });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') location.assign('/#site-guide'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape'&&!embedded) location.assign('/#site-guide'); });
   root.classList.remove('no-guide-js');
   new ResizeObserver(() => show(index)).observe(root.querySelector('.guide-slides'));
   root.querySelectorAll('img').forEach(img => img.addEventListener('load', () => show(index)));
+  document.fonts?.ready.then(()=>show(index));
   show(0);
 })();

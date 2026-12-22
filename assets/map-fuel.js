@@ -74,7 +74,7 @@
   }
   return modes;
  }
- const api=window.GasMapFuel={enabled:false,fuel:'B027',filterFuel:null,snapshot:null,fuels,
+ const api=window.GasMapFuel={enabled:false,fuel:globalThis.GasPreferences?.read()?.fuel||'B027',filterFuel:globalThis.GasPreferences?.read()?.fuel||null,snapshot:null,fuels,
   // A missing quote is not evidence of non-sale. Only positive, identity-matched
   // saved records establish availability; explicit not_sold remains separate.
   availability(s,fuel){
@@ -102,7 +102,7 @@
   standardIcon(s,chosen){return '<div class="pin '+(s.cashback===true?'':'off')+' '+(chosen?'sel':'')+'"><span class="pin-visual"><i></i></span><b><span class="station-label-text">'+api.brand(s)+' '+escape(api.name(s))+'</span></b></div>';},
   icon(s,chosen){const display=api.mapDisplay(s),p=display.quote,text=p?Math.round(p.price).toLocaleString('ko-KR'):api.priceState(s.id,display.fuel)==='not_sold'?'미판매':'가격 미확인';return '<div class="pin price-pin '+(!p?'price-unknown ':'')+(s.cashback===true?'':'off')+' '+(chosen?'sel':'')+'"><span class="price-bubble">'+api.brand(s)+'<span class="pin-price">'+text+'</span></span><b>'+escape(api.name(s))+'</b></div>';},
   selection(s,fuel){if(fuel===undefined)fuel=api.filterFuel??(window.GasTop5?.snapshot?.()?.active||window.GasNearby?.active?api.fuel:api.defaultMapDisplay(s).fuel);const p=api.price(s.id,fuel);return {id:s.id,name:s.name,cashback:s.cashback===true,fuel,price:p?.price??null,lastSuccessAt:p?.at??null};},
-  comparison(id){const p=api.price(id),a=valid(api.snapshot?.averages?.daejeon?.[api.fuel]);return api.enabled&&p&&a?Math.round(p.price-a.price):null;},
+  comparison(id){const p=api.price(id),a=valid(api.snapshot?.averages?.daejeon?.[api.fuel]);return api.enabled&&p&&a?Math.round(p.price)-Math.round(a.price):null;},
   updateComparison(){const panel=document.getElementById('stationPanel'),node=panel?.querySelector('[data-average-delta]');if(!node)return;const d=api.comparison(panel.dataset.stationId);node.hidden=d===null;node.classList.toggle('is-cheaper',d<0);node.classList.toggle('is-dearer',d>0);if(d!==null){node.querySelector('strong').textContent=(d>0?'+':'')+d.toLocaleString('ko-KR')+'원';node.title=fuels.find(f=>f[0]===api.fuel)[1]+' 실제 판매 유가 − 오피넷 대전 평균 유가';}},
   // Use the SDK's actual screen projection. Mercator is only a fallback for isolated tests.
   priceModes(stations,zoom,selectedId,project=null,viewport=null){
@@ -140,29 +140,27 @@
  function redraw(){api.updateComparison();window.dispatchEvent(new Event('gasmap:fuel-display'));}
  window.addEventListener('gasmap:fuel-snapshot',e=>{api.snapshot=e.detail;updateTime();redraw();});
  window.addEventListener('gasmap:station-rendered',()=>api.updateComparison());
- const switcher=document.getElementById('fuelDisplay'),options=document.getElementById('mapFuelOptions');
- for(const [code,label] of fuels){const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=code==='B034'?'고급유':label;b.dataset.fuel=code;b.setAttribute('aria-pressed','false');b.onclick=()=>api.setFuel(code,{filter:window.GasTop5?.snapshot().active?code:api.filterFuel===code?null:code,source:'map'});options.append(b);}
- const homeFuel={fuel:api.fuel,filter:api.filterFuel};
+ const options=document.getElementById('mapFuelOptions');
+ for(const [code,label] of fuels){const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=code==='B034'?'고급유':label;b.dataset.fuel=code;b.setAttribute('aria-pressed','false');b.onclick=()=>api.setFuel(code,{filter:api.filterFuel===code?null:code,source:'map'});options.append(b);}
+ const allFuel=document.createElement('button');allFuel.type='button';allFuel.className='chip';allFuel.textContent='유종';allFuel.dataset.fuel='all';allFuel.style.setProperty('--fuel-color','var(--control-primary,#176b45)');allFuel.onclick=()=>api.setFuel(api.fuel,{filter:null,source:'map'});options.prepend(allFuel);
+ const homeFuel={fuel:globalThis.GasPreferences?.read()?.fuel||'B027',filter:globalThis.GasPreferences?.read()?.fuel||null};
  api.setFuel=(code,{filter=code,source='map'}={})=>{
   if(!fuels.some(([key])=>key===code))return;
   api.fuel=code;api.filterFuel=filter;
-  for(const item of options.children)item.setAttribute('aria-pressed',String(item.dataset.fuel===filter));
+  for(const item of options.children)item.setAttribute('aria-pressed',String(item.dataset.fuel===(filter||'all')));
   // Ranking listeners run before the ordinary redraw, so one frame cannot
   // combine a new map fuel with the previous fuel's ranks or stored quotes.
   window.dispatchEvent(new CustomEvent('gasmap:fuel-selection',{detail:{fuel:code,filterFuel:filter,source}}));
   redraw();
  };
  api.resetFuelForHome=()=>api.setFuel(homeFuel.fuel,{filter:homeFuel.filter,source:'home'});
- switcher.onchange=()=>{const wasEnabled=api.enabled;api.enabled=switcher.checked;options.parentElement.classList.toggle('is-open',api.enabled);options.inert=!api.enabled;options.setAttribute('aria-hidden',String(!api.enabled));if(api.enabled&&!wasEnabled&&ordinaryMap())api.resetFuelForHome();else redraw();};
- // Synchronize the initial control without dispatching before page initialization.
- api.enabled=Boolean(switcher.checked);options.parentElement.classList.toggle('is-open',api.enabled);options.inert=!api.enabled;options.setAttribute('aria-hidden',String(!api.enabled));
+ // Prices are always enabled; legacy OFF preferences do not affect any map mode.
+ api.enabled=true;for(const item of options.children)item.setAttribute('aria-pressed',String(item.dataset.fuel===(api.filterFuel||'all')));options.parentElement.classList.add('is-open');options.inert=false;options.setAttribute('aria-hidden','false');
  const row=document.querySelector('.approved-source-row'),original=document.createElement('div');original.className='source-slide is-current';while(row.firstChild)original.append(row.firstChild);row.append(original);
  const shield=original.querySelector('svg')?.outerHTML||'',fuel=document.createElement('div');fuel.className='source-slide source-fuel';fuel.innerHTML='<span>'+shield+'<span>오피넷 유가 정보 기준</span></span><span><time id="fuelSuccessTime">최근 정상 갱신 미확인</time></span>';fuel.setAttribute('aria-hidden','true');row.append(fuel);
- const average=document.createElement('div');average.className='source-slide source-average';average.innerHTML='<span>'+shield+'<span>대전 평균 휘발유 가격</span></span><span><strong id="fuelAverage">—</strong></span>';average.setAttribute('aria-hidden','true');row.append(average);
- const slides=[original,fuel,average];let index=0,current=original,next=fuel,rolling=false;
+
+ const slides=[original,fuel];let index=0,current=original,next=fuel,rolling=false;
  function updateTime(){const entries=[...Object.values(api.snapshot?.averages?.daejeon||{}),...Object.values(api.snapshot?.stations||{}).flatMap(s=>Object.values(s.fuels||{}))],times=entries.map(valid).filter(Boolean).map(e=>Date.parse(e.at)),node=document.getElementById('fuelSuccessTime');if(!times.length){node.textContent='최근 정상 갱신 미확인';return;}const at=new Date(Math.max(...times)).toISOString(),exact=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(new Date(at));node.textContent=api.elapsed(at);node.dateTime=at;node.title='마지막 정상 데이터 수집: '+exact+' (한국시간) · 판매가격 변경 시각과 다름';node.setAttribute('aria-label',node.textContent+' · '+node.title);}
- function updateAverage(){const node=document.getElementById('fuelAverage'),quote=valid(api.snapshot?.averages?.daejeon?.B027);node.textContent=quote?Math.round(quote.price).toLocaleString('ko-KR')+'원':'—';}
- window.addEventListener('gasmap:fuel-snapshot',updateAverage);updateAverage();
  setInterval(updateTime,60000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')updateTime();});
  setInterval(()=>{if(rolling||document.visibilityState!=='visible')return;next=slides[(index+1)%slides.length];rolling=true;current.classList.add('source-out');next.classList.add('source-in');current.setAttribute('aria-hidden','true');next.setAttribute('aria-hidden','false');setTimeout(()=>{current.classList.remove('is-current','source-out');next.classList.remove('source-in');next.classList.add('is-current');index=(index+1)%slides.length;current=slides[index];rolling=false;},550);},3000);
 })();

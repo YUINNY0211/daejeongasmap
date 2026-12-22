@@ -1,0 +1,13 @@
+/* Keep coverage in the same responsive content column as chart and tooltip. */
+#fuelTrends .trend-comparison-card:has([data-coverage]){display:grid;grid-template-columns:minmax(0,1fr)}
+#fuelTrends .trend-comparison-card:has([data-coverage])>*{min-width:0;box-sizing:border-box}
+#fuelTrends .trend-comparison-card [data-coverage]{justify-self:stretch;max-width:100%;overflow-wrap:anywhere}
+/* Override only competing left/right margins, preserving the approved 74% maximum. */
+#fuelTrends .trend-comparison-card [data-coverage]{margin-left:auto!important;margin-right:auto!important;width:100%}
+.trend-notes{display:flex;flex-direction:column;align-items:stretch}
+.trend-notes>:is(h2,p){box-sizing:border-box;width:100%;margin-left:auto!important;margin-right:auto!important}
+#favoriteStations .favorite-table thead th:not(:first-child){font-size:11px;font-weight:600}
+#favoriteStations .favorite-table thead th button{font:inherit;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:359px){#favoriteStations .favorite-table thead th:not(:first-child){font-size:10px}}
+@media(min-width:600px){#favoriteStations .favorite-table thead th:not(:first-child){font-size:12px}}
+@media(min-width:1024px){#favoriteStations .favorite-table thead th:not(:first-child){font-size:14px}}

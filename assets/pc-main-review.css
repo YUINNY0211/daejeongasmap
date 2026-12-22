@@ -1,0 +1,17 @@
+/* Single-column desktop/tablet fallback also overrides the old unequal split. */
+@media(min-width:768px) and (hover:hover) and (pointer:fine){
+ body:not(.map-fullscreen) .desktop-home-lower,
+ body:not(.map-fullscreen) .desktop-home-lower.has-two-columns{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
+ body:not(.map-fullscreen) .desktop-home-lower>.desktop-home-left,
+ body:not(.map-fullscreen) .desktop-home-lower>.desktop-home-right{display:contents}
+ body:not(.map-fullscreen) .desktop-home-lower :is(#ontongFaqHighlights,#fuelTripComparison,#fuelCalculator,#feedbackLookupHome,#feedback){min-width:0;width:100%;box-sizing:border-box;align-self:start;height:auto;margin:0}
+}
+/* 2026-12-21 operator review. Equal columns, intrinsic heights; desktop only. */
+@media(min-width:1100px) and (hover:hover) and (pointer:fine){
+ body:not(.map-fullscreen) .desktop-home-lower,
+ body:not(.map-fullscreen) .desktop-home-lower.has-two-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+ body:not(.map-fullscreen) .desktop-home-lower>.desktop-home-left,
+ body:not(.map-fullscreen) .desktop-home-lower>.desktop-home-right{display:contents}
+ body:not(.map-fullscreen) .desktop-home-lower :is(#ontongFaqHighlights,#fuelTripComparison,#fuelCalculator,#feedbackLookupHome,#feedback){min-width:0;width:100%;box-sizing:border-box;align-self:start;height:auto;margin:0}
+ body:not(.map-fullscreen) .desktop-home-lower #feedback{grid-column:1/-1}
+}

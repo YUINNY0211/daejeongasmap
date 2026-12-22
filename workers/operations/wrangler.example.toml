@@ -13,5 +13,19 @@ OPS_AI_FREE_ONLY_VERIFIED = "false"
 # OPS_CF_READ_TOKEN and optional Google OAuth credentials: secrets, never put here.
 [triggers]
 crons = ["*/10 * * * *"]
+# Existing trigger includes the daily public aggregate at 00:10 UTC / 09:10 KST.
+# Deployment preparation: retain existing DB + METRICS_DB bindings and enable
+# OPS_COLLECTOR_ENABLED only in the approved production configuration.
+# The aggregate reads stored data; it adds no analytics service or visitor tracker.
 # Bind separate METRICS_DB and existing citizen DB only after approval.
 # Existing gasmap-retention Worker and its 04:00 KST cron remain untouched.
+# Required existing bindings (both Worker and Pages must use these same IDs).
+# Review-only placeholders deliberately prevent accidental example deployment.
+[[d1_databases]]
+binding = "DB"
+database_name = "RETAIN_EXISTING_CITIZEN_DATABASE_NAME"
+database_id = "RETAIN_EXISTING_CITIZEN_DATABASE_ID"
+[[d1_databases]]
+binding = "METRICS_DB"
+database_name = "RETAIN_EXISTING_METRICS_DATABASE_NAME"
+database_id = "RETAIN_EXISTING_METRICS_DATABASE_ID"

@@ -1,0 +1,16 @@
+@media(min-width:1100px) and (hover:hover) and (pointer:fine){
+:root{--pc22-lowest:1}
+.lowest-page .lowest-wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:16px;align-items:start}
+.lowest-wrap>.page-header{grid-column:1/-1}
+.pc22-lowest-left{min-width:0}
+.lowest-page #lowestFilters{margin-top:0;min-width:0}
+.lowest-page #lowestRoll{display:block;min-width:0;padding:16px}
+.lowest-page #lowestRoll .lowest-summary{grid-area:auto}
+.lowest-page #lowestRoll .lowest-state-prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:16px 0;padding:12px 0;border-top:1px solid #e7eeea;border-bottom:1px solid #e7eeea}
+.lowest-page #lowestRoll .lowest-status-stations{grid-area:auto;border-top:1px solid #e7eeea;padding-top:10px}
+.lowest-page #lowestRoll .lowest-state-prices>div+div{border-left:1px solid #e7eeea}
+.lowest-wrap>:is(#lowestDistrictPanel,.lowest-notes){grid-column:1/-1;min-width:0}
+.lowest-wrap>#lowestDistrictPanel>*{max-width:74%;margin-left:auto;margin-right:auto;box-sizing:border-box}
+.lowest-wrap>.lowest-notes>*{max-width:74%;margin-left:auto;margin-right:auto}
+
+}

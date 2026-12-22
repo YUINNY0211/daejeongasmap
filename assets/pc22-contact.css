@@ -1,0 +1,4 @@
+@media(min-width:1100px) and (hover:hover) and (pointer:fine){
+:root{--pc22-contact:1}
+.pc22-info-contact main.page-content{padding-left:calc(26px + (min(100vw - 32px,920px) - 52px) * .13);padding-right:calc(26px + (min(100vw - 32px,920px) - 52px) * .13)}
+}

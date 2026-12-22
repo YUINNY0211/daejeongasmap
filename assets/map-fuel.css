@@ -9,9 +9,9 @@
 /* Match the specificity of the approved compact sheet and label rules. */
 .approved-source-row{display:block}.approved-source-row .source-slide{display:grid;grid-template-columns:1fr 1fr;gap:0}.approved-source-row .source-slide>span{justify-content:center;padding:0 18px;min-width:0}.approved-source-row .source-slide>span+span{border-left:1px solid #dce5e4}.approved-source-row .source-slide>span svg{flex:none}
 #map .price-pin{pointer-events:auto;width:90px;height:36px}#map .price-pin:before{display:none}#map .price-pin b{left:50%;top:40px;max-width:190px;pointer-events:none;font-size:12px}#map .price-pin b:before{display:none}#map .price-pin.sel b{opacity:1}
-body #stationPanel,body.map-fullscreen #map-section.has-station #stationPanel{width:min(560px,calc(100% - 20px));max-width:calc(100% - 20px);overflow:visible;margin:0;padding:0;left:10px;right:auto}
-body #stationPanel .station-surface{width:100%;max-width:100%;align-items:stretch;max-height:inherit}
-body #stationPanel .station-identity-group{width:100%;max-width:100%;overflow:auto;flex:1;min-height:0}
+body #stationPanel,body.map-fullscreen #map-section.has-station #stationPanel{width:min(560px,calc(100% - 20px));max-width:calc(100% - 20px);max-height:none;overflow:visible;margin:0;padding:0;left:10px;right:auto}
+body #stationPanel .station-surface{width:100%;max-width:100%;align-items:stretch;max-height:none}
+body #stationPanel .station-identity-group{width:100%;max-width:100%;overflow:visible;flex:none;min-height:0}
 body #stationPanel .station-tools,body.map-fullscreen #stationPanel .station-tools{grid-template-columns:repeat(3,minmax(0,1fr))}
 body #stationPanel .compact-title{padding-right:72px}
 body #stationPanel .station-detail,body.map-fullscreen #stationPanel .station-detail{padding-right:122px}
@@ -36,7 +36,7 @@ body #stationPanel .station-feedback-inline{position:static;margin-left:auto;fle
 body #stationPanel .station-identity-group{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:8px;background:rgba(255,255,255,.58)!important;background-image:linear-gradient(90deg,rgba(255,255,255,.25),transparent 78%)!important}
 .station-left-info{min-width:0}.station-side{display:grid;grid-template-rows:36px 1fr 30px;align-items:center;justify-items:end;min-width:0;gap:2px}
 body #stationPanel .compact-title{padding-right:0}body #stationPanel .sheet-identity{padding-right:0}
-body #stationPanel .sheet-controls{position:static;display:flex;gap:0}body #stationPanel .sheet-controls .icon-button{display:grid;place-items:center;width:36px;height:36px;min-width:36px;min-height:36px;padding:8px}
+body #stationPanel .sheet-controls{position:static;display:flex;gap:0}body #stationPanel .sheet-controls .icon-button{display:grid;place-items:center;width:34px;height:36px;min-width:34px;min-height:36px;padding:7px}
 body #stationPanel .sheet-controls svg{width:18px;height:18px}
 body #stationPanel .station-feedback-inline{position:static;margin:0;font-size:10px;padding:4px 6px;min-height:30px;white-space:nowrap}
 body #stationPanel .compact-title h2,body #stationPanel .sheet-identity .brand-name,body #stationPanel .sheet-cashback,body #stationPanel .station-address,body #stationPanel .station-phone,body #stationPanel .station-hours{background:rgba(255,255,255,.94);box-decoration-break:clone;-webkit-box-decoration-break:clone}
@@ -45,7 +45,7 @@ body #stationPanel .compact-title h2{width:fit-content}body #stationPanel .stati
 #floatingReport{display:grid!important}body:not(.map-fullscreen) #floatingReport{visibility:visible;pointer-events:auto}body.map-fullscreen #floatingReport{display:none!important}
 .calc-source-actions>button{flex:1}.calc-source-actions{gap:6px}.calc-source-actions>button[aria-pressed=true]{background:var(--control-selected);color:var(--control-primary)}
 #calculatorPickBar{position:absolute;z-index:25;top:8px;left:10px;right:10px;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 10px;background:white;border:1px solid var(--control-border);border-radius:10px;color:var(--control-primary);font-size:12px}#calculatorPickBar[hidden]{display:none}#calculatorPickBar button{background:var(--control-selected);color:var(--control-primary);border:1px solid var(--control-border);border-radius:8px;min-height:36px;padding:5px 9px}
-@media(max-width:767px){body #stationPanel .station-identity-group{grid-template-columns:minmax(0,1fr) 98px;gap:5px}body #stationPanel .sheet-identity{padding-right:0}body #stationPanel .station-side .sheet-controls .icon-button{min-width:36px;width:36px}.station-average-delta strong{font-size:18px}}
+@media(max-width:767px){body #stationPanel .station-identity-group{grid-template-columns:minmax(0,1fr) 108px;gap:5px}body #stationPanel .sheet-identity{padding-right:0}body #stationPanel .station-side .sheet-controls .icon-button{min-width:34px;width:34px}.station-average-delta strong{font-size:18px}}
 @media(prefers-reduced-motion:reduce){.source-slide,.map-fuel-reveal,.calculator-sheet,.calculator-sheet-body,.cashback-switch:after{transition:none!important}.approved-source-row .source-slide.source-in,.approved-source-row .source-slide.source-out{animation-duration:.01ms}}
 /* Final scoped polish: do not alter the approved information surface or bottom actions. */
 body #stationPanel .station-feedback-inline{position:relative;isolation:isolate;gap:3px;padding:3px 10px 3px 4px;min-height:30px;background:transparent;border:0;border-radius:0;color:var(--control-primary);font-size:10px;line-height:1.2}
