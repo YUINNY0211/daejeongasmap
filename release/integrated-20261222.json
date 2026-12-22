@@ -308,7 +308,7 @@
     },
     {
       "path": "assets/insight-display.js",
-      "sha256": "5e2eadf5056049e5f670ddc5ea22b322f298b607771dbb5d2277a9693b05cbd8"
+      "sha256": "a6140d9043a2da935dac321d0b0d664a3c5ba83b8b92877db5d93ac6d23bf001"
     },
     {
       "path": "assets/insight-model.js",
@@ -1494,7 +1494,7 @@
     },
     {
       "path": "assets/insight-display.js",
-      "sha256": "5e2eadf5056049e5f670ddc5ea22b322f298b607771dbb5d2277a9693b05cbd8"
+      "sha256": "a6140d9043a2da935dac321d0b0d664a3c5ba83b8b92877db5d93ac6d23bf001"
     },
     {
       "path": "assets/insight-model.js",
