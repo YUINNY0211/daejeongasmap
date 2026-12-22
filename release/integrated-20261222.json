@@ -1008,7 +1008,7 @@
     },
     {
       "path": "functions/_lib/public-performance.js",
-      "sha256": "146a008830c21c3ff946b8f846b3dbf2c4e052e1beb5663cde46754b099b58f3"
+      "sha256": "aa961cf8a8f72488e3ab34a5481f2361056cbc5c9d410f94247ab4b79572fa88"
     },
     {
       "path": "functions/_lib/request-proof.js",
@@ -2194,7 +2194,7 @@
     },
     {
       "path": "functions/_lib/public-performance.js",
-      "sha256": "146a008830c21c3ff946b8f846b3dbf2c4e052e1beb5663cde46754b099b58f3"
+      "sha256": "aa961cf8a8f72488e3ab34a5481f2361056cbc5c9d410f94247ab4b79572fa88"
     },
     {
       "path": "functions/_lib/request-proof.js",

@@ -78,7 +78,10 @@ export async function performanceAbout(context,{cache=globalThis.caches?.default
  if(!cache||!rewriter||!context.env.METRICS_DB)return context.next();
  const url=new URL(context.request.url),windowDay=day(now-9*3600000-10*60000);
  if(!['/','/index.html','/about','/about/'].includes(url.pathname))return context.next();
- const key=new Request(url.origin+url.pathname+'?public-performance-window='+windowDay);
+ // Cached HTML includes release-specific scripts; never serve a previous release's shell.
+ const shell=encodeURIComponent(context.env.CF_PAGES_COMMIT_SHA||'20261222-emergency');
+ const cacheKey=window=>new Request(url.origin+url.pathname+'?public-performance-window='+window+'&shell='+shell);
+ const key=cacheKey(windowDay);
  const hit=await cache.match(key);
  if(hit){const headers=new Headers(hit.headers);headers.set('Cache-Control','public, max-age=300');return new Response(hit.body,{status:hit.status,headers});}
  // An asset ETag describes the static shell, not the current daily aggregate.
@@ -87,7 +90,7 @@ export async function performanceAbout(context,{cache=globalThis.caches?.default
  const asset=await context.next(new Request(context.request,{headers:assetHeaders}));if(!asset.ok||!asset.headers.get('Content-Type')?.includes('text/html'))return asset;
  const fallback=async()=>{
   // A missing/failed source must not turn an outage into one D1 read per visitor.
-  const previous=new Request(url.origin+url.pathname+'?public-performance-window='+day(Date.parse(windowDay+'T00:00:00Z')-DAY));
+  const previous=cacheKey(day(Date.parse(windowDay+'T00:00:00Z')-DAY));
   const response=await cache.match(previous)||asset;
   const headers=new Headers(response.headers);headers.set('Cache-Control','public, max-age=300');
   const safe=new Response(response.body,{status:response.status,headers});
