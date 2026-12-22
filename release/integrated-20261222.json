@@ -596,7 +596,7 @@
     },
     {
       "path": "assets/pc22-history.css",
-      "sha256": "349e5e83f169d948ef24e804a4ae2001c6ad1088442d067b5d891542d5d33fe8"
+      "sha256": "d226d7c28045777961c59e66f7175ee738fb508e6c2cb6bc36eccf93d06fa086"
     },
     {
       "path": "assets/pc22-layout.js",
@@ -892,7 +892,7 @@
     },
     {
       "path": "station-prices/index.html",
-      "sha256": "bb058aca50cf83466a93226d8c9cfffd0ccf094c7460c4a39190e22333418e6e"
+      "sha256": "28820dfa26e195fd722864b0fc1faa325169f0967aad2d3207183bc0d4795d53"
     },
     {
       "path": "terms/index.html",
