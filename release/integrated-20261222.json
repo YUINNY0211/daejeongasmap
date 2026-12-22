@@ -956,7 +956,7 @@
     },
     {
       "path": "functions/_lib/insight-collectors.js",
-      "sha256": "698735543ec9665536e7ffd3a3a5920f7a919e18ee96e7b13e2ef76c9fdd2abc"
+      "sha256": "b87b58bc056d97615d081603fd124203f823f411efb84fe9cd6caa0cae0f80b8"
     },
     {
       "path": "functions/_lib/insight-jobs.js",
@@ -2146,7 +2146,7 @@
     },
     {
       "path": "functions/_lib/insight-collectors.js",
-      "sha256": "698735543ec9665536e7ffd3a3a5920f7a919e18ee96e7b13e2ef76c9fdd2abc"
+      "sha256": "b87b58bc056d97615d081603fd124203f823f411efb84fe9cd6caa0cae0f80b8"
     },
     {
       "path": "functions/_lib/insight-jobs.js",
