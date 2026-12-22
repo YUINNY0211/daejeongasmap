@@ -1,7 +1,9 @@
 """Run the established official XLS parser; publish authenticated observations."""
 from pathlib import Path
 import datetime,json,os,re,subprocess,sys,tempfile,urllib.request,hmac,hashlib
-ORIGIN='https://daejeongasmap.kr'
+# Production Pages origin: the same deployed application, without the custom
+# domain's interactive browser challenge. Ingestion still requires its HMAC.
+ORIGIN='https://ontongdaejeongasstation.pages.dev'
 def get(url,limit=2000000):
  with urllib.request.urlopen(url,timeout=30) as response:
   data=response.read(limit+1)
