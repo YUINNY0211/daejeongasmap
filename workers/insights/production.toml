@@ -1,0 +1,21 @@
+# Existing project runtime. Secrets stay in Cloudflare, never in this file.
+name = "gasmap-driving-insights"
+main = "index.js"
+compatibility_date = "2026-12-18"
+workers_dev = false
+preview_urls = false
+[vars]
+INSIGHT_COLLECTION_ENABLED = "true"
+KMA_CONTEXT_ENABLED = "true"
+AIRKOREA_WEEKLY_ENABLED = "true"
+AIRKOREA_REUSE_REVIEWED = "true"
+KMA_TEXT_ENABLED = "false"
+[triggers]
+# Atomic publication jobs deduplicate ticks; each failure retries once.
+crons = ["*/5 * * * *"]
+[[d1_databases]]
+binding = "INSIGHTS_DB"
+database_name = "gasmap-insights"
+database_id = "820cabca-c4d8-4eb1-a917-c608c166774f"
+# KMA_SERVICE_KEY, AIRKOREA_SERVICE_KEY, KMA_HUB_KEY: encrypted Worker secrets.
+# EIA: existing official XLS + Python workflow, not an EIA API key.

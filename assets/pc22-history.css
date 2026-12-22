@@ -10,7 +10,7 @@
 
 /* Keep approved outer cards; one inner column per detail card, like TOP5. */
 .station-page-frame{display:contents}
-@media(min-width:1100px) and (hover:hover) and (pointer:fine){
+@media(min-width:1024px) and (hover:hover) and (pointer:fine){
 .station-detail-view #stationHistory>.movement-panel>.history-detail-content{width:74%;max-width:74%;margin-inline:auto;box-sizing:border-box;min-width:0}
 .station-detail-view .history-detail-content>.daily-history-table{width:100%}
 }
