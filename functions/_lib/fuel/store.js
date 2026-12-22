@@ -77,11 +77,14 @@ export async function publicSnapshot(env,now=Date.now()){
  const run=await env.FUEL_DB.prepare('SELECT * FROM fuel_runs ORDER BY started_at DESC LIMIT 1').first();
  const day=slotAt(now).day;let due=0;
  for(let n=-1;n<=0;n++)for(const slot of slots){const date=new Date(Date.parse(day+'T00:00:00Z')+n*86400000).toISOString().slice(0,10),t=Date.parse(date+'T'+slot+':00+09:00');if(t<=now)due=Math.max(due,t);}
- const previous=(await env.FUEL_DB.prepare("SELECT p.key,(SELECT json_object('key',h.key,'price',h.price,'collected_at',h.collected_at) FROM fuel_price_history h WHERE h.key=p.key AND h.series_basis IN ('observation','archive_observation') AND h.collected_at<p.collected_at ORDER BY h.collected_at DESC LIMIT 1) previous FROM fuel_prices p WHERE p.kind='station'").all()).results;
+ const historyPrevious="SELECT p.key,(SELECT json_object('key',h.key,'price',h.price,'collected_at',h.collected_at) FROM fuel_price_history h WHERE h.key=p.key AND h.series_basis IN ('observation','archive_observation') AND h.collected_at<p.collected_at ORDER BY h.collected_at DESC LIMIT 1) previous";
+ let previous;try{previous=(await env.FUEL_DB.prepare(historyPrevious+",(SELECT json_object('key',d.key,'price',d.price,'collected_at',d.collected_at) FROM fuel_station_daily d WHERE d.key=p.key AND d.collected_at<p.collected_at ORDER BY d.collected_at DESC LIMIT 1) daily_previous FROM fuel_prices p WHERE p.kind='station'").all()).results;}
+ catch(e){if(!String(e.message).includes('no such table: fuel_station_daily'))throw e;previous=(await env.FUEL_DB.prepare(historyPrevious+" FROM fuel_prices p WHERE p.kind='station'").all()).results;}
  const prior=new Map(previous.filter(r=>r.previous).map(r=>[r.key,JSON.parse(r.previous)]));
+ for(const r of previous)if(r.daily_previous){const daily=JSON.parse(r.daily_previous);if(!prior.has(r.key)||daily.collected_at>prior.get(r.key).collected_at)prior.set(r.key,daily);}
  if(env.FUEL_STATION_HISTORY_ENABLED==='true'||env.LOCAL_REVIEW==='true'){
   const samples=(await env.FUEL_DB.prepare('SELECT * FROM fuel_station_sample_state').all()).results;
-  for(const sample of samples){const current=rows.find(r=>r.key===sample.key);if(!current)continue;const previous=priorStationSample(sample,current);if(previous)prior.set(sample.key,previous);}
+  for(const sample of samples){const current=rows.find(r=>r.key===sample.key);if(!current)continue;const previous=priorStationSample(sample,current);if(previous&&(!prior.has(sample.key)||previous.collected_at>prior.get(sample.key).collected_at))prior.set(sample.key,previous);}
  }
 
  for(const row of rows)if(row.kind==='station')row.movement=stationMovement(row,prior.get(row.key));
