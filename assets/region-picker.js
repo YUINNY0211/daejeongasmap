@@ -1,6 +1,8 @@
+import {bindModalPickers} from './scroll-overlay.js?v=20261222-post-device';
 import {escapeHTML as esc} from './lowest-model.js';
 export const picker=(key,label,value,options,disabled=false)=>'<div class="history-dropdown"><button type="button" class="history-picker-toggle" data-stage-toggle="'+key+'" aria-label="'+esc(label)+'" aria-haspopup="listbox" aria-expanded="false" aria-controls="stage-menu-'+key+'"'+(disabled?' disabled':'')+'><span>'+esc(options.find(o=>o[0]===value)?.[1]||label)+'</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m6 9 6 6 6-6"/></svg></button><div id="stage-menu-'+key+'" class="history-picker-menu" data-stage-menu="'+key+'" role="listbox" hidden>'+options.map(([v,t])=>'<button type="button" role="option" aria-selected="'+(v===value)+'" data-stage-value="'+esc(v)+'" data-stage-key="'+key+'">'+esc(t)+'</button>').join('')+'</div></div>';
-export function bindPickers(root,onChange){
+export function bindPickers(root,onChange,{scrollModal=false}={}){
+ if(scrollModal)return bindModalPickers(root,onChange);
  const close=()=>{root.querySelectorAll('[data-stage-menu]').forEach(n=>n.hidden=true);root.querySelectorAll('[data-stage-toggle]').forEach(n=>n.setAttribute('aria-expanded','false'));};
  const open=b=>{const menu=b.nextElementSibling,opening=menu.hidden;close();if(!opening)return;menu.hidden=false;b.setAttribute('aria-expanded','true');const r=b.getBoundingClientRect(),below=innerHeight-r.bottom-10,above=r.top-10,up=below<140&&above>below;menu.classList.toggle('opens-up',up);menu.style.maxHeight=Math.max(40,Math.min(240,up?above:below))+'px';};
  root.addEventListener('click',e=>{const t=e.target.closest('[data-stage-toggle]');if(t){open(t);return;}const o=e.target.closest('[data-stage-value]');if(o){onChange(o.dataset.stageKey,o.dataset.stageValue);close();root.querySelector('[data-stage-toggle="'+o.dataset.stageKey+'"]')?.focus({preventScroll:true});}});

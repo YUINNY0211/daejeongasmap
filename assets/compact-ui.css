@@ -37,3 +37,10 @@
 .lowest-notes p{margin:5px 0}
 @media(max-width:359px){#site-guide .home-menu-label,#site-guide .guide-link[data-page=updates] .home-menu-label{font-size:10px}#top5 .top5-list strong{font-size:12px}#top5 .top5-list small{font-size:11px}#top5 .top5-list b{font-size:12px}}
 @media(max-width:359px){:is(#top5,#lowestFilters) .top5-fuels [data-top5-fuel=B034]{white-space:normal;padding:2px 1px;line-height:1.2}}
+
+/* Four auxiliary labels only; the primary eight controls retain their typography. */
+@media(max-width:767px){
+ #site-guide .service-utility-grid .home-menu-label,#site-guide .service-utility-grid .guide-link[data-page=updates] .home-menu-label{font-size:clamp(10px,3.2vw,13px);white-space:nowrap;overflow-wrap:normal;word-break:normal;text-align:center}
+}
+/* Visible viewport and safe areas bound the drawer; row geometry is unchanged. */
+#topMenu{top:calc(var(--drawer-viewport-top,0px) + max(12px,env(safe-area-inset-top)));box-sizing:border-box;max-height:min(var(--drawer-peek-height,100000px),calc(var(--drawer-viewport-height,100dvh) - max(12px,env(safe-area-inset-top)) - max(32px,calc(env(safe-area-inset-bottom) + 20px))));overscroll-behavior-y:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch}

@@ -1,4 +1,4 @@
-import {storedQuote} from './lowest-model.js';
+import {storedQuote} from './lowest-model.js?v=20261222-post-device';
 const day=at=>Number.isFinite(Date.parse(at))?new Date(Date.parse(at)+32400000).toISOString().slice(0,10):null;
 export function tripGains(a,b,efficiency=12){return [10000,30000,50000,70000,100000].map(amount=>({amount,delta:amount*(a-b)/a-1/efficiency*((a+b)/2)}));}
 export function tripComparison(snapshot,stations,now=Date.now(),fuel='B027',efficiency=12){

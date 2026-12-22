@@ -7,3 +7,8 @@
 .settings-favorite-heading .favorite-title-star{display:inline-flex;vertical-align:-2px}
 
 .settings-cashback{display:flex;margin:0 0 16px}.settings-cashback label{justify-content:flex-start;padding:6px 10px;gap:8px;background:#edf5ef;border-color:#d5e2da}.settings-cashback .settings-toggle{width:30px;height:18px}.settings-cashback .settings-toggle::after{width:12px;height:12px}.settings-cashback input:checked+.settings-toggle::after{transform:translateX(12px)}
+
+.my-settings-page .settings-number-menu{position:fixed;right:auto;bottom:auto;z-index:500;box-sizing:border-box;overflow-y:auto;touch-action:pan-y;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;scrollbar-width:none}
+.my-settings-page .settings-number-menu::-webkit-scrollbar{display:none;width:0;height:0}
+.my-settings-page .settings-number-menu button{font-size:12px;padding:9px 3px}
+@media(min-width:1100px) and (hover:hover) and (pointer:fine){.my-settings-page .settings-number-menu button{font-size:14px}}

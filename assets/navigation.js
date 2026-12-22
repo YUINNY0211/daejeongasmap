@@ -1,3 +1,4 @@
+import {manageDrawerViewport} from './drawer-viewport.js?v=20261222-post-device';
 import {watchMembership} from './membership-client.js';
 import {carWashes} from './car-washes-data.js';
 import {FUEL_COLORS} from './lowest-model.js';
@@ -19,6 +20,7 @@ function nodeFor(menu,footer=false,existing=null){
 const drawer=document.getElementById('topMenu');
 if(drawer){const nodes=new Map(menus.map(m=>[m.key,m.key==='install'?drawer.querySelector('[data-install-guide]'):Array.from(drawer.querySelectorAll('a')).find(a=>a.getAttribute('href')===m.href)]));
  const fixed=new Set(['install','sources','privacy','terms','contact']),main=drawer.querySelector('.drawer-main'),bottom=drawer.querySelector('.drawer-bottom');main.replaceChildren(...menus.filter(m=>!fixed.has(m.key)).map(m=>nodeFor(m,false,nodes.get(m.key))));bottom.replaceChildren(...menus.filter(m=>fixed.has(m.key)).map(m=>nodeFor(m,false,nodes.get(m.key))));}
+if(drawer)manageDrawerViewport(drawer);
 document.querySelectorAll('.page-navigation').forEach(nav=>{nav.replaceChildren(...menus.map(m=>nodeFor(m,true)));for(const a of nav.querySelectorAll('a'))if(new URL(a.href).pathname.replace(/\/$/,'')===location.pathname.replace(/\/$/,''))a.setAttribute('aria-current','page');});
 document.querySelectorAll('[data-new-shortcut]').forEach(node=>{node.innerHTML=newIcons[node.dataset.newShortcut];});
 

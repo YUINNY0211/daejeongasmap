@@ -1,5 +1,5 @@
 import {FUEL_COLORS} from './lowest-model.js';
-import {picker,bindPickers} from './region-picker.js';
+import {picker,bindPickers} from './region-picker.js?v=20261222-post-device';
 for(const b of document.querySelectorAll('.settings-fuels [data-value]'))b.style.setProperty('--fuel-color',FUEL_COLORS[b.dataset.value]);
 const preferences=window.GasPreferences,form=document.getElementById('personalSettings');let draft={...(preferences.read()||preferences.defaults)};
 function render(){for(const group of form.querySelectorAll('[data-setting]'))for(const button of group.querySelectorAll('[data-value]'))button.setAttribute('aria-pressed',String(draft[group.dataset.setting]===button.dataset.value));for(const field of ['cashback'])form.querySelector('[name="'+field+'"]').checked=draft[field];for(const field of ['amount','efficiency'])form.querySelector('[name="'+field+'"]').value=draft[field];}
@@ -9,4 +9,4 @@ document.getElementById('saveSettings').addEventListener('click',()=>{document.g
 document.getElementById('deleteSettings').onclick=()=>{const ok=preferences.clear();if(ok){draft={...preferences.defaults};render();syncNumberPickers();}document.getElementById('settingsStatus').textContent=ok?'개인 설정을 삭제하고 기본값으로 되돌렸어요.':'이 브라우저에서 설정을 삭제하지 못했어요.';};
 function syncNumberPickers(){for(const name of ['amount','efficiency']){const s=form.querySelector('[name="'+name+'"]'),b=form.querySelector('[data-stage-toggle="'+name+'"]');if(!b)continue;b.querySelector('span').textContent=s.selectedOptions[0].textContent;for(const o of form.querySelectorAll('[data-stage-key="'+name+'"]'))o.setAttribute('aria-selected',String(o.dataset.stageValue===s.value));}}
 for(const name of ['amount','efficiency']){const s=form.querySelector('[name="'+name+'"]');s.hidden=true;s.insertAdjacentHTML('afterend',picker(name,s.getAttribute('aria-label'),String(draft[name]),[...s.options].map(o=>[o.value,o.textContent])));s.nextElementSibling.classList.add('settings-number-picker');}
-bindPickers(form,(name,value)=>{const s=form.querySelector('[name="'+name+'"]');s.value=value;s.dispatchEvent(new Event('change',{bubbles:true}));syncNumberPickers();});form.addEventListener('click',()=>syncNumberPickers());render();syncNumberPickers();
+bindPickers(form,(name,value)=>{const s=form.querySelector('[name="'+name+'"]');s.value=value;s.dispatchEvent(new Event('change',{bubbles:true}));syncNumberPickers();},{scrollModal:true});form.addEventListener('click',()=>syncNumberPickers());render();syncNumberPickers();
