@@ -1,6 +1,6 @@
-import {precipitationOutlook} from './weather-forecast-view.js?v=20261222-weather-final';
+import {precipitationOutlook} from './weather-forecast-view.js?v=20261222-weather-final2';
 // Presentation-only aggregation and copy. The decision and stored observations are unchanged.
-import {calendarStart,airGrade,insightRules} from './insight-model.js?v=20261222-weather-final';
+import {calendarStart,airGrade,insightRules} from './insight-model.js?v=20261222-weather-final2';
 // Factual endpoint comparison only. This does not classify or replace oilDirection.
 export function oilRecentChange(rows,days=7){const points=[...(rows||[])].filter(p=>Number.isFinite(p.price)&&p.price>0).sort((a,b)=>a.day.localeCompare(b.day)),last=points.at(-1),target=last?new Date(Date.parse(last.day+'T00:00:00Z')-days*86400000).toISOString().slice(0,10):null,base=points.find(p=>p.day===target);return base?{base,last,delta:last.price-base.price,percent:(last.price-base.price)/base.price*100}:null;}
 export function oilObservedComparison(rows,days=14,now=Date.now()){

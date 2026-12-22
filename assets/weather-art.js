@@ -1,4 +1,4 @@
-import {solarTimes,freshAt} from './weather-detail-model.js?v=20261222-weather-final';
+import {solarTimes,freshAt} from './weather-detail-model.js?v=20261222-weather-final2';
 // Shared service illustration. Local review uses this same renderer, without service inputs.
 let serial=0;
 export function weatherArt(type,small=false){

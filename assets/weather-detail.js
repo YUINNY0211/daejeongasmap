@@ -1,7 +1,7 @@
-import {precipitationKind,precipitationOutlook,visibilityAdvice} from './weather-forecast-view.js?v=20261222-weather-final';
-import {indexPosition,detailData,freshAt,solarTimes} from './weather-detail-model.js?v=20261222-weather-final';
+import {precipitationKind,precipitationOutlook,visibilityAdvice} from './weather-forecast-view.js?v=20261222-weather-final2';
+import {indexPosition,detailData,freshAt,solarTimes} from './weather-detail-model.js?v=20261222-weather-final2';
 import {driverAdvice} from './weather-official.js';
-import {washOneLine} from './insight-display.js?v=20261222-weather-final';
+import {washOneLine} from './insight-display.js?v=20261222-weather-final2';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),labels={sun:'맑음',cloud:'구름 많음',cloudy:'구름 많음',overcast:'흐림',rain:'비',snow:'눈',dust:'황사',pollution:'미세먼지',fog:'안개',wind:'강풍',unknown:'정보 확인 중'},grades=['정보 미제공','좋음','보통','나쁨','매우 나쁨'];
 const temp=n=>Number.isFinite(n)?String(Math.round(n)).replace('-','−')+'°':'—',stamp=at=>at?new Date(at).toLocaleString('ko-KR',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit',hour12:false}):'';
 export function detailIcon(type,night=false){
