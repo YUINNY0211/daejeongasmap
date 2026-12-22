@@ -1,6 +1,6 @@
-import {representativeCondition} from './weather-forecast-view.js?v=20261222-weather-unified';
+import {representativeCondition} from './weather-forecast-view.js?v=20261222-weather-final';
 // Detail presentation only. Do not change the shared 72-hour wash decision rules.
-import {kstDay,airGrade} from './insight-model.js?v=20261222-weather-unified';
+import {kstDay,airGrade} from './insight-model.js?v=20261222-weather-final';
 const hour=3600000,finite=Number.isFinite;
 export const freshAt=(at,now,max)=>finite(Date.parse(at))&&Date.parse(at)<=now&&now-Date.parse(at)<=max;
 export function solarTimes(now=Date.now(),lat=36.3504,lon=127.3845){

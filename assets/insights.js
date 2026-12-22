@@ -1,9 +1,9 @@
-import {calendarStart} from './insight-model.js?v=20261222-weather-unified';
-import {precipitationKind} from './weather-forecast-view.js?v=20261222-weather-unified';
-import {weatherDetail,enhanceWeatherDetail} from './weather-detail.js?v=20261222-weather-unified';
-import {weatherArt,observeWeather,weatherBackground,weatherBackgroundState} from './weather-art.js?v=20261222-weather-unified';
-export {weatherArt} from './weather-art.js?v=20261222-weather-unified';
-import {weeklyOilPoints,washOneLine,displayWeatherEffect,oilDisplayCopy,mainWashCopy} from './insight-display.js?v=20261222-weather-unified';
+import {calendarStart} from './insight-model.js?v=20261222-weather-final';
+import {precipitationKind} from './weather-forecast-view.js?v=20261222-weather-final';
+import {weatherDetail,enhanceWeatherDetail} from './weather-detail.js?v=20261222-weather-final';
+import {weatherArt,observeWeather,weatherBackground,weatherBackgroundState} from './weather-art.js?v=20261222-weather-final';
+export {weatherArt} from './weather-art.js?v=20261222-weather-final';
+import {weeklyOilPoints,washOneLine,displayWeatherEffect,oilDisplayCopy,mainWashCopy} from './insight-display.js?v=20261222-weather-final';
 import {driverAdvice} from './weather-official.js';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),names={up:'상승세',down:'하락세',flat:'보합세',insufficient:'자료 부족'},color={up:'#AE5149',down:'#397BA7',flat:'#607B6C',mixed:'#607B6C',insufficient:'#7f8c85'};
 const arrow=state=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(state==='up'?'<path d="m3 17 6-6 4 3 7-10M15 4h5v5"/>':state==='down'?'<path d="m3 7 6 6 4-3 7 10m-5 0h5v-5"/>':'<path d="m3 12 4-3 4 6 4-3h6m-4-4 4 4-4 4"/>')+'</svg>';

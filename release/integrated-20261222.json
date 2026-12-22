@@ -40,7 +40,7 @@
     },
     {
       "path": "index.html",
-      "sha256": "ed73c33dbc38e79f05f5a8ce3423f9a42e237ef4cee6e1a581267ae95988f5b8"
+      "sha256": "2563a16d08be5547ee095ad4386fd4432b1710acd807411d1cfc8717e48ed4ae"
     },
     {
       "path": "manifest.webmanifest",
@@ -316,11 +316,11 @@
     },
     {
       "path": "assets/insight-display.js",
-      "sha256": "f3c6279b8cfd9b0dac98d8957c92910ce6cbd9c59f56d6f62aece06f7dd85234"
+      "sha256": "4f3524dea635e304d70a3b282abb2ec4f199a1fd24587b6a03d0953e4c90e036"
     },
     {
       "path": "assets/insight-model.js",
-      "sha256": "7b5ca7f0dbc9b5b2668b58c927a11be690f256f5f522dbc333e1975fb0e73c85"
+      "sha256": "6aeaa30a5c9a8917c65b22a659647c76f50f4e01aebb52538e76491e57060f0a"
     },
     {
       "path": "assets/insights.css",
@@ -328,7 +328,7 @@
     },
     {
       "path": "assets/insights.js",
-      "sha256": "8611bd6e3281c00f753a587d56e243e2e7581a8d17451693fe075d8a2cdd48fd"
+      "sha256": "050824d1cc16a980132121b02d43a8f42c019e03d0b645b1a62c26b1ce4b3a75"
     },
     {
       "path": "assets/install-guide.js",
@@ -776,7 +776,7 @@
     },
     {
       "path": "assets/weather-art.js",
-      "sha256": "a26deac44cb789789dfb2c48466076c7e670d01a8b10a0b92fcdf3a337b1e033"
+      "sha256": "8794fc95254453f1f7c3ccaeb0161303ad86182f63faefbe72154dca4df7bef2"
     },
     {
       "path": "assets/weather-coverage.js",
@@ -784,7 +784,7 @@
     },
     {
       "path": "assets/weather-detail-model.js",
-      "sha256": "08b1f04e9bd2913f6b80aa963116bc3749e2bc4ccf8cd599cb764ce62dbc85e2"
+      "sha256": "1e7353bd08d6509ee25902fe125bd12e9fa10ab0fd1398b6be9c2b041994734f"
     },
     {
       "path": "assets/weather-detail.css",
@@ -792,7 +792,7 @@
     },
     {
       "path": "assets/weather-detail.js",
-      "sha256": "2d92b9e13130c1eaf86531d2e9528c67ca5fe80e34f3007002b419e791bfbc0e"
+      "sha256": "82bc0ae67f72ebf7ca6c7f1f5ed71058df4bbd802c59d9d047fdbfd5914f3666"
     },
     {
       "path": "assets/weather-forecast-view.js",
@@ -916,7 +916,7 @@
     },
     {
       "path": "wash-weather/index.html",
-      "sha256": "7141d99a0a5b44fa1daa4f7ca6e0cfa1bc916a152233bd2b9ee4c398edfdd8ca"
+      "sha256": "d84875a114288851da9c6448c8815b7e477038f9374ca36931fa8af0e08da7f3"
     },
     {
       "path": "notice/current-location/index.html",
@@ -932,7 +932,7 @@
     },
     {
       "path": "functions/api/insights.js",
-      "sha256": "e5c22c883b1a0464b070769a3d8cd3ca4cde9a85dc722b846dcabc94ee909611"
+      "sha256": "b053ba5dd178836474dc187a843e4e25f283afbabf89986b00f44a014ca93ddc"
     },
     {
       "path": "functions/api/membership.js",
@@ -1020,7 +1020,7 @@
     },
     {
       "path": "functions/_lib/public-performance.js",
-      "sha256": "3128a3ca6dc98cc956bbbc936091bc7e643ff16003aa3e26b86760834c6e47c0"
+      "sha256": "459f6d78fd1f2732ccfaeff0d929500d4de0cbc1bc64373ca9f346b064d9e649"
     },
     {
       "path": "functions/_lib/request-proof.js",
@@ -1242,7 +1242,7 @@
     },
     {
       "path": "index.html",
-      "sha256": "ed73c33dbc38e79f05f5a8ce3423f9a42e237ef4cee6e1a581267ae95988f5b8"
+      "sha256": "2563a16d08be5547ee095ad4386fd4432b1710acd807411d1cfc8717e48ed4ae"
     },
     {
       "path": "manifest.webmanifest",
@@ -1510,11 +1510,11 @@
     },
     {
       "path": "assets/insight-display.js",
-      "sha256": "f3c6279b8cfd9b0dac98d8957c92910ce6cbd9c59f56d6f62aece06f7dd85234"
+      "sha256": "4f3524dea635e304d70a3b282abb2ec4f199a1fd24587b6a03d0953e4c90e036"
     },
     {
       "path": "assets/insight-model.js",
-      "sha256": "7b5ca7f0dbc9b5b2668b58c927a11be690f256f5f522dbc333e1975fb0e73c85"
+      "sha256": "6aeaa30a5c9a8917c65b22a659647c76f50f4e01aebb52538e76491e57060f0a"
     },
     {
       "path": "assets/insights.css",
@@ -1522,7 +1522,7 @@
     },
     {
       "path": "assets/insights.js",
-      "sha256": "8611bd6e3281c00f753a587d56e243e2e7581a8d17451693fe075d8a2cdd48fd"
+      "sha256": "050824d1cc16a980132121b02d43a8f42c019e03d0b645b1a62c26b1ce4b3a75"
     },
     {
       "path": "assets/install-guide.js",
@@ -1966,7 +1966,7 @@
     },
     {
       "path": "assets/weather-art.js",
-      "sha256": "a26deac44cb789789dfb2c48466076c7e670d01a8b10a0b92fcdf3a337b1e033"
+      "sha256": "8794fc95254453f1f7c3ccaeb0161303ad86182f63faefbe72154dca4df7bef2"
     },
     {
       "path": "assets/weather-coverage.js",
@@ -1974,7 +1974,7 @@
     },
     {
       "path": "assets/weather-detail-model.js",
-      "sha256": "08b1f04e9bd2913f6b80aa963116bc3749e2bc4ccf8cd599cb764ce62dbc85e2"
+      "sha256": "1e7353bd08d6509ee25902fe125bd12e9fa10ab0fd1398b6be9c2b041994734f"
     },
     {
       "path": "assets/weather-detail.css",
@@ -1982,7 +1982,7 @@
     },
     {
       "path": "assets/weather-detail.js",
-      "sha256": "2d92b9e13130c1eaf86531d2e9528c67ca5fe80e34f3007002b419e791bfbc0e"
+      "sha256": "82bc0ae67f72ebf7ca6c7f1f5ed71058df4bbd802c59d9d047fdbfd5914f3666"
     },
     {
       "path": "assets/weather-forecast-view.js",
@@ -2106,7 +2106,7 @@
     },
     {
       "path": "wash-weather/index.html",
-      "sha256": "7141d99a0a5b44fa1daa4f7ca6e0cfa1bc916a152233bd2b9ee4c398edfdd8ca"
+      "sha256": "d84875a114288851da9c6448c8815b7e477038f9374ca36931fa8af0e08da7f3"
     },
     {
       "path": "notice/current-location/index.html",
@@ -2122,7 +2122,7 @@
     },
     {
       "path": "functions/api/insights.js",
-      "sha256": "e5c22c883b1a0464b070769a3d8cd3ca4cde9a85dc722b846dcabc94ee909611"
+      "sha256": "b053ba5dd178836474dc187a843e4e25f283afbabf89986b00f44a014ca93ddc"
     },
     {
       "path": "functions/api/membership.js",
@@ -2210,7 +2210,7 @@
     },
     {
       "path": "functions/_lib/public-performance.js",
-      "sha256": "3128a3ca6dc98cc956bbbc936091bc7e643ff16003aa3e26b86760834c6e47c0"
+      "sha256": "459f6d78fd1f2732ccfaeff0d929500d4de0cbc1bc64373ca9f346b064d9e649"
     },
     {
       "path": "functions/_lib/request-proof.js",

@@ -79,7 +79,7 @@ export async function performanceAbout(context,{cache=globalThis.caches?.default
  const url=new URL(context.request.url),windowDay=day(now-9*3600000-10*60000);
  if(!['/','/index.html','/about','/about/'].includes(url.pathname))return context.next();
  // Cached HTML includes release-specific scripts; never serve a previous release's shell.
- const shell=encodeURIComponent(context.env.CF_PAGES_COMMIT_SHA||'20261222-weather-unified');
+ const shell=encodeURIComponent(context.env.CF_PAGES_COMMIT_SHA||'20261222-weather-final');
  const cacheKey=window=>new Request(url.origin+url.pathname+'?public-performance-window='+window+'&shell='+shell);
  const key=cacheKey(windowDay);
  const hit=await cache.match(key);
