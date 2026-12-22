@@ -320,7 +320,7 @@
     },
     {
       "path": "assets/insights.js",
-      "sha256": "d0a4074f7a6f9ad379f32232e5d9f996b5a256c02505d03951bceeb84b9795d1"
+      "sha256": "9ddc17e713f628e0f5ab1b2c1588dbbc64eb41befc38b75be27aab24dae5914d"
     },
     {
       "path": "assets/install-guide.js",
@@ -920,7 +920,7 @@
     },
     {
       "path": "functions/api/insights.js",
-      "sha256": "4f25106e920ba5572e62f18b8a72a2832d2d87b1a550634949895dbca990318e"
+      "sha256": "99f54afd6868dcaf135253238e3b9279fe20d11aa077e3759d7d6084f66fc304"
     },
     {
       "path": "functions/api/membership.js",
@@ -1506,7 +1506,7 @@
     },
     {
       "path": "assets/insights.js",
-      "sha256": "d0a4074f7a6f9ad379f32232e5d9f996b5a256c02505d03951bceeb84b9795d1"
+      "sha256": "9ddc17e713f628e0f5ab1b2c1588dbbc64eb41befc38b75be27aab24dae5914d"
     },
     {
       "path": "assets/install-guide.js",
@@ -2106,7 +2106,7 @@
     },
     {
       "path": "functions/api/insights.js",
-      "sha256": "4f25106e920ba5572e62f18b8a72a2832d2d87b1a550634949895dbca990318e"
+      "sha256": "99f54afd6868dcaf135253238e3b9279fe20d11aa077e3759d7d6084f66fc304"
     },
     {
       "path": "functions/api/membership.js",
