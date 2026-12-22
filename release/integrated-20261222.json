@@ -40,7 +40,7 @@
     },
     {
       "path": "index.html",
-      "sha256": "51d3974228d582f36fae9d00abf35cacd810943891038a127f233f0d611a8db8"
+      "sha256": "66075e57947fd08f3c44a26690476a93df8286e0c2d3fc3be5e8eabced0af2de"
     },
     {
       "path": "manifest.webmanifest",
@@ -284,7 +284,7 @@
     },
     {
       "path": "assets/fuel-trip-model.js",
-      "sha256": "19681e3a1a1120f19540183f17fd9b3e91afd713bee7f2cd905a9b9c2acd48e1"
+      "sha256": "969bb3f9912a1c8be852a72e5be573691b8e68a873330de3014934d7d4b4337d"
     },
     {
       "path": "assets/fuel-trip.js",
@@ -308,7 +308,7 @@
     },
     {
       "path": "assets/insight-display.js",
-      "sha256": "8390391f1cb0017440f7838b84a7d97fe3ae3191fac38fd91f2f631ed3f808d3"
+      "sha256": "5e2eadf5056049e5f670ddc5ea22b322f298b607771dbb5d2277a9693b05cbd8"
     },
     {
       "path": "assets/insight-model.js",
@@ -320,7 +320,7 @@
     },
     {
       "path": "assets/insights.js",
-      "sha256": "9ddc17e713f628e0f5ab1b2c1588dbbc64eb41befc38b75be27aab24dae5914d"
+      "sha256": "f3e82d13667308e231264b45064efd918778fa61df68603677849109b592ec6c"
     },
     {
       "path": "assets/install-guide.js",
@@ -420,11 +420,11 @@
     },
     {
       "path": "assets/nearby-economy.css",
-      "sha256": "42ef84e761bf187a3ebe8f388f11c9ba0aad7cbf562d388d71305f4972487869"
+      "sha256": "176d85ef14f460f73a5cd021ee9bae075e49b5856e9af2ae7deb22ad50747636"
     },
     {
       "path": "assets/nearby-economy.js",
-      "sha256": "d8a98c6bf9ab7f6effdfda7565bd714d3808ac0ad29c0bc1eb4e1e5e5435c4e7"
+      "sha256": "5dcac2efa6c0ee98557020a1e6e6fddd28bd8eaad2e9caff52e5082c7c6164b8"
     },
     {
       "path": "assets/nearby-list-layout.js",
@@ -436,7 +436,7 @@
     },
     {
       "path": "assets/nearby-rules.js",
-      "sha256": "b3c38bb6a45954b39466d7bdb9576c7ba6bdccd80bca059d80bef879fc78fbdc"
+      "sha256": "8ca83a3639b7f16bf17115876b1806d9a14d4168e2977b3d82e9065045b37e89"
     },
     {
       "path": "assets/nearby.css",
@@ -1226,7 +1226,7 @@
     },
     {
       "path": "index.html",
-      "sha256": "51d3974228d582f36fae9d00abf35cacd810943891038a127f233f0d611a8db8"
+      "sha256": "66075e57947fd08f3c44a26690476a93df8286e0c2d3fc3be5e8eabced0af2de"
     },
     {
       "path": "manifest.webmanifest",
@@ -1470,7 +1470,7 @@
     },
     {
       "path": "assets/fuel-trip-model.js",
-      "sha256": "19681e3a1a1120f19540183f17fd9b3e91afd713bee7f2cd905a9b9c2acd48e1"
+      "sha256": "969bb3f9912a1c8be852a72e5be573691b8e68a873330de3014934d7d4b4337d"
     },
     {
       "path": "assets/fuel-trip.js",
@@ -1494,7 +1494,7 @@
     },
     {
       "path": "assets/insight-display.js",
-      "sha256": "8390391f1cb0017440f7838b84a7d97fe3ae3191fac38fd91f2f631ed3f808d3"
+      "sha256": "5e2eadf5056049e5f670ddc5ea22b322f298b607771dbb5d2277a9693b05cbd8"
     },
     {
       "path": "assets/insight-model.js",
@@ -1506,7 +1506,7 @@
     },
     {
       "path": "assets/insights.js",
-      "sha256": "9ddc17e713f628e0f5ab1b2c1588dbbc64eb41befc38b75be27aab24dae5914d"
+      "sha256": "f3e82d13667308e231264b45064efd918778fa61df68603677849109b592ec6c"
     },
     {
       "path": "assets/install-guide.js",
@@ -1606,11 +1606,11 @@
     },
     {
       "path": "assets/nearby-economy.css",
-      "sha256": "42ef84e761bf187a3ebe8f388f11c9ba0aad7cbf562d388d71305f4972487869"
+      "sha256": "176d85ef14f460f73a5cd021ee9bae075e49b5856e9af2ae7deb22ad50747636"
     },
     {
       "path": "assets/nearby-economy.js",
-      "sha256": "d8a98c6bf9ab7f6effdfda7565bd714d3808ac0ad29c0bc1eb4e1e5e5435c4e7"
+      "sha256": "5dcac2efa6c0ee98557020a1e6e6fddd28bd8eaad2e9caff52e5082c7c6164b8"
     },
     {
       "path": "assets/nearby-list-layout.js",
@@ -1622,7 +1622,7 @@
     },
     {
       "path": "assets/nearby-rules.js",
-      "sha256": "b3c38bb6a45954b39466d7bdb9576c7ba6bdccd80bca059d80bef879fc78fbdc"
+      "sha256": "8ca83a3639b7f16bf17115876b1806d9a14d4168e2977b3d82e9065045b37e89"
     },
     {
       "path": "assets/nearby.css",

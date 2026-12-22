@@ -18,7 +18,7 @@ export function oilDisplayCopy(o,now=Date.now()){
  // Mention the week only with actual observations on both endpoints and every day between.
  const rows=o.nation?.chartPoints||[],week=recent?rows.filter(p=>p.day>=recent.base.day&&p.day<=recent.last.day):[];
  if(nation!=='insufficient'&&recent&&week.length===8){const moves=week.slice(1).map((p,i)=>p.price-week[i].price),direction=moves.every(x=>x<=0)&&moves.some(x=>x<0)?'하락':moves.every(x=>x>=0)&&moves.some(x=>x>0)?'상승':moves.every(x=>x===0)?'보합':null;if(direction){if(same&&!uncertainFlat&&direction==={up:'상승',down:'하락',flat:'보합'}[nation])text=world==='flat'?'최근 국제·국내 유가는 보합세이며, 국내 유가는 최근 일주일간 유지되고 있어요.':'국제·국내 유가 모두 '+direction+'세이며, 국내 유가는 최근 일주일에도 '+direction+' 흐름을 보이고 있어요.';else if(!same)text+=' 국내 유가는 최근 일주일간 '+direction+' 흐름을 보이고 있어요.';}}
- return {title,labels:{world:names[world],nation:names[nation]},text};
+ return {title,labels:{world:names[world],nation:names[nation]},text:text+' '+oilTimingAdvice(o)};
 }
 
 export function weeklyOilPoints(rows,now=Date.now()){
@@ -59,12 +59,30 @@ export function displayWeatherEffect(w,now=Date.now()){
  return 'unknown';
 }
 
-// Main card only: preserve the shared decisions and the internal weather view.
-export function mainWashCopy(w,now=Date.now()){
- const today=w.days?.[0],outlook=precipitationOutlook(w,now);
- if(today?.recommendation==='unknown'&&today.reason==='확보된 72시간 예보가 세차 추천 조건을 모두 충족하지 않아 추천을 보류해요.'&&outlook.complete72){
-  const pops=(w.hours||[]).filter(h=>Date.parse(h.at)>=now&&Date.parse(h.at)<=now+72*3600000).map(h=>h.pop).filter(Number.isFinite),max=Math.max(...pops);
-  if(max>20)return {title:'세차 전 강수 가능성을 확인해 주세요.',text:'향후 72시간 예보의 강수확률이 최대 '+max+'%로, 세차 추천 기준(20% 이하)을 넘는 시간대가 있어요.'};
- }
- return {title:w.title,text:w.text};
+// Copy only: consume the established classifications without calculating a new trend.
+export function oilTimingAdvice(o){
+ const w=o.world?.state||'insufficient',n=o.nation?.state||'insufficient';
+ const basic={down:'주유가 급하지 않다면 가격 추이를 조금 더 지켜보는 것도 좋겠어요.',up:'주유 계획이 있다면 가격이 더 오르기 전에 주변의 저렴한 주유소를 비교해 보세요.',flat:'유가가 비교적 안정적인 흐름을 보이고 있어요. 주변 주유소의 가격과 캐시백 혜택을 비교해 알뜰하게 주유해 보세요.'};
+ if(w==='insufficient'&&n==='insufficient')return '아직 유가 흐름을 판단하기 어려워요. 현재 주유소별 가격을 비교해 보세요.';
+ if(n==='insufficient')return '국내 유가 흐름은 확인이 더 필요해요. 현재 주유소별 가격과 캐시백 혜택을 비교해 보세요.';
+ if(w==='insufficient')return '국제 유가 흐름은 확인이 더 필요해요. '+(basic[n]||'현재 주유소별 가격을 비교해 보세요.');
+ if(w==='down'&&n==='up')return '국제유가는 하락하고 있지만 국내유가는 아직 상승세예요. 주유가 급하지 않다면 국내 가격 변화를 조금 더 지켜보세요.';
+ if(w==='up'&&n==='down')return '국내유가는 하락하고 있지만 국제유가는 상승세예요. 향후 가격 변동 가능성을 참고해 주유 계획을 세워 보세요.';
+ if(w===n){if(w==='flat'&&[o.world,o.nation].some(s=>s.conflictingPeriods||Math.abs(s.shortScore)>=1||Math.abs(s.monthScore)>=1))return '기간별 흐름이 엇갈려 한 방향으로 단정하기 어려워요. 현재 주유소별 가격과 캐시백 혜택을 비교해 보세요.';return basic[n]||'현재 주유소별 가격을 비교해 보세요.';}
+ if(n==='flat')return '국제유가는 '+(w==='up'?'상승':'하락')+'하고 국내유가는 비교적 안정적인 흐름이에요. 국제 흐름이 바로 반영된다고 단정하기보다는 주변 가격과 캐시백 혜택을 비교해 보세요.';
+ return '국제유가는 비교적 안정적이지만 국내유가는 '+(n==='up'?'상승':'하락')+'세예요. '+basic[n];
 }
+
+// Main-card presentation only. Shared recommendation rules and detail view stay intact.
+export function mainWashCopy(w,now=Date.now()){
+ const rules=insightRules.weather,today=w.days?.[0],outlook=precipitationOutlook(w,now),hours=w.forecastFresh?(w.hours||[]).filter(h=>Date.parse(h.at)>=Math.floor(now/3600000)*3600000&&Date.parse(h.at)<now+rules.horizonHours*3600000):[],candidate=hours.filter(h=>Date.parse(h.at)>=now&&Date.parse(h.at)<now+rules.candidateHours*3600000),phenomena=w.phenomena||[],has=type=>phenomena.some(p=>p.type===type),warnings=w.warningFresh?(w.localWarnings||[]).map(r=>r.text).join(' '):'';
+ const rain=!!outlook.next||w.currentFresh&&['rain','snow'].includes(w.current?.condition),cold=candidate.some(h=>Number.isFinite(h.temp)&&h.temp<=rules.freezeC)||!candidate.length&&Number.isFinite(today?.max)&&today.max<=rules.freezeC||w.currentFresh&&Number.isFinite(w.current?.temp)&&w.current.temp<=rules.freezeC||has('cold'),hot=candidate.some(h=>h.temp>=rules.hotC)||has('heat'),wind=hours.some(h=>h.wind>=rules.windMps)||has('wind')||/강풍/.test(warnings),dust=has('dust')||w.effect==='dust'||/황사/.test(warnings),fog=has('fog')||w.effect==='fog',severe=phenomena.some(p=>['typhoon','heavyRain','snowStorm'].includes(p.type))||/태풍|호우|대설/.test(warnings),pop=!rain&&hours.some(h=>Number.isFinite(h.pop)&&h.pop>20);
+ const airAt=Date.parse(w.air?.observedAt),airValid=Number.isFinite(airAt)&&airAt<=now&&now-airAt<=3*3600000,dayAir=(w.airForecast||[]).find(a=>a.day===today?.day&&Date.parse(a.issuedAt)<=now&&now-Date.parse(a.issuedAt)<=36*3600000),badAir=airValid&&(airGrade(w.air?.pm10,'PM10')>=3||airGrade(w.air?.pm25,'PM25')>=3)||dayAir?.grade>=3;
+ const conditions=[[severe,'기상특보'],[rain,'비·눈 예보'],[cold,'낮은 기온'],[badAir,'나쁜 대기질'],[dust,'황사'],[wind,'강한 바람'],[hot,'높은 기온'],[fog,'안개'],[pop,'강수 가능성']].filter(([active])=>active).map(([,label])=>label),missing=!w.forecastFresh||!today||!outlook.complete72||w.currentFresh===false||w.airFresh===false||w.warningFresh===false||/부족|없어|최신.*필요|갱신.*지연/.test(today?.reason||'');
+ if(!conditions.length){if(missing)return {title:'최신 날씨 정보를 확인 중이에요.',text:'일부 자료가 부족해 세차 안내를 확인하고 있어요.',note:'세차 전 최신 예보를 다시 살펴보세요.'};if(today.recommendation==='good')return {title:'오늘은 세차하기 좋은 날이에요.',text:'현재 확인된 기온과 대기질, 강수 예보가 세차에 무난해요.',note:''};return {title:'날씨를 고려해 세차 일정을 조절해 보세요.',text:'최신 기온과 대기질, 강수 예보를 함께 살펴보세요.',note:''};}
+ const title=severe?'날씨를 고려해 세차 일정을 조절해 보세요.':rain?'세차는 조금 미뤄도 좋겠어요.':conditions.length>1?'날씨를 고려해 세차 일정을 조절해 보세요.':cold?'세차 후 물기가 얼 수 있어요.':badAir||dust?'대기질이 좋지 않아 세차를 미뤄도 좋겠어요.':pop?'세차 전 강수 가능성을 확인해 주세요.':'날씨를 고려해 세차 일정을 조절해 보세요.';
+ const text=conditions.length>1?conditions.slice(0,2).join(' · ')+' 상황을 고려해 주세요.':severe?'기상특보와 이동 여건을 확인해 주세요.':rain?'가까운 예보에 비·눈 소식이 있어요.':cold?'낮은 기온과 결빙 가능성을 고려해 주세요.':badAir?'세차 후 차량이 다시 오염될 수 있어요.':dust?'황사가 예상되거나 관측되고 있어요.':wind?'강한 바람으로 옥외 세차가 불편할 수 있어요.':hot?'높은 기온으로 야외 세차가 부담될 수 있어요.':fog?'안개로 시야가 흐려질 수 있어요.':'향후 3일간 강수 가능성이 있어요.';
+ const note=missing?'일부 자료는 확인 중이니 최신 정보를 함께 살펴보세요.':severe?'옥외 시설 이용과 이동에 유의해 주세요.':cold?'세차 뒤 남은 물기는 꼼꼼히 닦아 주세요.':badAir||dust?'대기질이 나아진 뒤 세차 일정을 살펴보세요.':wind?'먼지가 다시 쌓일 수 있으니 바람이 잦아든 뒤를 살펴보세요.':hot?'더운 시간대를 피하고 그늘에서 쉬어가세요.':fog?'이동 시 시야와 도로 상황을 살펴보세요.':rain?'강수가 지난 뒤의 예보를 확인해 보세요.':'세차 직전의 최신 예보를 살펴보세요.';
+ return {title,text,note};
+}
+

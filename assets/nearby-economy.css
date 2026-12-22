@@ -17,3 +17,5 @@
 #nearbyCard.nearby-economy .nearby-name{gap:4px}#nearbyCard.nearby-economy .nearby-cashback{flex:none}@media(max-width:420px){#nearbyCard .nearby-row,#nearbyCard.nearby-economy .nearby-row{grid-template-columns:18px minmax(0,1fr) 32px 56px;gap:4px}}
 
 @media(max-width:359px){#nearbyCard .nearby-row,#nearbyCard.nearby-economy .nearby-row{grid-template-columns:16px minmax(0,1fr) 30px 52px;gap:3px}}
+
+.nearby-economy-wheel{touch-action:pan-y;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain}
