@@ -34,13 +34,25 @@ export async function reconcileQuota(env,{externalCalls,pause},now){
  return quotaState(env,now);
 }
 // Short-lived clearance issued after account metrics are measured, never inferred from local SQLite.
+// Explicit bounded operating budgets, not the paid plan's included allowance.
+// Paid: observed account reads reached 5M/day; reserve 1.69M reads and
+// 253,500 writes for the 169-call daily plan at existing conservative costs.
+// 12M reads / 300k writes are operational stop limits; actual usage is rechecked.
+export function capacityPolicy(env){
+ const mode=env.FUEL_CAPACITY_MODE||'free';
+ if(!['free','paid'].includes(mode))throw Error('invalid_capacity_mode');
+ return mode==='paid'
+  ?{id:'20261223:paid',requests:160000,reads:12000000,writes:300000,queue:16000,approvalRequests:160000,approvalReads:12000000,approvalWrites:300000,approvalQueue:16000}
+  :{id:'20261223:free',requests:80000,reads:4000000,writes:80000,queue:8000,approvalRequests:100000,approvalReads:5000000,approvalWrites:100000,approvalQueue:10000};
+}
 export async function approveCapacity(env,input,now){
+ const policy=capacityPolicy(env);
  const keys=['observedAt','maxAttempts','workerRequestsRemaining','d1ReadsRemaining','d1WritesRemaining','queueOperationsRemaining','storageBytesRemaining'];
  if(keys.some(k=>!Number.isSafeInteger(input[k])||input[k]<0)||input.observedAt>now||now-input.observedAt>300000||input.maxAttempts<1||input.maxAttempts>300)throw Error('invalid_capacity_snapshot');
- if(input.workerRequestsRemaining>100000||input.d1ReadsRemaining>5000000||input.d1WritesRemaining>100000||input.queueOperationsRemaining>10000||input.storageBytesRemaining>500*1024*1024)throw Error('invalid_capacity_snapshot');
+ if(input.workerRequestsRemaining>policy.approvalRequests||input.d1ReadsRemaining>policy.approvalReads||input.d1WritesRemaining>policy.approvalWrites||input.queueOperationsRemaining>policy.approvalQueue||input.storageBytesRemaining>500*1024*1024)throw Error('invalid_capacity_snapshot');
  const safe=Math.min(Math.floor(input.workerRequestsRemaining/3),Math.floor(input.d1ReadsRemaining/10000),Math.floor(input.d1WritesRemaining/1500),Math.floor(input.queueOperationsRemaining/6));
  if(input.storageBytesRemaining<10*1024*1024||input.maxAttempts>safe)throw Error('capacity_headroom_insufficient');
- const out=await env.FUEL_DB.batch([env.FUEL_DB.prepare("UPDATE fuel_controls SET capacity_until=?,capacity_remaining=? WHERE id=1 AND ?>COALESCE((SELECT json_extract(value,'$.observedAt') FROM fuel_meta WHERE key='capacity_snapshot'),0)").bind(input.observedAt+900000,input.maxAttempts,input.observedAt),env.FUEL_DB.prepare("INSERT INTO fuel_meta SELECT 'capacity_snapshot',? WHERE changes()>0 ON CONFLICT(key) DO UPDATE SET value=excluded.value").bind(JSON.stringify(input))]);
+ const out=await env.FUEL_DB.batch([env.FUEL_DB.prepare("UPDATE fuel_controls SET capacity_until=?,capacity_remaining=? WHERE id=1 AND ?>COALESCE((SELECT json_extract(value,'$.observedAt') FROM fuel_meta WHERE key='capacity_snapshot'),0)").bind(input.observedAt+900000,input.maxAttempts,input.observedAt),env.FUEL_DB.prepare("INSERT INTO fuel_meta SELECT 'capacity_snapshot',? WHERE changes()>0 ON CONFLICT(key) DO UPDATE SET value=excluded.value").bind(JSON.stringify({...input,policy:policy.id}))]);
  if(!out[0].meta.changes)throw Error('capacity_snapshot_replayed');
  return {capacityUntil:input.observedAt+900000,capacityRemaining:input.maxAttempts};
 }
