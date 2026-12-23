@@ -67,7 +67,11 @@ export async function handleMetrics({request,env,operatorRoute=false},deps={}){
    await authorize(request,env);if(request.method!=='POST')fail(405,'method_not_allowed');origin(request,env);
    if(!env.OPS_COLLECTOR)return json({error:'collector_unconfigured'},503);
    const u=new URL(request.url);u.pathname='/internal/ops-refresh';u.search='';
-   return env.OPS_COLLECTOR.fetch(new Request(u,{method:'POST',headers:request.headers}));
+   const response=await env.OPS_COLLECTOR.fetch(new Request(u,{method:'POST',headers:request.headers}));
+   // The caller already passed Access above. A downstream service denial is
+   // a collector failure, not proof that the operator's browser session expired.
+   if([401,403].includes(response.status))return json({error:'collector_authorization_failed'},503);
+   return response;
   }
   if(route==='config'&&request.method==='GET')return json({enabled:configured(env),version:1,timezone:'Asia/Seoul',visitor_tracking:false,visitClassificationEnabled:configured(env)&&visitFeatureEnabled(env,'METRICS_VISIT_CLASSIFICATION_ENABLED'),homeLaunchEnabled:configured(env)&&visitFeatureEnabled(env,'METRICS_HOME_LAUNCH_ENABLED')});
   if(['daily-report','reports'].includes(route)){

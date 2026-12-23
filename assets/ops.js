@@ -53,7 +53,7 @@ function render(data){
  // First-party test metrics stay separate from actual traffic sources.
  // Never use the separate opening snapshot or feature events for these cards.
 }
-function expired(){version++;for(const request of dashboardRequests.values())request.controller.abort();dashboardRequests.clear();citizenVersion++;lastSources=null;lastData=null;render(null);$('sessionNotice').hidden=false;$('citizenRows').replaceChildren();$('reportContent').textContent='관리자 재인증 후 다시 조회해 주세요.';}
+function expired(showNotice=true){version++;for(const request of dashboardRequests.values())request.controller.abort();dashboardRequests.clear();citizenVersion++;lastSources=null;lastData=null;render(null);$('sessionNotice').hidden=!showNotice;$('citizenRows').replaceChildren();$('reportContent').textContent='관리자 재인증 후 다시 조회해 주세요.';}
 async function read(route){const response=await fetch('/ops/api/metrics/'+route,{cache:'no-store',credentials:'same-origin'});if(response.status===401||response.status===403){expired();throw Error('인증 필요 또는 만료');}const data=await response.json();if(!response.ok)throw Error(data.error||'조회 실패');return data;}
 function dashboardRequest(route,range){
  const key=route+'?'+range,existing=dashboardRequests.get(key);if(existing)return existing.promise;
@@ -87,9 +87,18 @@ async function loadCitizen(){
 setupCitizenFilters(loadCitizen);$('loadCitizen').onclick=loadCitizen;$('loadReport').onclick=async()=>{try{const day=$('opsEnd').value===today?new Date(Date.parse(today)-86400000).toISOString().slice(0,10):$('opsEnd').value;const saved=await read('reports?day='+day);const data=saved.report||await read('daily-report?day='+day);$('reportContent').textContent=formatOperatingReport(data);}catch(error){$('reportContent').textContent=error.message;}};
 const periods=setupPeriods({getApplied:()=>applied,onApply:value=>{applied=value;defaultDashboard=value.defaultDashboard;load();if(currentView==='citizen')loadCitizen();}});
 let collectionPending;
-async function refreshCollection(){if(collectionPending)return collectionPending;collectionPending=(async()=>{try{const r=await fetch('/ops/api/metrics/refresh',{method:'POST',credentials:'same-origin',cache:'no-store'});if([401,403].includes(r.status)){expired();return;}if(!r.ok)throw Error();}catch{$('collectionState').textContent='최신 통계 수집 실패 · 기존 정상 자료를 표시합니다.';}finally{collectionPending=null;}})();return collectionPending;}
-$('opsRefresh').onclick=async()=>{await refreshCollection();load();if(currentView==='citizen')loadCitizen();if(currentView==='performance')loadPerformance();};$('opsCsv').onclick=()=>{const query=params();query.set('kind',$('opsCsvKind').value);location.href='/ops/api/metrics/csv?'+query;};
+async function refreshCollection(){
+ if(collectionPending)return collectionPending;const ticket=version;
+ collectionPending=(async()=>{try{
+  const r=await fetch('/ops/api/metrics/refresh',{method:'POST',credentials:'same-origin',cache:'no-store'});
+  if(ticket!==version)return false;
+  if([401,403].includes(r.status)){expired();return false;}
+  if(!r.ok)throw Error();return true;
+ }catch{if(ticket!==version)return false;$('collectionState').textContent='최신 통계 수집 실패 · 기존 정상 자료를 표시합니다.';return true;}finally{collectionPending=null;}})();return collectionPending;
+}
+$('opsRefresh').onclick=async()=>{if(!await refreshCollection())return;load();if(currentView==='citizen')loadCitizen();if(currentView==='performance')loadPerformance();};$('opsCsv').onclick=()=>{const query=params();query.set('kind',$('opsCsvKind').value);location.href='/ops/api/metrics/csv?'+query;};
 let performanceVersion=0;async function loadPerformance(){const ticket=++performanceVersion;try{const data=await read('achievements');if(ticket===performanceVersion)renderPerformance(data);}catch(error){if(ticket===performanceVersion)$('performanceCoverage').textContent='조회하지 못했습니다: '+error.message;}}
 if(location.hostname==='127.0.0.1')$('opsLogout').href='/ops/logout';$('opsLogout').addEventListener('click',()=>expired());
-window.addEventListener('pagehide',()=>expired());
-setupFuelPanel();showView('dashboard');render(null);refreshCollection().finally(load);
+window.addEventListener('pagehide',()=>expired(false));
+window.addEventListener('pageshow',event=>{if(event.persisted){$('sessionNotice').hidden=true;refreshCollection().then(ok=>{if(ok)load();});}});
+setupFuelPanel();showView('dashboard');render(null);refreshCollection().then(ok=>{if(ok)load();});

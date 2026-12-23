@@ -20,6 +20,23 @@ f.close();console.log('PASS UTC/KST 09:00 catch-up report, disabled-by-default A
 import {test} from 'node:test';
 import {collectOperations,pruneOperations} from '../functions/_lib/operations-schedule.js';
 import {handleMetrics} from '../functions/_lib/metrics.js';
+import vm from 'node:vm';
+test('operator refresh keeps navigation silent and real auth denial visible',async()=>{
+ const source=fs.readFileSync('assets/ops.js','utf8'),nodes=new Map(),node=id=>{if(!nodes.has(id))nodes.set(id,{hidden:true,textContent:'',replaceChildren(){}});return nodes.get(id);};
+ const context=vm.createContext({version:0,citizenVersion:0,lastSources:{},lastData:{},dashboardRequests:new Map(),$:node,render(){},fetch:async()=>new Response('{}',{status:403})});
+ vm.runInContext(source.slice(source.indexOf('function expired('),source.indexOf('async function read('))+'\nlet collectionPending;\n'+source.slice(source.indexOf('async function refreshCollection('),source.indexOf("$('opsRefresh').onclick=async")),context);
+ vm.runInContext('expired(false)',context);assert.equal(node('sessionNotice').hidden,true);assert.equal(context.lastData,null);
+ assert.equal(await vm.runInContext('refreshCollection()',context),false);assert.equal(node('sessionNotice').hidden,false);
+ node('sessionNotice').hidden=true;context.fetch=async()=>new Response('{}',{status:503});assert.equal(await vm.runInContext('refreshCollection()',context),true);assert.equal(node('sessionNotice').hidden,true);
+ let resolve;context.fetch=()=>new Promise(r=>resolve=r);const pending=vm.runInContext('refreshCollection()',context);context.version++;resolve(new Response('{}',{status:403}));assert.equal(await pending,false);assert.equal(node('sessionNotice').hidden,true);
+ assert(source.includes("pagehide',()=>expired(false)"));
+ const html=fs.readFileSync('ops/index.html','utf8');assert(html.includes('href="https://daejeongasmap.kr/" target="_blank"'));assert(!html.includes('href="/ops/map/" target="_blank"'));
+});
+test('operator refresh preserves caller auth checks and distinguishes downstream denial',async()=>{
+ const origin='http://127.0.0.1:8802',token='isolated-local-admin-token-long-enough',env={LOCAL_TEST_MODE:'true',PUBLIC_ORIGIN:origin,LOCAL_ADMIN_TEST_TOKEN:token,OPS_COLLECTOR:{fetch:async()=>new Response('{}',{status:403})}},request=new Request(origin+'/api/metrics/refresh',{method:'POST',headers:{Origin:origin,'X-Local-Admin':token}});
+ assert.equal((await handleMetrics({request,env,operatorRoute:true})).status,503);
+ assert.equal((await handleMetrics({request:new Request(origin+'/api/metrics/refresh',{method:'POST',headers:{Origin:origin}}),env,operatorRoute:true})).status,403);
+});
 function scopedFixture(){const fixture=createDatabase();fixture.sql.exec(fs.readFileSync('migrations/operations-002.sql','utf8'));return fixture;}
 test('scoped daily scheduler, bounded retries, shared lease and authenticated refresh',async()=>{
  const f=scopedFixture(),now=Date.parse('2026-12-23T09:00:00+09:00'),env={METRICS_DB:f.DB,OPS_COLLECTOR_ENABLED:'true'};let calls=0;
