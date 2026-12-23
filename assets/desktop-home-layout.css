@@ -1,6 +1,8 @@
 /* Latest approved PC layout; preserve the existing mobile presentation. */
 @media(min-width:768px) and (hover:hover) and (pointer:fine){
- .approved-banner-wrap,body:not(.map-fullscreen)>main.wrap{width:min(calc(100% - 40px),980px);max-width:none}
+ :root{--desktop-content-width:min(calc(100% - 40px),980px)}
+ .approved-banner-wrap,body:not(.map-fullscreen)>main.wrap{width:var(--desktop-content-width);max-width:none}
+ body>.dock{width:var(--desktop-content-width);max-width:none;left:50%;right:auto;transform:translateX(-50%);box-sizing:border-box}
  .approved-banner-art{aspect-ratio:974/220}
  .approved-banner-art img{position:static;display:block;width:100%;height:auto;max-width:100%;aspect-ratio:974/220;object-fit:contain}
  #search-section,body.map-fullscreen #search-section{box-sizing:border-box;display:grid;grid-template-columns:minmax(248px,.95fr) minmax(0,1.05fr);gap:6px 12px;align-items:center;padding:10px;background:var(--bg)}

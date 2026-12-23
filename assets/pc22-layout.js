@@ -21,8 +21,10 @@
   if(enabled('main')){
    if(!box){box=columns(host.parentElement,'home');host.before(box);}
    const [left,right]=box.children;left.classList.add('desktop-home-left');right.classList.add('desktop-home-right');
-   box.classList.add('pc22-home-sequence');
-   [oil,weather,...ids.map(id=>document.getElementById(id))].forEach(n=>place(left,n));
+   // Keep the approved independent columns; mobile uses only the original anchors.
+   box.classList.remove('pc22-home-sequence');
+   [oil,document.getElementById('fuelTripComparison'),document.getElementById('ontongFaqHighlights')].forEach(n=>place(left,n));
+   [weather,document.getElementById('fuelCalculator'),document.getElementById('feedbackLookupHome'),document.getElementById('feedback')].forEach(n=>place(right,n));
   }else if(box){[oil,weather,...ids.map(id=>document.getElementById(id))].filter(Boolean).forEach(restore);box.remove();}
  }
  function weatherPage(){

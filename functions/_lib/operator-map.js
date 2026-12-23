@@ -4,13 +4,14 @@ import {handleMetrics} from './metrics.js';
 import {handle as citizen} from './citizen.js';
 import {handleFuel} from './fuel/api.js';
 import {onRequest as place} from '../api/place.js';
+import {onRequest as insights} from '../api/insights.js';
 export const operatorPrefix='/ops/map';
 export const operatorHeaders={'Cache-Control':'private, no-store, no-transform','X-Robots-Tag':'noindex, nofollow, noarchive','Referrer-Policy':'no-referrer','X-Content-Type-Options':'nosniff','X-Frame-Options':'DENY'};
-export function isPublicPage(path){return /^\/(?:index\.html|faq(?:\.html|\/)?|(?:about|car-washes|membership|cashback-guide|contact|notice|privacy|sources|terms|updates)\/?|notice\/(?:current-location)\/?)?$/.test(path);}
+export function isPublicPage(path){return /^\/(?:index\.html|faq(?:\.html|\/)?|(?:about|car-washes|membership|cashback-guide|contact|notice|privacy|sources|terms|updates|oil-outlook|wash-weather|ontong)\/?|notice\/(?:current-location)\/?)?$/.test(path);}
 export function operatorHtml(html){
  // Read the same live asset. Never create a second map/data copy.
  return html.replace(/<script\b[^>]*src=["'][^"']*(?:cloudflareinsights\.com\/[^"']*|\/assets\/metrics-client\.js[^"']*)["'][^>]*>[\s\S]*?<\/script>/gi,'')
- .replace(/<head([^>]*)>/i,'<head$1><meta name="gasmap-operator-mode" content="excluded"><script src="/assets/operator-map.js?v=20261203-api-auth"></script>')
+ .replace(/<head([^>]*)>/i,'<head$1><meta name="gasmap-operator-mode" content="excluded"><script src="/assets/operator-map.js?v=20261223-six"></script>')
  .replaceAll('location.assign(pageRoutes[key])','location.assign(window.GasOperatorMode.url(pageRoutes[key]))');
 }
 export async function handleOperatorMap(context,deps={}){
@@ -28,6 +29,7 @@ export async function handleOperatorMap(context,deps={}){
  }else if(path.startsWith('/api/citizen/'))response=await (deps.citizen||citizen)(scoped);
  else if(path==='/api/membership')response=Response.json(await readMembership(context.env.DB));
  else if(path==='/api/fuel/prices')response=await handleFuel(scoped);
+ else if(path==='/api/insights')response=await (deps.insights||insights)(scoped);
  else if(path==='/api/place')response=await (deps.place||place)(scoped);
  else if(isPublicPage(path)){
   if(!['GET','HEAD'].includes(context.request.method))return new Response('Method not allowed',{status:405,headers:operatorHeaders});

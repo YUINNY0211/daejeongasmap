@@ -2,7 +2,13 @@ let serviceScrollCleanup=null;
 function scrollService(node,behavior="instant"){
  serviceScrollCleanup?.();let observer=null,timer=null,frame=null;
  const stop=()=>{observer?.disconnect();clearTimeout(timer);cancelAnimationFrame(frame);for(const event of ['wheel','touchstart','pointerdown','keydown'])window.removeEventListener(event,stop);};serviceScrollCleanup=stop;
- const align=mode=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>window.scrollTo({top:node.getBoundingClientRect().top+scrollY-24,behavior:mode}));};
+ const mobile=matchMedia('(max-width:767px), (hover:none) and (pointer:coarse)').matches;
+ const align=mode=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{
+  // Let the browser resolve the actual scroll container and visual viewport.
+  // Immediate native alignment avoids competing smooth-scroll targets during expansion.
+  if(mobile)node.scrollIntoView({block:'start',inline:'nearest',behavior:'instant'});
+  else window.scrollTo({top:node.getBoundingClientRect().top+scrollY-24,behavior:mode});
+ });};
  // Briefly follow initial layout shifts, and yield immediately to user input.
  if('ResizeObserver'in window){observer=new ResizeObserver(()=>align('instant'));observer.observe(document.body);observer.observe(document.querySelector('main.wrap')||node);observer.observe(node);}
  for(const event of ['wheel','touchstart','pointerdown','keydown'])window.addEventListener(event,stop,{passive:true});timer=setTimeout(stop,3000);align(behavior);

@@ -50,3 +50,5 @@
 #fuelCalculator[data-calculator-context="map"]>.calc-title,
 #fuelCalculator[data-calculator-context="map"]>.calc-preview,
 #fuelCalculator[data-calculator-context="map"] .calc-station-picker{display:none}
+
+@media(max-width:767px), (hover:none) and (pointer:coarse){#fuelCalculator{scroll-margin-top:24px}}

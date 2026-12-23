@@ -2,7 +2,7 @@
 (()=>{
  const prefix='/ops/map';
  if(!location.pathname.startsWith(prefix)||!document.querySelector('meta[name="gasmap-operator-mode"][content="excluded"]'))return;
- const pages=/^\/(?:index\.html|faq(?:\.html|\/)?|(?:about|car-washes|membership|cashback-guide|contact|notice|privacy|sources|terms|updates)\/?|notice\/current-location\/?)?$/;
+ const pages=/^\/(?:index\.html|faq(?:\.html|\/)?|(?:about|car-washes|membership|cashback-guide|contact|notice|privacy|sources|terms|updates|oil-outlook|wash-weather|ontong)\/?|notice\/current-location\/?)?$/;
  function url(value){const u=new URL(value,location.href);if(u.origin===location.origin&&pages.test(u.pathname))u.pathname=prefix+u.pathname;return u.href;}
  window.GasOperatorMode=Object.freeze({excluded:true,url});
  window.GasMetrics=Object.freeze({record(){},flush(){}});
