@@ -1,0 +1,24 @@
+import fs from 'node:fs';import assert from 'node:assert/strict';import {DatabaseSync} from 'node:sqlite';
+import {queryStationPrevious,refreshStationComparison,readStationPrevious} from '../functions/_lib/fuel/station-comparison.js';
+import {preservePreviousStationDay} from '../functions/_lib/fuel/station-history.js';
+import {finishJob} from '../functions/_lib/fuel/store.js';
+const s=new DatabaseSync(':memory:'),c=new URL('../',import.meta.url);for(const f of ['fuel-001.sql','fuel-003.sql','fuel-004.sql','fuel-005.sql','fuel-006.sql'])s.exec(fs.readFileSync(new URL('migrations/'+f,c),'utf8'));
+const queries=[];function prepare(q,args=[]){return {bind(...v){return prepare(q,v);},async all(){queries.push(q);return {results:s.prepare(q).all(...args)};},async first(){queries.push(q);return s.prepare(q).get(...args)||null;},async run(){queries.push(q);return {meta:{changes:Number(s.prepare(q).run(...args).changes)}};}};}const db={prepare};
+const key='station:17:A0016582:B027',now=Date.parse('2026-12-23T01:30:00+09:00'),old=Date.parse('2026-12-21T19:30:20+09:00'),at=Date.parse('2026-12-22T12:30:28+09:00');
+s.prepare("INSERT INTO fuel_prices(key,kind,region,uni_id,fuel,price,collected_at,observation_slot) VALUES(?,'station','17','A0016582','B027',2199,?,'12:30')").run(key,at);
+s.prepare("INSERT INTO fuel_price_history(key,kind,region,uni_id,fuel,price,collected_at) VALUES(?,'station','17','A0016582','B027',1799,?)").run(key,old-86400000);
+s.prepare("INSERT INTO fuel_station_daily VALUES(?,'A0016582','B027',1799,?,'2026-12-21','scheduled:2026-12-21T19:30')").run(key,old);
+const rows=s.prepare('SELECT * FROM fuel_prices').all(),before=await queryStationPrevious(db);assert.equal(JSON.parse(before[0].daily_previous).collected_at,old);
+await refreshStationComparison(db);queries.length=0;assert.equal(JSON.stringify(await readStationPrevious(db,rows)),JSON.stringify(before));assert.equal(queries.length,1);assert(!queries.some(q=>q.includes('FROM fuel_station_daily')));
+assert.deepEqual(await readStationPrevious(db,rows.map(r=>({...r,price:1799}))),before);assert(queries.some(q=>q.includes('FROM fuel_station_daily')));
+const fallback=await preservePreviousStationDay(db,now);assert.equal(fallback.accepted,1);const restored=s.prepare("SELECT * FROM fuel_station_daily WHERE observation_day='2026-12-22'").get();assert.equal(restored.price,2199);assert.equal(restored.collected_at,at);assert.equal(restored.source_ref,'fallback:last_success:scheduled:2026-12-22T12:30');assert.equal(s.prepare("SELECT COUNT(*) n FROM fuel_meta WHERE key='station_comparison_v1'").get().n,0);
+assert.equal((await preservePreviousStationDay(db,now)).accepted,0);assert.equal(s.prepare('SELECT price FROM fuel_prices').get().price,2199);
+// Existing evening representative always wins, and yesterday never receives an older-day price.
+s.prepare("DELETE FROM fuel_meta WHERE key LIKE 'station_daily_finalized:%'").run();s.prepare("UPDATE fuel_station_daily SET price=1800,source_ref='scheduled:2026-12-22T19:30' WHERE observation_day='2026-12-22'").run();await preservePreviousStationDay(db,now);assert.equal(s.prepare("SELECT price FROM fuel_station_daily WHERE observation_day='2026-12-22'").get().price,1800);
+assert(s.prepare('EXPLAIN QUERY PLAN SELECT price FROM fuel_station_daily WHERE key=? AND collected_at<? ORDER BY collected_at DESC LIMIT 1').all(key,now).some(r=>r.detail.includes('COVERING INDEX fuel_station_daily_previous')));
+db.batch=async items=>{s.exec('BEGIN');try{const out=[];for(const item of items)out.push(await item.run());s.exec('COMMIT');return out;}catch(e){s.exec('ROLLBACK');throw e;}};
+s.prepare("INSERT INTO fuel_runs(id,slot,started_at,lease_until,state,expected) VALUES('run','2026-12-23T01:30',?,?,'running',1)").run(now,now+60000);
+s.prepare("INSERT INTO fuel_jobs(id,run_id,query_id,query_json,state,active_attempt) VALUES('job','run',1,'{}','running','attempt')").run();
+await finishJob(db,{id:'job',run_id:'run'},'attempt','success',null,now);assert.equal(s.prepare("SELECT value FROM fuel_meta WHERE key='trend_generation_v1'").get().value,String(now));
+await finishJob(db,{id:'job',run_id:'run'},'attempt','success',null,now+1000);assert.equal(s.prepare("SELECT value FROM fuel_meta WHERE key='trend_generation_v1'").get().value,String(now));assert.equal(s.prepare("SELECT completed FROM fuel_runs WHERE id='run'").get().completed,1);
+const out={passed:['latest real daily comparison','persisted cache avoids repeated history query','changed price bypasses cache','next-day fallback preserves actual timestamp and source','fallback invalidates comparison cache','idempotent fallback','19:30 data protected','current prices unchanged','covering index used','collection completion builds both caches once despite duplicate delivery'],networkCalls:0};console.log(JSON.stringify(out));s.close();

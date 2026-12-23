@@ -1,3 +1,4 @@
+import {readStationPrevious,refreshStationComparison} from './station-comparison.js';
 import {saveStationChanges,saveStationDaily,priorStationSample} from './station-history.js';
 import {historyContext,historyRows,stationMovement,kstDay} from './history.js';
 import {periodFor,makeSnapshot,nextCollection,codes,slots,slotAt,dispatchReady} from './contract.js';
@@ -81,7 +82,13 @@ export async function finishJob(db,job,attempt,state,error,now){
  const final=['success','failed','blocked'].includes(state),where=attempt?'active_attempt=?':'lease_until<=?';
  await db.batch([db.prepare('UPDATE fuel_jobs SET state=?,error=?,lease_until=0,finished_at=? WHERE id=? AND state NOT IN (\'success\',\'failed\',\'blocked\') AND '+where).bind(state,error||null,final?now:null,job.id,attempt||now),db.prepare('UPDATE fuel_runs SET completed=completed+?,failed=failed+? WHERE id=? AND changes()>0').bind(final?1:0,state==='success'||!final?0:1,job.run_id)]);
  const run=await db.prepare('SELECT * FROM fuel_runs WHERE id=?').bind(job.run_id).first();
- if(run?.completed>=run?.expected){await db.batch([db.prepare('UPDATE fuel_runs SET state=?,finished_at=? WHERE id=?').bind(run.failed===run.expected?'failed':run.failed?'partial':'success',now,run.id),db.prepare('DELETE FROM fuel_lock WHERE run_id=?').bind(run.id)]);}
+ if(run?.completed>=run?.expected){
+  const completed=await db.batch([db.prepare("UPDATE fuel_runs SET state=?,finished_at=? WHERE id=? AND state='running'").bind(run.failed===run.expected?'failed':run.failed?'partial':'success',now,run.id),db.prepare('DELETE FROM fuel_lock WHERE run_id=?').bind(run.id)]);
+  if(completed[0].meta.changes){
+   try{await refreshStationComparison(db);}catch{console.warn('station_comparison_refresh_failed');}
+   try{await db.prepare("INSERT INTO fuel_meta(key,value) VALUES('trend_generation_v1',?) ON CONFLICT(key) DO UPDATE SET value=excluded.value").bind(String(now)).run();}catch{console.warn('trend_generation_refresh_failed');}
+  }
+ }
 }
 export async function publicSnapshot(env,now=Date.now()){
  if(!env.FUEL_DB)throw Error('fuel_unconfigured');
@@ -89,9 +96,7 @@ export async function publicSnapshot(env,now=Date.now()){
  const run=await env.FUEL_DB.prepare('SELECT * FROM fuel_runs ORDER BY started_at DESC LIMIT 1').first();
  const day=slotAt(now).day;let due=0;
  for(let n=-1;n<=0;n++)for(const slot of slots){const date=new Date(Date.parse(day+'T00:00:00Z')+n*86400000).toISOString().slice(0,10),t=Date.parse(date+'T'+slot+':00+09:00');if(t<=now)due=Math.max(due,t);}
- const historyPrevious="SELECT p.key,(SELECT json_object('key',h.key,'price',h.price,'collected_at',h.collected_at) FROM fuel_price_history h WHERE h.key=p.key AND h.series_basis IN ('observation','archive_observation') AND h.collected_at<p.collected_at ORDER BY h.collected_at DESC LIMIT 1) previous";
- let previous;try{previous=(await env.FUEL_DB.prepare(historyPrevious+",(SELECT json_object('key',d.key,'price',d.price,'collected_at',d.collected_at) FROM fuel_station_daily d WHERE d.key=p.key AND d.collected_at<p.collected_at ORDER BY d.collected_at DESC LIMIT 1) daily_previous FROM fuel_prices p WHERE p.kind='station'").all()).results;}
- catch(e){if(!String(e.message).includes('no such table: fuel_station_daily'))throw e;previous=(await env.FUEL_DB.prepare(historyPrevious+" FROM fuel_prices p WHERE p.kind='station'").all()).results;}
+ const previous=await readStationPrevious(env.FUEL_DB,rows);
  const prior=new Map(previous.filter(r=>r.previous).map(r=>[r.key,JSON.parse(r.previous)]));
  for(const r of previous)if(r.daily_previous){const daily=JSON.parse(r.daily_previous);if(!prior.has(r.key)||daily.collected_at>prior.get(r.key).collected_at)prior.set(r.key,daily);}
  if(env.FUEL_STATION_HISTORY_ENABLED==='true'||env.LOCAL_REVIEW==='true'){

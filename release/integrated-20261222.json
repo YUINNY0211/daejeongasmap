@@ -2250,7 +2250,7 @@
     },
     {
       "path": "functions/_lib/fuel/capacity.js",
-      "sha256": "e447bd9c20a76bb1133438538bdf7cba229ec77060e3819ca22f67656572ce5f"
+      "sha256": "6523cf09fee51c4276211c470239fbf2df00fe1547b014b30f24147c4bcb3c81"
     },
     {
       "path": "functions/_lib/fuel/collector.js",
@@ -2274,11 +2274,11 @@
     },
     {
       "path": "functions/_lib/fuel/station-history.js",
-      "sha256": "57cde98b5cf9b38a4a7eb7f432d71a6131bf525be5d00be4ca178814e07088c5"
+      "sha256": "d6dd2458106da33b1df98bf15313958bdedb1725a00290a42cb2509c7e5a6e91"
     },
     {
       "path": "functions/_lib/fuel/store.js",
-      "sha256": "3f0fc6ba66dce058600367e66bfd5c0d2efddb7ba401d57b6e9a7c5b5f0e8da1"
+      "sha256": "83483394ba81a9a6d7d982ff4a8ab1f5911caf769a4531e705cb4499f79b9f65"
     },
     {
       "path": "functions/_lib/fuel/trends.js",
@@ -2322,7 +2322,7 @@
     },
     {
       "path": "functions/api/fuel/trends.js",
-      "sha256": "471d92a91e92be647b769e0293847d7df3d5a4570a6809e26dac946d077d6157"
+      "sha256": "35c3ff003f6c26074b4d61e820e2879328ed11019a3639a576cd8bbb1305d0ff"
     },
     {
       "path": "functions/api/metrics/[[path]].js",
@@ -2390,11 +2390,11 @@
     },
     {
       "path": "workers/fuel/index.js",
-      "sha256": "15c3957bcbe287837bb9a954413c615a69b55ae8c25cb74e391ff4762c40616b"
+      "sha256": "2f2748ebee4620d7e2c198c04ff5c92eed8a17bf03ec821f0285b759c21f1ffb"
     },
     {
       "path": "workers/fuel/production.example.toml",
-      "sha256": "49f1d0a03e77e5e9f18ce9ed5d5b86893100fcc603ff62664ac4d224e86c2eca"
+      "sha256": "43a7cbc2c08d35c806add998620fb1311e53e7c520fad8b47bbbc65b8258c81c"
     },
     {
       "path": "workers/fuel/wrangler.example.toml",
@@ -2483,6 +2483,27 @@
     {
       "path": "functions/_lib/weather-store.js",
       "sha256": "93574b373fe32b37a26a904c4860da6688959b8d7414fc858febaf450cf933b2"
+    },
+    {
+      "path": "functions/_lib/fuel/station-comparison.js",
+      "sha256": "bbc39f00f87894e7ac73effcd373f5653a03f16157b0916e33903c4e733b9dbd"
+    },
+    {
+      "path": "migrations/fuel-006.sql",
+      "sha256": "354b81b804a3b8fb3c9f60a0fe62a0550b16129b74e68384c5d1b0acac03a542"
+    },
+    {
+      "path": "docs/INCIDENT_20261223.md",
+      "sha256": "9dcbabe1c7204dc25565294d5ec0c937fc24cb5a7204edde3dec5b623f76cb4e"
+    },
+    {
+      "path": "tests/fuel-read-budget-20261223.test.mjs",
+      "sha256": "1131b723fcf810490b30f105c2221aabc412bf73d0c1a5539f9c2d65d8befc77"
+    },
+    {
+      "path": "tests/fuel-trend-cache-20261223.test.mjs",
+      "sha256": "b85a7d2795d568d9ac0ad3885a1825362ccc7a675c24b6e45f7a6cdddc0f074a"
     }
-  ]
+  ],
+  "incidentReview": "2026-12-23"
 }
