@@ -1,6 +1,6 @@
 import {calendarStart} from './insight-model.js?v=20261222-weather-final2';
 import {precipitationKind} from './weather-forecast-view.js?v=20261222-weather-final2';
-import {weatherDetail,enhanceWeatherDetail} from './weather-detail.js?v=20261223-scoped';
+import {weatherDetail,enhanceWeatherDetail} from './weather-detail.js?v=20261223-final-three';
 import {weatherArt,observeWeather,weatherBackground,weatherBackgroundState} from './weather-art.js?v=20261222-weather-final2';
 export {weatherArt} from './weather-art.js?v=20261222-weather-final2';
 import {weeklyOilPoints,washOneLine,displayWeatherEffect,oilDisplayCopy,mainWashCopy} from './insight-display.js?v=20261222-weather-final2';

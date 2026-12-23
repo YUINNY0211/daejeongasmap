@@ -36,7 +36,7 @@ body.weather-detail-page[data-weather-state=wind]{--wd-bg:linear-gradient(155deg
 .wd-temp-group{display:inline-grid;grid-template-columns:.28em auto .28em;align-items:start;column-gap:0}.wd-temp-value{grid-column:2;line-height:1.15}.wd-temp-degree{grid-column:3;font-size:.42em;line-height:1;margin-top:.3em;text-align:left}.wd-temp-group::before{content:"";grid-column:1;grid-row:1}.wd-temp-value,.wd-temp-degree{grid-row:1}.wd-current h1,.wd-current .wd-condition,.wd-current .wd-extremes{transform:none}
 
 @media(max-width:1099px),(hover:none) and (pointer:coarse){
- html.weather-detail-root{min-height:100%;background:var(--wd-page-bg,linear-gradient(155deg,#455369,#202c3e 45%,#182332));background-attachment:fixed;color-scheme:dark}
+ html.weather-detail-root{min-height:100%;background:var(--wd-page-bg,linear-gradient(155deg,#455369,#202c3e 45%,#182332));background-attachment:fixed;background-color:var(--wd-status-bg,#455369)!important}
  html.weather-detail-root body.weather-detail-page{min-height:100svh;min-height:100dvh}
  .weather-detail-page .wd-header{padding-top:calc(20px + env(safe-area-inset-top,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
  .weather-detail-page .wd-source{padding-bottom:env(safe-area-inset-bottom,0px)}

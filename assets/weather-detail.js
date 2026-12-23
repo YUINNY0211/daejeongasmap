@@ -30,7 +30,7 @@ export function enhanceWeatherDetail(root=document){
  const state=view.dataset.weatherState;document.body.dataset.weatherState=state;
  const background=getComputedStyle(document.body).getPropertyValue('--wd-bg').trim();document.documentElement.style.setProperty('--wd-page-bg',background);
  const mobile=matchMedia('(max-width:1099px), (hover:none) and (pointer:coarse)').matches;
- const theme=document.querySelector('meta[name="theme-color"]');if(theme&&mobile)theme.content=background.match(/#[a-f0-9]{6}/i)?.[0]||'#455369';
+ const theme=document.querySelector('meta[name="theme-color"]');if(mobile){const color=background.match(/#[a-f0-9]{6}/i)?.[0]||'#455369';document.documentElement.style.setProperty('--wd-status-bg',color);if(theme)theme.content=color;}
  const align=()=>{for(const svg of view.querySelectorAll('.wd-icon svg')){const b=svg.getBBox(),v=svg.viewBox.baseVal;svg.style.transform='translateY('+((v.height/2-b.y-b.height/2)/v.height*svg.getBoundingClientRect().height)+'px)';}};
  document.fonts.ready.then(()=>requestAnimationFrame(align));
  observer?.disconnect();observer=new IntersectionObserver(([e])=>view.classList.toggle('wd-offscreen',!e.isIntersecting));observer.observe(view);

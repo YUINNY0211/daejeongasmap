@@ -70,7 +70,7 @@ export function renderPublicPerformance(p){
  const items=[['누적 방문',fmt(p.visits.value),'회',p.visits.start],['주유소 정보 조회',fmt(p.stationDetail.value),'회',p.stationDetail.start],['평균 재방문율',ratio,'',r.start],['시민 참여 제보',fmt(p.citizen.value),'건',p.citizen.start]];
  const cards=items.map(([label,value,unit],i)=>'<article class="service-performance-card"><svg class="service-performance-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icons[i]+'</svg><p class="service-performance-value">'+value+(value==='—'?'':'<small>'+unit+'</small>')+'</p><h3>'+label+'</h3></article>').join('');
 
- return '<section id="servicePerformance" class="service-performance" aria-labelledby="servicePerformanceTitle"><header class="service-performance-header"><span class="service-performance-sprout" aria-hidden="true">🌱</span><h2 id="servicePerformanceTitle">시민과 함께 성장하는 대전가스맵</h2><p class="service-performance-subtitle">우리 동네 주유소를 찾고, 정보를 나누고, 함께 만들어가는 지도</p><p class="service-performance-range">집계 기준: <time datetime="'+p.throughDay+'">'+p.throughDay+'</time>까지(KST) · 매일 오전 9시 10분 갱신 예정</p></header><div class="service-performance-grid">'+cards+'</div><p class="service-performance-note">※ 서비스 이용 기록을 기준으로 집계한 통계입니다.</p></section>';
+ return '<section id="servicePerformance" class="service-performance" aria-labelledby="servicePerformanceTitle"><header class="service-performance-header"><span class="service-performance-sprout" aria-hidden="true">🌱</span><h2 id="servicePerformanceTitle">시민과 함께 성장하는 대전가스맵</h2><p class="service-performance-subtitle">우리 동네 주유소를 찾고, 정보를 나누고, 함께 만들어가는 지도</p><p class="service-performance-range">집계 기준: <time datetime="'+p.throughDay+'">'+p.throughDay+'</time>까지(KST) · 매일 오전 9시 10분 갱신</p></header><div class="service-performance-grid">'+cards+'</div><p class="service-performance-note">※ 서비스 이용 기록을 기준으로 집계한 통계입니다.</p></section>';
 }
 
 // Visitors read only a cached, already-computed public aggregate; never recompute statistics.
@@ -79,7 +79,7 @@ export async function performanceAbout(context,{cache=globalThis.caches?.default
  const url=new URL(context.request.url),windowDay=day(now-9*3600000-10*60000);
  if(!['/','/index.html','/about','/about/'].includes(url.pathname))return context.next();
  // Cached HTML includes release-specific scripts; never serve a previous release's shell.
- const shell=encodeURIComponent(context.env.CF_PAGES_COMMIT_SHA||'20261223-scoped');
+ const shell=encodeURIComponent(context.env.CF_PAGES_COMMIT_SHA||'20261223-final-three');
  const cacheKey=window=>new Request(url.origin+url.pathname+'?public-performance-window='+window+'&shell='+shell);
  const key=cacheKey(windowDay);
  const hit=await cache.match(key);
