@@ -1,9 +1,25 @@
 import assert from 'node:assert/strict';import {test} from 'node:test';import fs from 'node:fs';
 import {createDatabase} from './helpers/local-api.mjs';
 import {queryPlan,codes} from '../functions/_lib/fuel/contract.js';
-import {savePrices,pruneFuel} from '../functions/_lib/fuel/store.js';
+import {savePrices,pruneFuel,pruneStationObservations} from '../functions/_lib/fuel/store.js';
 import {refreshFuelCapacity} from '../functions/_lib/fuel/capacity.js';
 const now=Date.parse('2026-12-01T09:00:00Z');
+test('scoped 30-day cleanup preserves averages, current rows and the last comparison reference',async()=>{
+ const f=createDatabase(),now=Date.parse('2026-12-23T09:00:00+09:00');try{
+  for(const file of ['fuel-001.sql','fuel-003.sql'])f.sql.exec(fs.readFileSync('migrations/'+file,'utf8'));
+  f.sql.exec('CREATE INDEX fuel_history_station_window ON fuel_price_history(kind,fuel,collected_at)');
+  for(const[key,kind]of [['a','station'],['b','station'],['avg','daejeon']]){
+   for(const age of [40,35,1])f.sql.prepare('INSERT INTO fuel_price_history(key,kind,region,uni_id,fuel,price,collected_at) VALUES(?,?,?,?,?,?,?)').run(key,kind,'17',key,'B027',1800,now-age*86400000);
+   f.sql.prepare('INSERT INTO fuel_prices(key,kind,region,uni_id,fuel,price,collected_at) VALUES(?,?,?,?,?,?,?)').run(key,kind,'17',key,'B027',1800,now);
+  }
+  f.sql.prepare("DELETE FROM fuel_price_history WHERE key='b' AND collected_at=?").run(now-86400000);
+  await pruneStationObservations(f.DB,now);
+  assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM fuel_price_history WHERE key='avg'").get().n,3);
+  assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM fuel_price_history WHERE key='a'").get().n,1);
+  assert.equal(f.sql.prepare("SELECT collected_at FROM fuel_price_history WHERE key='b'").get().collected_at,now-35*86400000);
+  assert.equal(f.sql.prepare('SELECT COUNT(*) n FROM fuel_prices').get().n,3);
+ }finally{f.close();}
+});
 function fixture(){const f=createDatabase();f.sql.exec(fs.readFileSync('migrations/fuel-001.sql','utf8'));return f;}
 test('169 daily plan, latest only even when history requested; no recent-price jobs or writes',async()=>{
  const f=fixture();try{assert.equal(queryPlan.length,29);assert.equal(28*6+1,169);assert.ok(!queryPlan.some(q=>q.api==='avgRecentPrice'));

@@ -86,8 +86,10 @@ async function loadCitizen(){
 }
 setupCitizenFilters(loadCitizen);$('loadCitizen').onclick=loadCitizen;$('loadReport').onclick=async()=>{try{const day=$('opsEnd').value===today?new Date(Date.parse(today)-86400000).toISOString().slice(0,10):$('opsEnd').value;const saved=await read('reports?day='+day);const data=saved.report||await read('daily-report?day='+day);$('reportContent').textContent=formatOperatingReport(data);}catch(error){$('reportContent').textContent=error.message;}};
 const periods=setupPeriods({getApplied:()=>applied,onApply:value=>{applied=value;defaultDashboard=value.defaultDashboard;load();if(currentView==='citizen')loadCitizen();}});
-$('opsRefresh').onclick=()=>{load();if(currentView==='citizen')loadCitizen();if(currentView==='performance')loadPerformance();};$('opsCsv').onclick=()=>{const query=params();query.set('kind',$('opsCsvKind').value);location.href='/ops/api/metrics/csv?'+query;};
+let collectionPending;
+async function refreshCollection(){if(collectionPending)return collectionPending;collectionPending=(async()=>{try{const r=await fetch('/ops/api/metrics/refresh',{method:'POST',credentials:'same-origin',cache:'no-store'});if([401,403].includes(r.status)){expired();return;}if(!r.ok)throw Error();}catch{$('collectionState').textContent='최신 통계 수집 실패 · 기존 정상 자료를 표시합니다.';}finally{collectionPending=null;}})();return collectionPending;}
+$('opsRefresh').onclick=async()=>{await refreshCollection();load();if(currentView==='citizen')loadCitizen();if(currentView==='performance')loadPerformance();};$('opsCsv').onclick=()=>{const query=params();query.set('kind',$('opsCsvKind').value);location.href='/ops/api/metrics/csv?'+query;};
 let performanceVersion=0;async function loadPerformance(){const ticket=++performanceVersion;try{const data=await read('achievements');if(ticket===performanceVersion)renderPerformance(data);}catch(error){if(ticket===performanceVersion)$('performanceCoverage').textContent='조회하지 못했습니다: '+error.message;}}
 if(location.hostname==='127.0.0.1')$('opsLogout').href='/ops/logout';$('opsLogout').addEventListener('click',()=>expired());
 window.addEventListener('pagehide',()=>expired());
-setupFuelPanel();showView('dashboard');render(null);load();
+setupFuelPanel();showView('dashboard');render(null);refreshCollection().finally(load);

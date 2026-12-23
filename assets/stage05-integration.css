@@ -32,4 +32,4 @@ body.info-page:has(#notice-policy-panel) #policy-2026-11 .policy-detail-link{bac
 
 #stationMovement [data-home-history-status]:empty{display:none;margin:0;padding:0}
 
-.fuel-trip-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:6px}.fuel-trip-heading h2{margin:0!important;min-width:0}.fuel-trip-basis{flex:none;white-space:nowrap;font-size:10px;line-height:1.5;padding:3px 5px;border:1px solid color-mix(in srgb,var(--fuel-color) 45%,white);border-radius:5px;color:var(--fuel-color);background:color-mix(in srgb,var(--fuel-color) 7%,white)}
+.fuel-trip-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:6px}.fuel-trip-heading h2{margin:0!important;min-width:0}.fuel-trip-basis{flex:none;white-space:nowrap;font-size:clamp(11px,.85vw,12px);line-height:1.5;padding:3px 5px;border:1px solid color-mix(in srgb,var(--fuel-color) 45%,white);border-radius:5px;color:var(--fuel-color);background:color-mix(in srgb,var(--fuel-color) 7%,white)}

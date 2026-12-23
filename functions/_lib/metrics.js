@@ -59,9 +59,16 @@ export function aggregate(rows,period='day'){
  const map=new Map();for(const row of rows){const key=JSON.stringify([periodKey(row.day,period),row.source,row.metric,row.dimension]);const r=map.get(key);if(r)r.value+=row.value;else map.set(key,{period:periodKey(row.day,period),source:row.source,metric:row.metric,dimension:row.dimension,value:row.value});}return [...map.values()];
 }
 export const csv=rows=>'\ufeff'+[['기간','출처','지표','분류','합계','timezone','state','observed_at','definition_version'],...rows.map(r=>[r.period,r.source,r.metric,r.dimension,r.value,r.timezone||'',r.state||'observed_only',r.observed_at||'',r.definition_version||1])].map(row=>row.map(value=>'"'+String(value).replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n');
-export async function handleMetrics({request,env},deps={}){
+export async function handleMetrics({request,env,operatorRoute=false},deps={}){
  try{
   const url=new URL(request.url),route=url.pathname.replace(/^\/api\/metrics\/?/,'');
+  if(route==='refresh'){
+   if(!operatorRoute)fail(404,'not_found');
+   await authorize(request,env);if(request.method!=='POST')fail(405,'method_not_allowed');origin(request,env);
+   if(!env.OPS_COLLECTOR)return json({error:'collector_unconfigured'},503);
+   const u=new URL(request.url);u.pathname='/internal/ops-refresh';u.search='';
+   return env.OPS_COLLECTOR.fetch(new Request(u,{method:'POST',headers:request.headers}));
+  }
   if(route==='config'&&request.method==='GET')return json({enabled:configured(env),version:1,timezone:'Asia/Seoul',visitor_tracking:false,visitClassificationEnabled:configured(env)&&visitFeatureEnabled(env,'METRICS_VISIT_CLASSIFICATION_ENABLED'),homeLaunchEnabled:configured(env)&&visitFeatureEnabled(env,'METRICS_HOME_LAUNCH_ENABLED')});
   if(['daily-report','reports'].includes(route)){
    await authorize(request,env);if(request.method!=='GET')fail(405,'method_not_allowed');

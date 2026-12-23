@@ -431,3 +431,5 @@ main.wrap>.card>h2,#stationMovement>h2,#ontongFaqHighlights h2,.regional-heading
 #site-guide .guide-grid .home-menu-label{min-height:0}
 /* Reuse the settings token on the existing dock icon box. */
 .dock [data-site-icon=settings]{background:var(--site-icon-bg)}
+
+.movement-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.movement-heading h2{margin:0!important;min-width:0}.movement-comparison-basis,.movement-section-heading .movement-comparison-basis{font-size:clamp(12px,.9vw,13px);font-weight:400;color:#8b9094;line-height:1.5;text-align:right;flex-shrink:0}.movement-heading .movement-comparison-basis{max-width:45%;flex-shrink:1}@media(max-width:360px){.movement-heading{gap:5px}.movement-comparison-basis{max-width:42%;text-wrap:balance}}

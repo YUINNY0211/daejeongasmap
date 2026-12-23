@@ -57,6 +57,13 @@ export async function approveCapacity(env,input,now){
  if(!out[0].meta.changes)throw Error('capacity_snapshot_replayed');
  return {capacityUntil:input.observedAt+900000,capacityRemaining:input.maxAttempts};
 }
+// General station observations: bounded indexed cleanup after a completed run.
+export async function pruneStationObservations(db,now){
+ for(const fuel of codes){
+  const rows=(await db.prepare("SELECT h.key,h.collected_at FROM fuel_price_history h WHERE h.kind='station' AND h.fuel=? AND h.collected_at<? AND h.collected_at<COALESCE((SELECT MAX(b.collected_at) FROM fuel_price_history b WHERE b.key=h.key AND b.collected_at<(SELECT p.collected_at FROM fuel_prices p WHERE p.key=h.key)),h.collected_at) ORDER BY h.collected_at LIMIT 72").bind(fuel,now-30*86400000).all()).results;
+  if(rows.length)await db.batch(rows.map(r=>db.prepare("DELETE FROM fuel_price_history WHERE key=? AND collected_at=? AND kind='station'").bind(r.key,r.collected_at)));
+ }
+}
 // Finished execution logs 3 days; quota evidence 48h; no price history.
 export async function pruneFuel(db,now){
  await db.batch([
@@ -85,6 +92,7 @@ export async function finishJob(db,job,attempt,state,error,now){
  if(run?.completed>=run?.expected){
   const completed=await db.batch([db.prepare("UPDATE fuel_runs SET state=?,finished_at=? WHERE id=? AND state='running'").bind(run.failed===run.expected?'failed':run.failed?'partial':'success',now,run.id),db.prepare('DELETE FROM fuel_lock WHERE run_id=?').bind(run.id)]);
   if(completed[0].meta.changes){
+   try{const clearance=await db.prepare('UPDATE fuel_controls SET capacity_remaining=capacity_remaining-1 WHERE id=1 AND capacity_until>? AND capacity_remaining>0').bind(now).run();if(clearance.meta?.changes)await pruneStationObservations(db,now);}catch{console.warn('station_observation_cleanup_deferred');}
    try{await refreshStationComparison(db);}catch{console.warn('station_comparison_refresh_failed');}
    try{await db.prepare("INSERT INTO fuel_meta(key,value) VALUES('trend_generation_v1',?) ON CONFLICT(key) DO UPDATE SET value=excluded.value").bind(String(now)).run();}catch{console.warn('trend_generation_refresh_failed');}
   }

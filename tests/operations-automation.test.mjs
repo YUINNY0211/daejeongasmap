@@ -16,3 +16,36 @@ const changed=await analyzeReport(env,{...report,attention:['updated data']},now
 const urls=[];const mail=await countGmail({OPS_GOOGLE_ACCESS_TOKEN:'TEST_ONLY',OPS_GMAIL_ACCOUNT:'test@example.com'},'2026-11-29',async url=>{urls.push(url);if(url.endsWith('/profile'))return Response.json({emailAddress:'test@example.com'});return Response.json({messages:[]});},now);
 assert.equal(mail.matched_received,0);assert.equal(mail.inquiry_count,null);assert.equal(mail.pending_inquiries,null);assert.ok(urls.every(url=>!url.includes('format=full')));
 f.close();console.log('PASS UTC/KST 09:00 catch-up report, disabled-by-default AI, daily call dedupe/revision guard and Gmail classification unknown-vs-zero');
+
+import {test} from 'node:test';
+import {collectOperations,pruneOperations} from '../functions/_lib/operations-schedule.js';
+import {handleMetrics} from '../functions/_lib/metrics.js';
+function scopedFixture(){const fixture=createDatabase();fixture.sql.exec(fs.readFileSync('migrations/operations-002.sql','utf8'));return fixture;}
+test('scoped daily scheduler, bounded retries, shared lease and authenticated refresh',async()=>{
+ const f=scopedFixture(),now=Date.parse('2026-12-23T09:00:00+09:00'),env={METRICS_DB:f.DB,OPS_COLLECTOR_ENABLED:'true'};let calls=0;
+ const collector=async()=>{calls++;return {status:'success'};};
+ try{
+  assert.equal((await collectOperations(env,{now:now-60000,scheduled:true,collector})).status,'not_due');
+  await Promise.all([collectOperations(env,{now,scheduled:true,collector}),collectOperations(env,{now,collector})]);assert.equal(calls,1);
+  await collectOperations(env,{now:now+600000,scheduled:true,collector});assert.equal(calls,1);
+  await collectOperations(env,{now:now+600000,collector});assert.equal(calls,2);
+  for(let i=0;i<4;i++)await collectOperations(env,{now:now+86400000+i*600000,scheduled:true,collector:async()=>{calls++;return {status:'partial'};}});assert.equal(calls,5);
+  let forwarded=0;const origin='http://127.0.0.1:8802',token='local-only-authorization-token-32-characters',auth={LOCAL_TEST_MODE:'true',PUBLIC_ORIGIN:origin,LOCAL_ADMIN_TEST_TOKEN:token,OPS_COLLECTOR:{fetch:async()=>{forwarded++;return Response.json({status:'success'});}}};
+  const request=(headers={})=>new Request(origin+'/api/metrics/refresh',{method:'POST',headers:{Origin:origin,...headers}});
+  assert.equal((await handleMetrics({request:request(),env:auth,operatorRoute:true})).status,403);
+  assert.equal((await handleMetrics({request:request({'X-Local-Admin':token}),env:auth})).status,404);
+  assert.equal((await handleMetrics({request:request({'X-Local-Admin':token,Origin:'https://invalid.example'}),env:auth,operatorRoute:true})).status,403);
+  assert.equal((await handleMetrics({request:request({'X-Local-Admin':token}),env:auth,operatorRoute:true})).status,200);assert.equal(forwarded,1);
+ }finally{f.close();}
+});
+test('scoped retention keeps daily snapshots, their current versions and active runs',async()=>{
+ const f=scopedFixture(),now=Date.parse('2026-12-23T09:00:00+09:00'),old=now-20*86400000;
+ try{
+  f.sql.prepare("INSERT INTO ops_snapshots VALUES('cloudflare.rum','2026-12-01','Asia/Seoul','{}','latest',?,'confirmed',1)").run(old);
+  for(const fingerprint of ['latest','superseded'])f.sql.prepare("INSERT INTO ops_snapshot_versions VALUES('cloudflare.rum','2026-12-01',?,'{}',?,'confirmed',1)").run(fingerprint,old);
+  for(const[id,status,at]of [['expired','success',old],['active','running',old],['recent','success',now]])f.sql.prepare('INSERT INTO ops_runs VALUES(?,?,?,?,?)').run(id,at,at,status,'{}');
+  const result=await pruneOperations(f.DB,now);assert.equal(result.versionsExamined,2);
+  assert.deepEqual(f.sql.prepare('SELECT fingerprint FROM ops_snapshot_versions').all().map(r=>r.fingerprint),['latest']);assert.equal(f.sql.prepare("SELECT COUNT(*) n FROM ops_snapshots WHERE source='cloudflare.rum'").get().n,1);
+  assert.deepEqual(f.sql.prepare('SELECT id FROM ops_runs ORDER BY id').all().map(r=>r.id),['active','recent']);
+ }finally{f.close();}
+});

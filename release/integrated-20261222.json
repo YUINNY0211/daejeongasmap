@@ -40,7 +40,7 @@
     },
     {
       "path": "index.html",
-      "sha256": "2ff92e91f2c2eaf6a047689b9bb04c96fe97d5835ce878b86cd5ff30432f269f"
+      "sha256": "45a3dde82eba26d1d98dc3c04019f6cf12b30037e4fff048648452f11b63de75"
     },
     {
       "path": "manifest.webmanifest",
@@ -328,7 +328,7 @@
     },
     {
       "path": "assets/insights.js",
-      "sha256": "a494849003a74d2467f6c2bd770fd063bf5d5e0e184f8a06ed29bec1adfdb431"
+      "sha256": "37bb2c824cf7e40517633d1b034cc2cc6d1893e69d575f0f498f5c1063a11275"
     },
     {
       "path": "assets/install-guide.js",
@@ -536,7 +536,7 @@
     },
     {
       "path": "assets/ops.js",
-      "sha256": "eb5a9fe7eefd75acf6803238db0bcd479cda236b2cccb020915549b134fcea20"
+      "sha256": "e67a47d85bab0ab62f151e408cd75142bffbf74f3baec78ff878b57794427411"
     },
     {
       "path": "assets/page-shell-copy.js",
@@ -660,7 +660,7 @@
     },
     {
       "path": "assets/platform-review.css",
-      "sha256": "77582e6ac64c4c06fbbf771de13d45c11b06c13fed6d588cc14ae2cab3ca36c3"
+      "sha256": "b8f0c520b05665cf0b3617eb09dfaf5ac9992c0ae9c1628ad66a373210284a48"
     },
     {
       "path": "assets/playback-icons.js",
@@ -720,11 +720,11 @@
     },
     {
       "path": "assets/stage05-integration.css",
-      "sha256": "924476341f355aa0a0a1322db7fe147d632133bd76af19d13b77888c7a0fdb08"
+      "sha256": "2e8a7a26e1dcfe46a97f3b0585bf3e3e70d34c34d731a216a11592d1b6734198"
     },
     {
       "path": "assets/station-history-page.js",
-      "sha256": "07f1b314a0365738aaeda45218907beb7c2dfc8ac48374050e280f8346d708c2"
+      "sha256": "4c9e943f57edbd4dfd3b734f8f2ee77038c58ef2b7e53193c07eb3abb07cec14"
     },
     {
       "path": "assets/station-labels.css",
@@ -788,11 +788,11 @@
     },
     {
       "path": "assets/weather-detail.css",
-      "sha256": "cef59118ef07010d3cfb87fc0e580056c2fe8359ed0fe01fedb82198ea94c755"
+      "sha256": "931e91e76504a984849fbc8cbc6662f48b136fd0dd6ee6d6a59db70732e67ce9"
     },
     {
       "path": "assets/weather-detail.js",
-      "sha256": "fb484fa17873dec149290bce35365d8be16e31fe74f161646774a3c28b4080db"
+      "sha256": "3314300f3c514fab75db20b279c7f85f716dea65e94de702b6d4ee582b2ebe37"
     },
     {
       "path": "assets/weather-forecast-view.js",
@@ -892,7 +892,7 @@
     },
     {
       "path": "ops/index.html",
-      "sha256": "9292cad5e25dd7c04bff5a4fcd5e69928583fffa97c32bab84c24302dfb8c1e6"
+      "sha256": "e88d89dc97566dca2db9d4b824a6c34be55b011cd5819fd46ee03d3df179ebfc"
     },
     {
       "path": "privacy/index.html",
@@ -904,7 +904,7 @@
     },
     {
       "path": "station-prices/index.html",
-      "sha256": "28820dfa26e195fd722864b0fc1faa325169f0967aad2d3207183bc0d4795d53"
+      "sha256": "0672237dfe00afa2573dc719220927118ac0f5aa2804ea778caa61581b14b563"
     },
     {
       "path": "terms/index.html",
@@ -916,7 +916,7 @@
     },
     {
       "path": "wash-weather/index.html",
-      "sha256": "a9cc99b3edafab6521358bc16a21a211364609719d002742e51bafa62ffc7c55"
+      "sha256": "21c5ddf7b7fbe20b4c964d269cf7adef8547d8d26112bfa8b1e3d235ddba3144"
     },
     {
       "path": "notice/current-location/index.html",
@@ -984,7 +984,7 @@
     },
     {
       "path": "functions/_lib/metrics.js",
-      "sha256": "be8f86497537ee8a1e315880e63faf3fdedb54611d63b438a3d45389662f2915"
+      "sha256": "8e7590d1797b50a9bb344050518db4adfa368b37f9715a17029ef3e5c9f1668f"
     },
     {
       "path": "functions/_lib/operations-ai.js",
@@ -1020,7 +1020,7 @@
     },
     {
       "path": "functions/_lib/public-performance.js",
-      "sha256": "0cd6d21e30bd35f140c685d05bad1075cae3809639aa666a8645ee00915f5f6c"
+      "sha256": "130cae21a07ad146d9637d87100289602bcfe3378bb9d2455d2df7dd5a89016b"
     },
     {
       "path": "functions/_lib/request-proof.js",
@@ -1088,11 +1088,11 @@
     },
     {
       "path": "functions/_lib/fuel/station-history.js",
-      "sha256": "d6dd2458106da33b1df98bf15313958bdedb1725a00290a42cb2509c7e5a6e91"
+      "sha256": "00578294ebbe6e78da6b6c80aecc6d62a2ee8f026b66adfc4f2977dbd86e4082"
     },
     {
       "path": "functions/_lib/fuel/store.js",
-      "sha256": "83483394ba81a9a6d7d982ff4a8ab1f5911caf769a4531e705cb4499f79b9f65"
+      "sha256": "491f29939831e1da3d414e97fc6874bf8c3405d63f5d5592347982ba5ddb0c50"
     },
     {
       "path": "functions/_lib/fuel/trends.js",
@@ -1120,7 +1120,7 @@
     },
     {
       "path": "functions/ops/api/metrics/[[path]].js",
-      "sha256": "2bec8ece6f5f8623f6bc6b3fda7b29203efc7c407890c71948cc2c2b6499f3d8"
+      "sha256": "6559dd3823e9435bf7c895f2aa077e30742984cc0295048b8cd42dad4d97ebdb"
     },
     {
       "path": "functions/api/citizen/[[path]].js",
@@ -1205,6 +1205,10 @@
     {
       "path": "functions/_lib/fuel/station-comparison.js",
       "sha256": "bbc39f00f87894e7ac73effcd373f5653a03f16157b0916e33903c4e733b9dbd"
+    },
+    {
+      "path": "functions/_lib/operations-schedule.js",
+      "sha256": "505435f80f63c5d5cea8770d86f9f873bb869a15088f4f976e2dd1789cc3ff43"
     }
   ],
   "sourceFiles": [
@@ -1246,7 +1250,7 @@
     },
     {
       "path": "index.html",
-      "sha256": "2ff92e91f2c2eaf6a047689b9bb04c96fe97d5835ce878b86cd5ff30432f269f"
+      "sha256": "45a3dde82eba26d1d98dc3c04019f6cf12b30037e4fff048648452f11b63de75"
     },
     {
       "path": "manifest.webmanifest",
@@ -1526,7 +1530,7 @@
     },
     {
       "path": "assets/insights.js",
-      "sha256": "a494849003a74d2467f6c2bd770fd063bf5d5e0e184f8a06ed29bec1adfdb431"
+      "sha256": "37bb2c824cf7e40517633d1b034cc2cc6d1893e69d575f0f498f5c1063a11275"
     },
     {
       "path": "assets/install-guide.js",
@@ -1734,7 +1738,7 @@
     },
     {
       "path": "assets/ops.js",
-      "sha256": "eb5a9fe7eefd75acf6803238db0bcd479cda236b2cccb020915549b134fcea20"
+      "sha256": "e67a47d85bab0ab62f151e408cd75142bffbf74f3baec78ff878b57794427411"
     },
     {
       "path": "assets/page-shell-copy.js",
@@ -1858,7 +1862,7 @@
     },
     {
       "path": "assets/platform-review.css",
-      "sha256": "77582e6ac64c4c06fbbf771de13d45c11b06c13fed6d588cc14ae2cab3ca36c3"
+      "sha256": "b8f0c520b05665cf0b3617eb09dfaf5ac9992c0ae9c1628ad66a373210284a48"
     },
     {
       "path": "assets/playback-icons.js",
@@ -1914,11 +1918,11 @@
     },
     {
       "path": "assets/stage05-integration.css",
-      "sha256": "924476341f355aa0a0a1322db7fe147d632133bd76af19d13b77888c7a0fdb08"
+      "sha256": "2e8a7a26e1dcfe46a97f3b0585bf3e3e70d34c34d731a216a11592d1b6734198"
     },
     {
       "path": "assets/station-history-page.js",
-      "sha256": "07f1b314a0365738aaeda45218907beb7c2dfc8ac48374050e280f8346d708c2"
+      "sha256": "4c9e943f57edbd4dfd3b734f8f2ee77038c58ef2b7e53193c07eb3abb07cec14"
     },
     {
       "path": "assets/station-labels.css",
@@ -1982,11 +1986,11 @@
     },
     {
       "path": "assets/weather-detail.css",
-      "sha256": "cef59118ef07010d3cfb87fc0e580056c2fe8359ed0fe01fedb82198ea94c755"
+      "sha256": "931e91e76504a984849fbc8cbc6662f48b136fd0dd6ee6d6a59db70732e67ce9"
     },
     {
       "path": "assets/weather-detail.js",
-      "sha256": "fb484fa17873dec149290bce35365d8be16e31fe74f161646774a3c28b4080db"
+      "sha256": "3314300f3c514fab75db20b279c7f85f716dea65e94de702b6d4ee582b2ebe37"
     },
     {
       "path": "assets/weather-forecast-view.js",
@@ -2086,7 +2090,7 @@
     },
     {
       "path": "ops/index.html",
-      "sha256": "9292cad5e25dd7c04bff5a4fcd5e69928583fffa97c32bab84c24302dfb8c1e6"
+      "sha256": "e88d89dc97566dca2db9d4b824a6c34be55b011cd5819fd46ee03d3df179ebfc"
     },
     {
       "path": "privacy/index.html",
@@ -2098,7 +2102,7 @@
     },
     {
       "path": "station-prices/index.html",
-      "sha256": "28820dfa26e195fd722864b0fc1faa325169f0967aad2d3207183bc0d4795d53"
+      "sha256": "0672237dfe00afa2573dc719220927118ac0f5aa2804ea778caa61581b14b563"
     },
     {
       "path": "terms/index.html",
@@ -2110,7 +2114,7 @@
     },
     {
       "path": "wash-weather/index.html",
-      "sha256": "a9cc99b3edafab6521358bc16a21a211364609719d002742e51bafa62ffc7c55"
+      "sha256": "21c5ddf7b7fbe20b4c964d269cf7adef8547d8d26112bfa8b1e3d235ddba3144"
     },
     {
       "path": "notice/current-location/index.html",
@@ -2178,7 +2182,7 @@
     },
     {
       "path": "functions/_lib/metrics.js",
-      "sha256": "be8f86497537ee8a1e315880e63faf3fdedb54611d63b438a3d45389662f2915"
+      "sha256": "8e7590d1797b50a9bb344050518db4adfa368b37f9715a17029ef3e5c9f1668f"
     },
     {
       "path": "functions/_lib/operations-ai.js",
@@ -2214,7 +2218,7 @@
     },
     {
       "path": "functions/_lib/public-performance.js",
-      "sha256": "0cd6d21e30bd35f140c685d05bad1075cae3809639aa666a8645ee00915f5f6c"
+      "sha256": "130cae21a07ad146d9637d87100289602bcfe3378bb9d2455d2df7dd5a89016b"
     },
     {
       "path": "functions/_lib/request-proof.js",
@@ -2278,11 +2282,11 @@
     },
     {
       "path": "functions/_lib/fuel/station-history.js",
-      "sha256": "d6dd2458106da33b1df98bf15313958bdedb1725a00290a42cb2509c7e5a6e91"
+      "sha256": "00578294ebbe6e78da6b6c80aecc6d62a2ee8f026b66adfc4f2977dbd86e4082"
     },
     {
       "path": "functions/_lib/fuel/store.js",
-      "sha256": "83483394ba81a9a6d7d982ff4a8ab1f5911caf769a4531e705cb4499f79b9f65"
+      "sha256": "491f29939831e1da3d414e97fc6874bf8c3405d63f5d5592347982ba5ddb0c50"
     },
     {
       "path": "functions/_lib/fuel/trends.js",
@@ -2310,7 +2314,7 @@
     },
     {
       "path": "functions/ops/api/metrics/[[path]].js",
-      "sha256": "2bec8ece6f5f8623f6bc6b3fda7b29203efc7c407890c71948cc2c2b6499f3d8"
+      "sha256": "6559dd3823e9435bf7c895f2aa077e30742984cc0295048b8cd42dad4d97ebdb"
     },
     {
       "path": "functions/api/citizen/[[path]].js",
@@ -2414,7 +2418,7 @@
     },
     {
       "path": "workers/operations/index.js",
-      "sha256": "d94c94bb66296a7604cb43131f0fd167683275dd3f12f732cdf17bf4cbcde4ee"
+      "sha256": "42578a8c736e8ac3b4a14903825dabc079e15276a3828c0752bc705f03d1662b"
     },
     {
       "path": "workers/operations/wrangler.example.toml",
@@ -2519,9 +2523,22 @@
     {
       "path": "docs/UI_BALANCE_Q4_20261223.md",
       "sha256": "ecd7b06407182f3e2288dedb6e8908f7d9f747b6c6d1cce5dbec312a9400f42e"
+    },
+    {
+      "path": "functions/_lib/operations-schedule.js",
+      "sha256": "505435f80f63c5d5cea8770d86f9f873bb869a15088f4f976e2dd1789cc3ff43"
+    },
+    {
+      "path": "tests/operations-automation.test.mjs",
+      "sha256": "ac48b3906ced9b9ea2b961039841ffbbb70574b515913bebd14dd2f11d59d6a6"
+    },
+    {
+      "path": "tests/fuel-retention-capacity.test.mjs",
+      "sha256": "3681cf10390441654899cce4fa026a9d61b2bc02cc5d20f03a196fa5c5610ad2"
     }
   ],
   "incidentReview": "2026-12-23",
   "uiReview": "2026-12-23-four-items",
-  "uiFollowup": "2026-12-23-balance-q4"
+  "uiFollowup": "2026-12-23-balance-q4",
+  "scopedFollowup": "2026-12-23-weather-retention-operations"
 }
