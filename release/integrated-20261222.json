@@ -28,7 +28,7 @@
     },
     {
       "path": "faq.html",
-      "sha256": "a9d922efdd2e6d357db67794d3961a0f45cb995eb5304174de1bc7c2b69e3ec2"
+      "sha256": "c874fc6e690488630eee98d1bcce760aed9dd07ab0a6b88b0b40274dfe233236"
     },
     {
       "path": "fuel-data.js",
@@ -40,7 +40,7 @@
     },
     {
       "path": "index.html",
-      "sha256": "77e71641b2e7d3a19a1d710526440de6264c673021a9350bdbc31937a0db5b13"
+      "sha256": "2ff92e91f2c2eaf6a047689b9bb04c96fe97d5835ce878b86cd5ff30432f269f"
     },
     {
       "path": "manifest.webmanifest",
@@ -192,7 +192,7 @@
     },
     {
       "path": "assets/faq-data.js",
-      "sha256": "883f0f993b812e4c28566583cf6da066b5b830b554677e58c6e69e12de267613"
+      "sha256": "850842c9a6893d8d2c2507cdad0594c1d1316906c0fab4f76c15da0014e95a2d"
     },
     {
       "path": "assets/faq-page.css",
@@ -616,7 +616,7 @@
     },
     {
       "path": "assets/pc22-main.css",
-      "sha256": "d062af2ec6116a8582f6c75e09c91bb9dc778ca3768c7c2187a2b31dc7eac191"
+      "sha256": "7a2217ba165bb6cdbd30ab30e57e636a05610f61e6ade238e0b7a5744f2ab931"
     },
     {
       "path": "assets/pc22-membership.css",
@@ -888,7 +888,7 @@
     },
     {
       "path": "ontong/index.html",
-      "sha256": "631cd15cc3b23abe485087282279cc8f2777ef3ae68ff5e3e713c534224c6569"
+      "sha256": "39c6dc85d564e63a474dd894a24a7cd7edea2205ef5ce6f936c2647e1dbf0ca3"
     },
     {
       "path": "ops/index.html",
@@ -1012,7 +1012,7 @@
     },
     {
       "path": "functions/_lib/operator-map.js",
-      "sha256": "2244d91997dbbb6df8e8417669c8071b507a8a85e89b9c0fd3be7a3b19683ca3"
+      "sha256": "574a66c6fdcaf47c329b51a89a778539dea92b6d7db869692be457636b12bd34"
     },
     {
       "path": "functions/_lib/ops-citizen.js",
@@ -1020,7 +1020,7 @@
     },
     {
       "path": "functions/_lib/public-performance.js",
-      "sha256": "b55c0cd8a155756990e58bddba69ec6e21e4f9b57be3cf78189646d5122bec3a"
+      "sha256": "0cd6d21e30bd35f140c685d05bad1075cae3809639aa666a8645ee00915f5f6c"
     },
     {
       "path": "functions/_lib/request-proof.js",
@@ -1234,7 +1234,7 @@
     },
     {
       "path": "faq.html",
-      "sha256": "a9d922efdd2e6d357db67794d3961a0f45cb995eb5304174de1bc7c2b69e3ec2"
+      "sha256": "c874fc6e690488630eee98d1bcce760aed9dd07ab0a6b88b0b40274dfe233236"
     },
     {
       "path": "fuel-data.js",
@@ -1246,7 +1246,7 @@
     },
     {
       "path": "index.html",
-      "sha256": "77e71641b2e7d3a19a1d710526440de6264c673021a9350bdbc31937a0db5b13"
+      "sha256": "2ff92e91f2c2eaf6a047689b9bb04c96fe97d5835ce878b86cd5ff30432f269f"
     },
     {
       "path": "manifest.webmanifest",
@@ -1394,7 +1394,7 @@
     },
     {
       "path": "assets/faq-data.js",
-      "sha256": "883f0f993b812e4c28566583cf6da066b5b830b554677e58c6e69e12de267613"
+      "sha256": "850842c9a6893d8d2c2507cdad0594c1d1316906c0fab4f76c15da0014e95a2d"
     },
     {
       "path": "assets/faq-page.css",
@@ -1814,7 +1814,7 @@
     },
     {
       "path": "assets/pc22-main.css",
-      "sha256": "d062af2ec6116a8582f6c75e09c91bb9dc778ca3768c7c2187a2b31dc7eac191"
+      "sha256": "7a2217ba165bb6cdbd30ab30e57e636a05610f61e6ade238e0b7a5744f2ab931"
     },
     {
       "path": "assets/pc22-membership.css",
@@ -2082,7 +2082,7 @@
     },
     {
       "path": "ontong/index.html",
-      "sha256": "631cd15cc3b23abe485087282279cc8f2777ef3ae68ff5e3e713c534224c6569"
+      "sha256": "39c6dc85d564e63a474dd894a24a7cd7edea2205ef5ce6f936c2647e1dbf0ca3"
     },
     {
       "path": "ops/index.html",
@@ -2206,7 +2206,7 @@
     },
     {
       "path": "functions/_lib/operator-map.js",
-      "sha256": "2244d91997dbbb6df8e8417669c8071b507a8a85e89b9c0fd3be7a3b19683ca3"
+      "sha256": "574a66c6fdcaf47c329b51a89a778539dea92b6d7db869692be457636b12bd34"
     },
     {
       "path": "functions/_lib/ops-citizen.js",
@@ -2214,7 +2214,7 @@
     },
     {
       "path": "functions/_lib/public-performance.js",
-      "sha256": "b55c0cd8a155756990e58bddba69ec6e21e4f9b57be3cf78189646d5122bec3a"
+      "sha256": "0cd6d21e30bd35f140c685d05bad1075cae3809639aa666a8645ee00915f5f6c"
     },
     {
       "path": "functions/_lib/request-proof.js",
@@ -2515,9 +2515,13 @@
     {
       "path": "docs/UI_SIX_20261223.md",
       "sha256": "0d02f2754f8a4a183793af67f8f2cbf30941f0a6856de55d1d7fba8b4908f6fd"
+    },
+    {
+      "path": "docs/UI_BALANCE_Q4_20261223.md",
+      "sha256": "ecd7b06407182f3e2288dedb6e8908f7d9f747b6c6d1cce5dbec312a9400f42e"
     }
   ],
   "incidentReview": "2026-12-23",
   "uiReview": "2026-12-23-four-items",
-  "uiFollowup": "2026-12-23-six-items"
+  "uiFollowup": "2026-12-23-balance-q4"
 }

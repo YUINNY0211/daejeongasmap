@@ -5,6 +5,7 @@ import {handle as citizen} from './citizen.js';
 import {handleFuel} from './fuel/api.js';
 import {onRequest as place} from '../api/place.js';
 import {onRequest as insights} from '../api/insights.js';
+import {onRequestGet as stationChanges} from '../api/fuel/station-changes.js';
 export const operatorPrefix='/ops/map';
 export const operatorHeaders={'Cache-Control':'private, no-store, no-transform','X-Robots-Tag':'noindex, nofollow, noarchive','Referrer-Policy':'no-referrer','X-Content-Type-Options':'nosniff','X-Frame-Options':'DENY'};
 export function isPublicPage(path){return /^\/(?:index\.html|faq(?:\.html|\/)?|(?:about|car-washes|membership|cashback-guide|contact|notice|privacy|sources|terms|updates|oil-outlook|wash-weather|ontong)\/?|notice\/(?:current-location)\/?)?$/.test(path);}
@@ -29,6 +30,7 @@ export async function handleOperatorMap(context,deps={}){
  }else if(path.startsWith('/api/citizen/'))response=await (deps.citizen||citizen)(scoped);
  else if(path==='/api/membership')response=Response.json(await readMembership(context.env.DB));
  else if(path==='/api/fuel/prices')response=await handleFuel(scoped);
+ else if(path==='/api/fuel/station-changes')response=context.request.method==='GET'?await (deps.stationChanges||stationChanges)(scoped):new Response('Method not allowed',{status:405});
  else if(path==='/api/insights')response=await (deps.insights||insights)(scoped);
  else if(path==='/api/place')response=await (deps.place||place)(scoped);
  else if(isPublicPage(path)){

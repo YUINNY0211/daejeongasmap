@@ -6,6 +6,14 @@ body:not(.map-fullscreen) #favoriteStations .favorite-table{width:74%}
 body:not(.map-fullscreen) .pc22-home-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start;margin-bottom:12px}
 body:not(.map-fullscreen) .pc22-home-column{display:flex;flex-direction:column;gap:12px;min-width:0}
 body:not(.map-fullscreen) .pc22-home-column>*{width:100%;min-width:0;box-sizing:border-box;margin:0;height:auto}
+/* Stretch only the existing two-column home layout, using intrinsic grid height. */
+body:not(.map-fullscreen) .pc22-home-columns>.pc22-home-column{align-self:stretch}
+body:not(.map-fullscreen) .pc22-home-columns>.desktop-home-left>#ontongFaqHighlights{flex:1 0 auto;display:flex;flex-direction:column}
+body:not(.map-fullscreen) .pc22-home-columns #ontongFaqHighlights>h2,
+body:not(.map-fullscreen) .pc22-home-columns #ontongFaqHighlights>.home-faq-more{flex:none}
+body:not(.map-fullscreen) .pc22-home-columns #ontongFaqHighlights>.home-faq-questions{flex:1 0 auto;display:flex;flex-direction:column;justify-content:space-between;gap:4px}
+body:not(.map-fullscreen) .pc22-home-columns #ontongFaqHighlights .home-faq-questions>button{flex:none}
+body:not(.map-fullscreen) .pc22-home-columns>.desktop-home-right>#feedback{margin-top:auto}
 body:not(.map-fullscreen) #driverInsights:empty{display:none}
 body:not(.map-fullscreen) .desktop-home-lower:has(>.desktop-home-left:empty):has(>.desktop-home-right:empty){display:none}
 
