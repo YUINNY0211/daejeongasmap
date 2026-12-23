@@ -1,6 +1,6 @@
 import {FuelCalculator} from './fuel-calculator-model.js';
 import {fuels} from './fuel-calculator-core.js';
-import {connectCalculatorStations} from './calculator-stations.js?v=calculator-home-average-20261210';
+import {connectCalculatorStations} from './calculator-stations.js?v=20261223-ui-four';
 const root=document.getElementById('fuelCalculator');
 if(root){
  const model=new FuelCalculator(),money=value=>Number.isFinite(value)?Math.round(value).toLocaleString('ko-KR')+'원':'—';

@@ -8,11 +8,19 @@ function scrollService(node,behavior="instant"){
  for(const event of ['wheel','touchstart','pointerdown','keydown'])window.addEventListener(event,stop,{passive:true});timer=setTimeout(stop,3000);align(behavior);
 }
 // The existing calculator and popup handlers own their original behavior.
-document.addEventListener('click',e=>{if(!e.target.closest('[data-open-home-calculator]'))return;const calc=document.getElementById('fuelCalculator');if(!calc)return;if(!calc.classList.contains('is-open'))calc.querySelector('.calc-arrow')?.click();scrollService(calc,matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth');});
+let pendingCalculatorOpen=null;
+function openHomeCalculator(afterOpen){
+ const reveal=()=>{const calc=window.GasHomeCalculator?.open();if(!calc)return;afterOpen?.(calc);scrollService(calc,matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth');};
+ if(window.GasHomeCalculator){reveal();return;}
+ if(pendingCalculatorOpen){if(afterOpen)pendingCalculatorOpen.afterOpen=afterOpen;return;}
+ pendingCalculatorOpen={afterOpen};
+ window.addEventListener('gasmap:calculator-rendered',()=>{const callback=pendingCalculatorOpen?.afterOpen;pendingCalculatorOpen=null;openHomeCalculator(callback);},{once:true});
+}
+document.addEventListener('click',e=>{if(!e.target.closest('[data-open-home-calculator]'))return;e.preventDefault();openHomeCalculator();});
 
 // Deep links invoke the original calculator/filter handlers rather than duplicate state.
 function openLinkedService(){const query=new URLSearchParams(location.search);if(query.get('open')==='install')Array.from(document.querySelectorAll('[data-install-guide]')).find(node=>!node.closest('#topMenu'))?.click();if(query.get('open')==='report')window.dispatchEvent(new Event('gasmap:faq-report'));
- if(query.get('open')==='calculator'){const calc=document.getElementById('fuelCalculator');if(calc){if(!calc.classList.contains('is-open'))calc.querySelector('.calc-arrow')?.click();const type=query.get('cashbackType');if(['general','welfare'].includes(type))calc.querySelector('.calc-types [data-value="'+type+'"]')?.click();const amount=query.get('amount');if(amount!==null&&/^\d+$/.test(amount)&&Number.isSafeInteger(Number(amount))){const input=calc.querySelector('[data-amount]');if(input){input.value=amount;input.dispatchEvent(new Event('input',{bubbles:true}));}}scrollService(calc);}}
+ if(query.get('open')==='calculator')openHomeCalculator(calc=>{const type=query.get('cashbackType');if(['general','welfare'].includes(type))calc.querySelector('.calc-types [data-value="'+type+'"]')?.click();const amount=query.get('amount');if(amount!==null&&/^\d+$/.test(amount)&&Number.isSafeInteger(Number(amount))){const input=calc.querySelector('[data-amount]');if(input){input.value=amount;input.dispatchEvent(new Event('input',{bubbles:true}));}}});
  if(query.get('cashback')==='confirmed'){const check=document.getElementById('cashbackOnly');if(check&&!check.checked){check.checked=true;check.dispatchEvent(new Event('change',{bubbles:true}));}const search=document.getElementById('search-section');if(search)scrollService(search);}
 }
 if(document.readyState==='complete')openLinkedService();else window.addEventListener('load',openLinkedService,{once:true});

@@ -5,6 +5,7 @@ body:not(.map-fullscreen) #site-guide .guide-grid{width:74%;grid-template-column
 body:not(.map-fullscreen) #favoriteStations .favorite-table{width:74%}
 body:not(.map-fullscreen) .pc22-home-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start;margin-bottom:12px}
 body:not(.map-fullscreen) .pc22-home-column{display:flex;flex-direction:column;gap:12px;min-width:0}
+body:not(.map-fullscreen) .pc22-home-sequence>.pc22-home-column{display:contents}
 body:not(.map-fullscreen) .pc22-home-column>*{width:100%;min-width:0;box-sizing:border-box;margin:0;height:auto}
 body:not(.map-fullscreen) #driverInsights:empty{display:none}
 body:not(.map-fullscreen) .desktop-home-lower:has(>.desktop-home-left:empty):has(>.desktop-home-right:empty){display:none}

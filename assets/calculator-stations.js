@@ -29,6 +29,15 @@ export function connectCalculatorStations({root,model,render,open}){
  }
  function close(after){if(!sheet.open){after?.();return;}if(closing)return;closing=true;sheet.classList.remove('is-visible');setTimeout(()=>{sheet.close();sheet.hidden=true;home.after(root);open(homeExpanded);document.body.style.overflow=previousOverflow;closing=false;if(after)after();else returnFocus?.focus({preventScroll:true});},matchMedia('(prefers-reduced-motion:reduce)').matches?0:280);}
  function cancelPick(){if(!pending)return;pending=null;lane.hidden=true;compare.hidden=true;document.body.classList.remove('map-calculator-mode');home.after(root);delete root.dataset.calculatorContext;open(homeExpanded);window.GasMap?.close();window.dispatchEvent(new Event('gasmap:calculator-pick-ended'));render(true);}
+ function syncHome(){if(!pending&&!sheet.open&&!closing&&home.nextSibling!==root)root.before(home);}
+ function showHome(){
+  if(closing){setTimeout(showHome,300);return root;}
+  if(sheet.open){close(showHome);return root;}
+  if(pending)cancelPick();
+  home.after(root);delete root.dataset.calculatorContext;root.hidden=false;open(true);render();return root;
+ }
+ window.GasHomeCalculator={open:showHome,syncHome,get homeNode(){return pending||sheet.open||closing?home:root;}};
+ window.addEventListener('gasmap:calculator-home-positioned',syncHome);
  window.GasCalculatorPick={get active(){return !!pending;},cancel:cancelPick,hideOnMapTap(){if(pending)compare.hidden=true;}};
  lane.querySelector('button').onclick=cancelPick;
  picker.querySelector('[data-map-pick]').onclick=()=>{if(pending||closing)return;pending={fuel:model.fuel,type:model.type,source:'map-pick'};close(()=>{document.body.classList.add('map-calculator-mode');lane.hidden=false;window.dispatchEvent(new CustomEvent('gasmap:calculator-pick-station',{detail:{fuel:pending.fuel}}));});};

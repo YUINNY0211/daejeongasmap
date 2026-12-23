@@ -40,7 +40,7 @@
     },
     {
       "path": "index.html",
-      "sha256": "87ffe751e15b523c32688fd06cbc9dec16c2597359398fdb8ff192defc3979c4"
+      "sha256": "4c3ac55a1f06db56015809b56abb0d11001cc645ca78b49ed8f0cdc6bf1bd1a5"
     },
     {
       "path": "manifest.webmanifest",
@@ -80,7 +80,7 @@
     },
     {
       "path": "assets/calculator-stations.js",
-      "sha256": "fc9dc2227d499ea716eccf33998024a9b8d5460d054481209f5bf569e4193861"
+      "sha256": "38a583ca2baf9baffff194001f9364eca563758e9135df215663ae434835af77"
     },
     {
       "path": "assets/car-washes-data.js",
@@ -252,7 +252,7 @@
     },
     {
       "path": "assets/fuel-calculator.js",
-      "sha256": "abae25163c0e422a1698db350bde471f1ac995e13d0579917dae6df7484b67a3"
+      "sha256": "911a0a96f0d25845454556346df3e303261e3c7e6da329eea52b141454da2c30"
     },
     {
       "path": "assets/fuel-comparison.js",
@@ -328,7 +328,7 @@
     },
     {
       "path": "assets/insights.js",
-      "sha256": "f8b2c79a3e73438c7a6f2b0cf1081f77e0423800dab5638463d6e5780a15d1f1"
+      "sha256": "a494849003a74d2467f6c2bd770fd063bf5d5e0e184f8a06ed29bec1adfdb431"
     },
     {
       "path": "assets/install-guide.js",
@@ -608,7 +608,7 @@
     },
     {
       "path": "assets/pc22-layout.js",
-      "sha256": "74085fddccdc790b5440ec25ea6e72286dcf5b5bdc25fbee8e66bde1a1025ad7"
+      "sha256": "687f04544d6b081b94bae59b4fd3c1644d8b06eb84a2dd255bf96b2a7d29da30"
     },
     {
       "path": "assets/pc22-lowest.css",
@@ -616,7 +616,7 @@
     },
     {
       "path": "assets/pc22-main.css",
-      "sha256": "b5c46d1a416720db44da9a61e7b34bf8f41c5f4f78de8178f82fc1cae72b7d22"
+      "sha256": "459a382cc28f0fb574345f875305ee24ae0b2ae447cd3b2adef6922050ae47cc"
     },
     {
       "path": "assets/pc22-membership.css",
@@ -700,7 +700,7 @@
     },
     {
       "path": "assets/service-shortcuts.js",
-      "sha256": "bd7748fae35fb1aa69cbc6e171acc210e82f773e6ee833ae876765f75f877073"
+      "sha256": "2ce83bbd314385bafaf5d6fbcd5ef136d7f5884a234886d84659fb76bb427a21"
     },
     {
       "path": "assets/settings-favorites.js",
@@ -792,7 +792,7 @@
     },
     {
       "path": "assets/weather-detail.js",
-      "sha256": "271e1daff5428d4c4cb80ccf10af4dc6e14e710ce9357619adf6c5096ff17a79"
+      "sha256": "fb484fa17873dec149290bce35365d8be16e31fe74f161646774a3c28b4080db"
     },
     {
       "path": "assets/weather-forecast-view.js",
@@ -1020,7 +1020,7 @@
     },
     {
       "path": "functions/_lib/public-performance.js",
-      "sha256": "6f5c1e3aabc8c634be5af998c04b1ca57b398c939b64b1c0ebdefe55a77dadc2"
+      "sha256": "09d2b00c719fdb6731a9bf8cdce0d04ab4adc106b32d7716429efc1f0b3edfc9"
     },
     {
       "path": "functions/_lib/request-proof.js",
@@ -1246,7 +1246,7 @@
     },
     {
       "path": "index.html",
-      "sha256": "87ffe751e15b523c32688fd06cbc9dec16c2597359398fdb8ff192defc3979c4"
+      "sha256": "4c3ac55a1f06db56015809b56abb0d11001cc645ca78b49ed8f0cdc6bf1bd1a5"
     },
     {
       "path": "manifest.webmanifest",
@@ -1286,7 +1286,7 @@
     },
     {
       "path": "assets/calculator-stations.js",
-      "sha256": "fc9dc2227d499ea716eccf33998024a9b8d5460d054481209f5bf569e4193861"
+      "sha256": "38a583ca2baf9baffff194001f9364eca563758e9135df215663ae434835af77"
     },
     {
       "path": "assets/car-washes-data.js",
@@ -1454,7 +1454,7 @@
     },
     {
       "path": "assets/fuel-calculator.js",
-      "sha256": "abae25163c0e422a1698db350bde471f1ac995e13d0579917dae6df7484b67a3"
+      "sha256": "911a0a96f0d25845454556346df3e303261e3c7e6da329eea52b141454da2c30"
     },
     {
       "path": "assets/fuel-comparison.js",
@@ -1526,7 +1526,7 @@
     },
     {
       "path": "assets/insights.js",
-      "sha256": "f8b2c79a3e73438c7a6f2b0cf1081f77e0423800dab5638463d6e5780a15d1f1"
+      "sha256": "a494849003a74d2467f6c2bd770fd063bf5d5e0e184f8a06ed29bec1adfdb431"
     },
     {
       "path": "assets/install-guide.js",
@@ -1806,7 +1806,7 @@
     },
     {
       "path": "assets/pc22-layout.js",
-      "sha256": "74085fddccdc790b5440ec25ea6e72286dcf5b5bdc25fbee8e66bde1a1025ad7"
+      "sha256": "687f04544d6b081b94bae59b4fd3c1644d8b06eb84a2dd255bf96b2a7d29da30"
     },
     {
       "path": "assets/pc22-lowest.css",
@@ -1814,7 +1814,7 @@
     },
     {
       "path": "assets/pc22-main.css",
-      "sha256": "b5c46d1a416720db44da9a61e7b34bf8f41c5f4f78de8178f82fc1cae72b7d22"
+      "sha256": "459a382cc28f0fb574345f875305ee24ae0b2ae447cd3b2adef6922050ae47cc"
     },
     {
       "path": "assets/pc22-membership.css",
@@ -1894,7 +1894,7 @@
     },
     {
       "path": "assets/service-shortcuts.js",
-      "sha256": "bd7748fae35fb1aa69cbc6e171acc210e82f773e6ee833ae876765f75f877073"
+      "sha256": "2ce83bbd314385bafaf5d6fbcd5ef136d7f5884a234886d84659fb76bb427a21"
     },
     {
       "path": "assets/settings-favorites.js",
@@ -1986,7 +1986,7 @@
     },
     {
       "path": "assets/weather-detail.js",
-      "sha256": "271e1daff5428d4c4cb80ccf10af4dc6e14e710ce9357619adf6c5096ff17a79"
+      "sha256": "fb484fa17873dec149290bce35365d8be16e31fe74f161646774a3c28b4080db"
     },
     {
       "path": "assets/weather-forecast-view.js",
@@ -2214,7 +2214,7 @@
     },
     {
       "path": "functions/_lib/public-performance.js",
-      "sha256": "6f5c1e3aabc8c634be5af998c04b1ca57b398c939b64b1c0ebdefe55a77dadc2"
+      "sha256": "09d2b00c719fdb6731a9bf8cdce0d04ab4adc106b32d7716429efc1f0b3edfc9"
     },
     {
       "path": "functions/_lib/request-proof.js",
@@ -2507,7 +2507,12 @@
     {
       "path": "tests/fuel-trend-cache-20261223.test.mjs",
       "sha256": "b85a7d2795d568d9ac0ad3885a1825362ccc7a675c24b6e45f7a6cdddc0f074a"
+    },
+    {
+      "path": "docs/UI_FOUR_20261223.md",
+      "sha256": "729e5ff30276c82424784bef277fa2c6cb399cda9fb88869898fb991b8625c83"
     }
   ],
-  "incidentReview": "2026-12-23"
+  "incidentReview": "2026-12-23",
+  "uiReview": "2026-12-23-four-items"
 }
