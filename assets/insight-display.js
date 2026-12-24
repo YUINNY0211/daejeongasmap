@@ -1,6 +1,6 @@
 import {precipitationOutlook} from './weather-forecast-view.js?v=20261222-weather-final2';
 // Presentation-only aggregation and copy. The decision and stored observations are unchanged.
-import {calendarStart,airGrade,insightRules} from './insight-model.js?v=20261224-oil-three';
+import {calendarStart,airGrade,insightRules} from './insight-model.js?v=20261224-oil-three2';
 // Factual endpoint comparison only. This does not classify or replace oilDirection.
 export function oilRecentChange(rows,days=7){const points=[...(rows||[])].filter(p=>Number.isFinite(p.price)&&p.price>0).sort((a,b)=>a.day.localeCompare(b.day)),last=points.at(-1),target=last?new Date(Date.parse(last.day+'T00:00:00Z')-days*86400000).toISOString().slice(0,10):null,base=points.find(p=>p.day===target);return base?{base,last,delta:last.price-base.price,percent:(last.price-base.price)/base.price*100}:null;}
 export function oilObservedComparison(rows,days=14,now=Date.now()){
@@ -78,6 +78,7 @@ export function displayWeatherEffect(w,now=Date.now()){
 export function oilTimingAdvice(o){
  const w=o.world?.state||'insufficient',n=o.nation?.state||'insufficient';
  const basic={down:'주유가 급하지 않다면 가격 추이를 조금 더 지켜보는 것도 좋겠어요.',up:'주유 계획이 있다면 가격이 더 오르기 전에 주변의 저렴한 주유소를 비교해 보세요.',flat:'유가가 비교적 안정적인 흐름을 보이고 있어요. 주변 주유소의 가격과 캐시백 혜택을 비교해 알뜰하게 주유해 보세요.'};
+ if([o.world,o.nation].some(s=>s?.state==='flat'&&s.candidate==='flat'&&s.phase==='mixed'))return '최근 등락이 엇갈려 가격 변화를 더 살펴볼 필요가 있어요. 주변 주유소의 가격과 캐시백 혜택을 함께 확인해 보세요.';
  if(w==='insufficient'&&n==='insufficient')return '아직 유가 흐름을 판단하기 어려워요. 현재 주유소별 가격을 비교해 보세요.';
  if(n==='insufficient')return '국내 유가 흐름은 확인이 더 필요해요. 현재 주유소별 가격과 캐시백 혜택을 비교해 보세요.';
  if(w==='insufficient')return basic[n]||'현재 주유소별 가격을 비교해 보세요.';

@@ -1,4 +1,4 @@
-import {calendarStart,kstDay} from './insight-model.js?v=20261224-oil-three';
+import {calendarStart,kstDay} from './insight-model.js?v=20261224-oil-three2';
 // Both views use real observations and the same calendar-month focus boundary.
 // Half the plotting width is reserved for the recent month, not a trend weight.
 export function oilChartView(series,now=Date.now()){

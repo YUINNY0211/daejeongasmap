@@ -30,8 +30,12 @@ export function oilCandidate(rows,key='nation'){
  const direction=(w,s)=>w&&s>=1&&w.percent>0&&w.slopePercent>0?'up':w&&s<=-1&&w.percent<0&&w.slopePercent<0?'down':'flat';
  const state=direction(month,monthScore),contextState=direction(context,contextScore),shortState=direction(short,shortScore);
  const conflictingPeriods=context&&state!=='flat'&&contextState!=='flat'&&state!==contextState;
- const phase=conflictingPeriods?'transition':state==='flat'&&(month.percent*month.slopePercent<0||shortState!=='flat'&&contextState!=='flat'&&shortState!==contextState)?'mixed':'steady';
- return {state,short,month,context,shortScore,monthScore,contextScore,contextState,phase,threshold14:threshold,thresholdMonth:threshold*monthDays/14,conflictingPeriods:!!conflictingPeriods};
+ const monthPrices=rows.filter(p=>p.day>=month.from).map(p=>p.price).sort((a,b)=>a-b),confirmation=oilTrendRules.confirmationObservations;
+ // Require repeated observations at both ends of the range; one isolated spike
+ // cannot make an otherwise stable month mixed. Reuse the monthly threshold.
+ const low=monthPrices[confirmation-1],high=monthPrices.at(-confirmation),monthRangePercent=(high-low)/low*100;
+ const phase=conflictingPeriods?'transition':state==='flat'&&(monthRangePercent>=threshold*monthDays/14||month.percent*month.slopePercent<0||shortState!=='flat'&&contextState!=='flat'&&shortState!==contextState)?'mixed':'steady';
+ return {state,short,month,context,shortScore,monthScore,contextScore,contextState,phase,monthRangePercent,threshold14:threshold,thresholdMonth:threshold*monthDays/14,conflictingPeriods:!!conflictingPeriods};
 }
 export function oilComposite(rows,key='nation',now=Date.now(),publication=null){
  const today=kstDay(now),points=cleanSeries(rows,now,110).filter(p=>p.day>=calendarStart(now,3)),last=points.at(-1),age=last?(Date.parse(today)-Date.parse(last.day))/dayMs:null;

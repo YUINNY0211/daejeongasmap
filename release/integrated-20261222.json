@@ -40,7 +40,7 @@
     },
     {
       "path": "index.html",
-      "sha256": "abb02af86b2800e04457e9a613cc3acb5b1409b91307300c303a4b5368c20ae9"
+      "sha256": "072da0a60647ce05efec80f587462ce8ff7db85d7683c3649ab9aff54e1f098e"
     },
     {
       "path": "manifest.webmanifest",
@@ -316,11 +316,11 @@
     },
     {
       "path": "assets/insight-display.js",
-      "sha256": "a973a02dd788ef8f078f0082d8b5aaf1252ead99c98c2911a25f13f268d77eee"
+      "sha256": "0047bfbb36eb2829f19be607ac996c56c91013f8c42a8ebf01a3e0fb7904f356"
     },
     {
       "path": "assets/insight-model.js",
-      "sha256": "f029dc0a426ce09b9828de52bdda02a01e01e1f064df7d3b64cd2aa145b5f346"
+      "sha256": "4e31291183c23d1c68475dd4d1c3485cc611990f2655ccde14a4a71d345d6165"
     },
     {
       "path": "assets/insights.css",
@@ -328,7 +328,7 @@
     },
     {
       "path": "assets/insights.js",
-      "sha256": "63ba3f3128bc2ae436b3ddc749a767559d8217ea64339088db7ba31e76e7e4d6"
+      "sha256": "055f95dfe296587f9f035e4f0bd8ce00d14c9ea7647bda1294affbe99dfc397e"
     },
     {
       "path": "assets/install-guide.js",
@@ -884,7 +884,7 @@
     },
     {
       "path": "oil-outlook/index.html",
-      "sha256": "8e3871dc38b0ce805338c692954b513847feb0f7455a510756c603725795ec8e"
+      "sha256": "09460a5e35e8fce730f447eda8f10302ec9c44429807c806915ca15853447bbd"
     },
     {
       "path": "ontong/index.html",
@@ -916,7 +916,7 @@
     },
     {
       "path": "wash-weather/index.html",
-      "sha256": "c6a71585e937bdb407ee01cfc041c6568215db50f8915ee0b2b53030889f1546"
+      "sha256": "6db95c3ebb548a1711b10d639017b5a557cf673781c7030f051607730c77fe2e"
     },
     {
       "path": "notice/current-location/index.html",
@@ -1212,7 +1212,7 @@
     },
     {
       "path": "assets/oil-chart.js",
-      "sha256": "0ce86f4f0541360049dc7975e96c37ecb840fa121bc10ca6ca92bdcd78a15132"
+      "sha256": "c5faec268443cc2e0f57f88435f77bd776416917d2ff71e37200bd4401ed9aa7"
     }
   ],
   "sourceFiles": [
@@ -1254,7 +1254,7 @@
     },
     {
       "path": "index.html",
-      "sha256": "abb02af86b2800e04457e9a613cc3acb5b1409b91307300c303a4b5368c20ae9"
+      "sha256": "072da0a60647ce05efec80f587462ce8ff7db85d7683c3649ab9aff54e1f098e"
     },
     {
       "path": "manifest.webmanifest",
@@ -1522,11 +1522,11 @@
     },
     {
       "path": "assets/insight-display.js",
-      "sha256": "a973a02dd788ef8f078f0082d8b5aaf1252ead99c98c2911a25f13f268d77eee"
+      "sha256": "0047bfbb36eb2829f19be607ac996c56c91013f8c42a8ebf01a3e0fb7904f356"
     },
     {
       "path": "assets/insight-model.js",
-      "sha256": "f029dc0a426ce09b9828de52bdda02a01e01e1f064df7d3b64cd2aa145b5f346"
+      "sha256": "4e31291183c23d1c68475dd4d1c3485cc611990f2655ccde14a4a71d345d6165"
     },
     {
       "path": "assets/insights.css",
@@ -1534,7 +1534,7 @@
     },
     {
       "path": "assets/insights.js",
-      "sha256": "63ba3f3128bc2ae436b3ddc749a767559d8217ea64339088db7ba31e76e7e4d6"
+      "sha256": "055f95dfe296587f9f035e4f0bd8ce00d14c9ea7647bda1294affbe99dfc397e"
     },
     {
       "path": "assets/install-guide.js",
@@ -2086,7 +2086,7 @@
     },
     {
       "path": "oil-outlook/index.html",
-      "sha256": "8e3871dc38b0ce805338c692954b513847feb0f7455a510756c603725795ec8e"
+      "sha256": "09460a5e35e8fce730f447eda8f10302ec9c44429807c806915ca15853447bbd"
     },
     {
       "path": "ontong/index.html",
@@ -2118,7 +2118,7 @@
     },
     {
       "path": "wash-weather/index.html",
-      "sha256": "c6a71585e937bdb407ee01cfc041c6568215db50f8915ee0b2b53030889f1546"
+      "sha256": "6db95c3ebb548a1711b10d639017b5a557cf673781c7030f051607730c77fe2e"
     },
     {
       "path": "notice/current-location/index.html",
@@ -2134,7 +2134,7 @@
     },
     {
       "path": "functions/api/insights.js",
-      "sha256": "2656a87570465ab2b9c467b363ce3885988641fec7dcfb8a6a7a8538eceb9652"
+      "sha256": "e88bbf82f2ba70d88da7b2261e55da98fe5aa8a64173cf07ed505199748ad42d"
     },
     {
       "path": "functions/api/membership.js",
@@ -2542,7 +2542,7 @@
     },
     {
       "path": "assets/oil-chart.js",
-      "sha256": "0ce86f4f0541360049dc7975e96c37ecb840fa121bc10ca6ca92bdcd78a15132"
+      "sha256": "c5faec268443cc2e0f57f88435f77bd776416917d2ff71e37200bd4401ed9aa7"
     }
   ],
   "incidentReview": "2026-12-23",
