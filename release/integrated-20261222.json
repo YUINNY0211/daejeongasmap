@@ -40,7 +40,7 @@
     },
     {
       "path": "index.html",
-      "sha256": "e9d6e0a9b4f6de8cb46a993a101f460fce2658015307bcc893dd811e7431e8ed"
+      "sha256": "abb02af86b2800e04457e9a613cc3acb5b1409b91307300c303a4b5368c20ae9"
     },
     {
       "path": "manifest.webmanifest",
@@ -316,11 +316,11 @@
     },
     {
       "path": "assets/insight-display.js",
-      "sha256": "bef9d837ae0910f5b4c2a5f03e9f2e1b6494666c3b47d606797d7440bc2bc32d"
+      "sha256": "a973a02dd788ef8f078f0082d8b5aaf1252ead99c98c2911a25f13f268d77eee"
     },
     {
       "path": "assets/insight-model.js",
-      "sha256": "170c46d7778f485f40205b4e82948d879fff7d98bd473db79717c70962edef8c"
+      "sha256": "f029dc0a426ce09b9828de52bdda02a01e01e1f064df7d3b64cd2aa145b5f346"
     },
     {
       "path": "assets/insights.css",
@@ -328,7 +328,7 @@
     },
     {
       "path": "assets/insights.js",
-      "sha256": "13ee9470b816c99d273e15d73b7a41ce95fa51c307cad97b1c5aa83f57e0a4c9"
+      "sha256": "63ba3f3128bc2ae436b3ddc749a767559d8217ea64339088db7ba31e76e7e4d6"
     },
     {
       "path": "assets/install-guide.js",
@@ -884,7 +884,7 @@
     },
     {
       "path": "oil-outlook/index.html",
-      "sha256": "7075deac321378413a5a0823cb9af34eda7e945adc299502bff5b5d6f1ab76ea"
+      "sha256": "8e3871dc38b0ce805338c692954b513847feb0f7455a510756c603725795ec8e"
     },
     {
       "path": "ontong/index.html",
@@ -916,7 +916,7 @@
     },
     {
       "path": "wash-weather/index.html",
-      "sha256": "da5437af7f65a4e7422e25e6777e6d4820a27da323a4b13fdb694a5d349465cc"
+      "sha256": "c6a71585e937bdb407ee01cfc041c6568215db50f8915ee0b2b53030889f1546"
     },
     {
       "path": "notice/current-location/index.html",
@@ -1209,6 +1209,10 @@
     {
       "path": "functions/_lib/operations-schedule.js",
       "sha256": "505435f80f63c5d5cea8770d86f9f873bb869a15088f4f976e2dd1789cc3ff43"
+    },
+    {
+      "path": "assets/oil-chart.js",
+      "sha256": "0ce86f4f0541360049dc7975e96c37ecb840fa121bc10ca6ca92bdcd78a15132"
     }
   ],
   "sourceFiles": [
@@ -1250,7 +1254,7 @@
     },
     {
       "path": "index.html",
-      "sha256": "e9d6e0a9b4f6de8cb46a993a101f460fce2658015307bcc893dd811e7431e8ed"
+      "sha256": "abb02af86b2800e04457e9a613cc3acb5b1409b91307300c303a4b5368c20ae9"
     },
     {
       "path": "manifest.webmanifest",
@@ -1518,11 +1522,11 @@
     },
     {
       "path": "assets/insight-display.js",
-      "sha256": "bef9d837ae0910f5b4c2a5f03e9f2e1b6494666c3b47d606797d7440bc2bc32d"
+      "sha256": "a973a02dd788ef8f078f0082d8b5aaf1252ead99c98c2911a25f13f268d77eee"
     },
     {
       "path": "assets/insight-model.js",
-      "sha256": "170c46d7778f485f40205b4e82948d879fff7d98bd473db79717c70962edef8c"
+      "sha256": "f029dc0a426ce09b9828de52bdda02a01e01e1f064df7d3b64cd2aa145b5f346"
     },
     {
       "path": "assets/insights.css",
@@ -1530,7 +1534,7 @@
     },
     {
       "path": "assets/insights.js",
-      "sha256": "13ee9470b816c99d273e15d73b7a41ce95fa51c307cad97b1c5aa83f57e0a4c9"
+      "sha256": "63ba3f3128bc2ae436b3ddc749a767559d8217ea64339088db7ba31e76e7e4d6"
     },
     {
       "path": "assets/install-guide.js",
@@ -2082,7 +2086,7 @@
     },
     {
       "path": "oil-outlook/index.html",
-      "sha256": "7075deac321378413a5a0823cb9af34eda7e945adc299502bff5b5d6f1ab76ea"
+      "sha256": "8e3871dc38b0ce805338c692954b513847feb0f7455a510756c603725795ec8e"
     },
     {
       "path": "ontong/index.html",
@@ -2114,7 +2118,7 @@
     },
     {
       "path": "wash-weather/index.html",
-      "sha256": "da5437af7f65a4e7422e25e6777e6d4820a27da323a4b13fdb694a5d349465cc"
+      "sha256": "c6a71585e937bdb407ee01cfc041c6568215db50f8915ee0b2b53030889f1546"
     },
     {
       "path": "notice/current-location/index.html",
@@ -2130,7 +2134,7 @@
     },
     {
       "path": "functions/api/insights.js",
-      "sha256": "fed665c98c54f138be69534ecdb4c07bf432119878c0164eb66ec6b06bffb202"
+      "sha256": "2656a87570465ab2b9c467b363ce3885988641fec7dcfb8a6a7a8538eceb9652"
     },
     {
       "path": "functions/api/membership.js",
@@ -2535,11 +2539,15 @@
     {
       "path": "tests/fuel-retention-capacity.test.mjs",
       "sha256": "3681cf10390441654899cce4fa026a9d61b2bc02cc5d20f03a196fa5c5610ad2"
+    },
+    {
+      "path": "assets/oil-chart.js",
+      "sha256": "0ce86f4f0541360049dc7975e96c37ecb840fa121bc10ca6ca92bdcd78a15132"
     }
   ],
   "incidentReview": "2026-12-23",
   "uiReview": "2026-12-23-four-items",
   "uiFollowup": "2026-12-23-balance-q4",
   "scopedFollowup": "2026-12-23-weather-retention-operations",
-  "oilDisplayReview": "2026-12-24-stored-series-availability"
+  "oilDisplayReview": "2026-12-24-three-month-chart-month-priority"
 }

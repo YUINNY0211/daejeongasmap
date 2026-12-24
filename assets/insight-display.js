@@ -1,6 +1,6 @@
 import {precipitationOutlook} from './weather-forecast-view.js?v=20261222-weather-final2';
 // Presentation-only aggregation and copy. The decision and stored observations are unchanged.
-import {calendarStart,airGrade,insightRules} from './insight-model.js?v=20261224-oil';
+import {calendarStart,airGrade,insightRules} from './insight-model.js?v=20261224-oil-three';
 // Factual endpoint comparison only. This does not classify or replace oilDirection.
 export function oilRecentChange(rows,days=7){const points=[...(rows||[])].filter(p=>Number.isFinite(p.price)&&p.price>0).sort((a,b)=>a.day.localeCompare(b.day)),last=points.at(-1),target=last?new Date(Date.parse(last.day+'T00:00:00Z')-days*86400000).toISOString().slice(0,10):null,base=points.find(p=>p.day===target);return base?{base,last,delta:last.price-base.price,percent:(last.price-base.price)/base.price*100}:null;}
 export function oilObservedComparison(rows,days=14,now=Date.now()){
@@ -10,12 +10,18 @@ export function oilObservedComparison(rows,days=14,now=Date.now()){
  if(!base||target-Date.parse(base.day+'T00:00:00Z')>4*86400000)return null;
  return {base,last,delta:last.price-base.price,percent:(last.price-base.price)/base.price*100,mixedBasis:new Set(points.filter(p=>p.day>=base.day).map(p=>p.basis)).size>1};
 }
+export function oilTrendLabel(s){
+ if(!s||s.state==='insufficient')return s?.availability==='stale'||s?.stale?'갱신 대기':s?.availability==='confirming'?'판단 대기':'자료 부족';
+ if(s.state===s.candidate&&s.phase==='transition')return s.state==='up'?'상승 전환':'하락 전환';
+ if(s.state===s.candidate&&s.phase==='mixed')return '혼조';
+ return {up:'상승세',down:'하락세',flat:'보합세'}[s.state]||'자료 부족';
+}
 export function oilDisplayCopy(o,now=Date.now()){
- const names={up:'상승세',down:'하락세',flat:'보합세',insufficient:'자료 부족'},world=o.world?.state||'insufficient',nation=o.nation?.state||'insufficient',same=world===nation&&world!=='insufficient',title=same?{up:'국제·국내 유가 상승 흐름',down:'국제·국내 유가 하락 흐름',flat:'국제·국내 유가 보합 흐름'}[world]:'국제·국내 유가 동향';
+ const names={up:'상승세',down:'하락세',flat:'보합세',insufficient:'자료 부족'},world=o.world?.state||'insufficient',nation=o.nation?.state||'insufficient',same=world===nation&&world!=='insufficient'&&![o.world,o.nation].some(s=>['transition','mixed'].includes(s?.phase)),title=same?{up:'국제·국내 유가 상승 흐름',down:'국제·국내 유가 하락 흐름',flat:'국제·국내 유가 보합 흐름'}[world]:'국제·국내 유가 동향';
  const uncertainFlat=same&&world==='flat'&&[o.world,o.nation].some(s=>s.conflictingPeriods||Math.abs(s.shortScore)>=1||Math.abs(s.monthScore)>=1);
  const status=(series,label)=>{
   const day=series?.latestDay||series?.points?.at(-1)?.day,basis=day?day.slice(5).replace('-','/')+' ':'';
-  if(series?.state!=='insufficient'&&names[series?.state])return label+'는 '+basis+'기준 '+names[series.state]+'예요.';
+  if(series?.state!=='insufficient'&&names[series?.state])return label+'는 '+basis+'기준 '+oilTrendLabel(series)+(['transition','mixed'].includes(series.phase)?' 흐름이에요.':'예요.');
   if(series?.availability==='stale'||series?.stale){const trend={up:'상승',down:'하락',flat:'보합'}[series.observedState];return label+'는 '+basis+'자료까지 '+(trend?trend+' 흐름이며, ':'확인되며, ')+'갱신을 기다리고 있어요.';}
   return label+'는 '+(series?.availability==='confirming'?'추세를 확인 중이에요.':'흐름을 판단할 자료가 아직 부족해요.');
  };
@@ -24,7 +30,7 @@ export function oilDisplayCopy(o,now=Date.now()){
  // Mention the week only with actual observations on both endpoints and every day between.
  const rows=o.nation?.chartPoints||[],week=recent?rows.filter(p=>p.day>=recent.base.day&&p.day<=recent.last.day):[];
  if(nation!=='insufficient'&&recent&&week.length===8){const moves=week.slice(1).map((p,i)=>p.price-week[i].price),direction=moves.every(x=>x<=0)&&moves.some(x=>x<0)?'하락':moves.every(x=>x>=0)&&moves.some(x=>x>0)?'상승':moves.every(x=>x===0)?'보합':null;if(direction&&same&&!uncertainFlat&&direction==={up:'상승',down:'하락',flat:'보합'}[nation])text=world==='flat'?'최근 국제·국내 유가는 보합세이며, 국내 유가는 최근 일주일간 유지되고 있어요.':'국제·국내 유가 모두 '+direction+'세이며, 국내 유가는 최근 일주일에도 '+direction+' 흐름을 보이고 있어요.';}
- const label=s=>s?.state==='insufficient'?(s.availability==='stale'||s.stale?'갱신 대기':s.availability==='confirming'?'판단 대기':'자료 부족'):names[s?.state]||'자료 부족';
+ const label=oilTrendLabel;
  const basis=s=>s?.latestDay||s?.points?.at(-1)?.day||null;
  if(same)text='자료 기준: 국제 '+basis(o.world)?.slice(5).replace('-','/')+' · 국내 '+basis(o.nation)?.slice(5).replace('-','/')+'. '+text;
  return {title,labels:{world:label(o.world),nation:label(o.nation)},basis:{world:basis(o.world),nation:basis(o.nation)},text:text+' '+oilTimingAdvice(o)};

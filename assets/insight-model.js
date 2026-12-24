@@ -4,11 +4,11 @@ export const insightRules={version:1,review:'provisional',oil:{minimumPoints:15,
 const dayMs=86400000,median=a=>{const v=[...a].sort((a,b)=>a-b);return v.length?v[Math.floor(v.length/2)]:null;};
 export const kstDay=at=>new Date(at+32400000).toISOString().slice(0,10);
 export function calendarStart(now,months){const d=new Date(now+32400000),target=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()-months,1)),last=new Date(Date.UTC(target.getUTCFullYear(),target.getUTCMonth()+1,0)).getUTCDate();target.setUTCDate(Math.min(d.getUTCDate(),last));return target.toISOString().slice(0,10);}
-export function cleanSeries(rows,now=Date.now(),days=30){const map=new Map();for(const r of rows||[]){const at=Date.parse(r.day+'T00:00:00Z');if(Number.isFinite(r.price)&&r.price>0&&Number.isFinite(at)&&at<=now&&at>=now-days*dayMs)map.set(r.day,{day:r.day,price:r.price,basis:r.basis||'observation',at:r.at||null});}return [...map.values()].sort((a,b)=>a.day.localeCompare(b.day));}
+export function cleanSeries(rows,now=Date.now(),days=30){const map=new Map(),today=kstDay(now),from=kstDay(now-days*dayMs);for(const r of rows||[]){const at=Date.parse(r.day+'T00:00:00Z');if(Number.isFinite(r.price)&&r.price>0&&Number.isFinite(at)&&r.day<=today&&r.day>=from&&(!r.at||Number.isFinite(Date.parse(r.at))&&Date.parse(r.at)<=now))map.set(r.day,{day:r.day,price:r.price,basis:r.basis||'observation',at:r.at||null});}return [...map.values()].sort((a,b)=>a.day.localeCompare(b.day));}
 export function oilDirection(rows,now=Date.now(),rules=insightRules.oil){const points=cleanSeries(rows,now),n=points.length,span=n>1?(Date.parse(points.at(-1).day)-Date.parse(points[0].day))/dayMs:0,age=n?(Date.parse(kstDay(now))-Date.parse(points.at(-1).day))/dayMs:null;if(n<rules.minimumPoints||span<rules.minimumSpanDays||age>rules.maxAgeDays)return {state:'insufficient',points,count:n,spanDays:span,ageDays:age};const first=median(points.slice(0,5).map(p=>p.price)),last=median(points.slice(-5).map(p=>p.price)),change=(last-first)/first*100,slopes=[];for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){const d=(Date.parse(points[j].day)-Date.parse(points[i].day))/dayMs;if(d)slopes.push((points[j].price-points[i].price)/d);}const slope=median(slopes),monthly=slope*30/first*100,recentBase=median(points.slice(-10,-5).map(p=>p.price)),recent=recentBase?(last-recentBase)/recentBase*100:0,threshold=rules.monthlyPercent;let state='flat';if(monthly>=threshold&&change>=threshold&&recent>=-rules.recentPercent)state='up';if(monthly<=-threshold&&change<=-threshold&&recent<=rules.recentPercent)state='down';return {state,points,count:n,spanDays:span,ageDays:age,changePercent:change,monthlySlopePercent:monthly,recentPercent:recent};}
 export function publicationCurrent(meta,now){const pub=Date.parse(meta?.publicationDay+'T00:00:00+09:00'),next=Date.parse(meta?.nextReleaseDay+'T00:00:00+09:00'),checked=Date.parse(meta?.retrievedAt),deadline=next+86400000+380*60000;return Number.isFinite(pub)&&pub<=now&&next>pub&&next-pub<=10*86400000&&checked>=pub&&checked<=now&&now-checked<=10*86400000&&now<deadline;}
 // Engineering thresholds, based on the retained-series sensitivity review; not user-specified constants.
-export const oilTrendRules={version:2,shortDays:14,weights:{short:.5,month:.5},threshold14:{world:2,nation:.6,daejeon:.6},minimum:{world:[7,14],nation:[12,25],daejeon:[12,25]},confirmationObservations:2};
+export const oilTrendRules={version:3,shortDays:14,priority:['month','context'],threshold14:{world:2,nation:.6,daejeon:.6},minimum:{world:[7,14],nation:[12,25],daejeon:[12,25]},confirmationObservations:2};
 export function oilWindow(rows,days,minimum){
  const last=rows.at(-1);if(!last)return null;
  const target=Date.parse(last.day+'T00:00:00Z')-days*dayMs,base=rows.filter(p=>Date.parse(p.day+'T00:00:00Z')<=target).at(-1);
@@ -22,15 +22,19 @@ export function oilCandidate(rows,key='nation'){
  const last=rows.at(-1);if(!last)return {state:'insufficient'};
  const m=new Date(last.day+'T12:00:00+09:00'),start=calendarStart(m.getTime(),1),monthDays=(Date.parse(last.day)-Date.parse(start))/dayMs;
  const minimum=oilTrendRules.minimum[key],threshold=oilTrendRules.threshold14[key],short=oilWindow(rows,14,minimum[0]),month=oilWindow(rows,monthDays,minimum[1]);
- if(!short||!month)return {state:'insufficient',short,month};
- const score=w=>(w.percent+w.slopePercent)/2/(threshold*(w===short?1:monthDays/14)),shortScore=score(short),monthScore=score(month),combinedScore=.5*shortScore+.5*monthScore;
- // Both durations contribute equally. A reversal requires a sufficiently strong combined score.
- const directional=(sign)=>sign*combinedScore>=1&&sign*short.percent>0&&sign*short.slopePercent>0;
- const state=directional(1)?'up':directional(-1)?'down':'flat';
- return {state,short,month,shortScore,monthScore,combinedScore,threshold14:threshold,thresholdMonth:threshold*monthDays/14,conflictingPeriods:shortScore*monthScore<0};
+ if(!month)return {state:'insufficient',short,month};
+ // Reuse the established percent+slope score and duration-scaled threshold.
+ // The month decides; the retained three-month context cannot cancel a reversal.
+ const span=(Date.parse(last.day)-Date.parse(rows[0].day))/dayMs,context=span>month.spanDays?oilWindow(rows,span,minimum[1]):null;
+ const score=(w,days)=>(w.percent+w.slopePercent)/2/(threshold*days/14),shortScore=short?score(short,14):null,monthScore=score(month,monthDays),contextScore=context?score(context,span):null;
+ const direction=(w,s)=>w&&s>=1&&w.percent>0&&w.slopePercent>0?'up':w&&s<=-1&&w.percent<0&&w.slopePercent<0?'down':'flat';
+ const state=direction(month,monthScore),contextState=direction(context,contextScore),shortState=direction(short,shortScore);
+ const conflictingPeriods=context&&state!=='flat'&&contextState!=='flat'&&state!==contextState;
+ const phase=conflictingPeriods?'transition':state==='flat'&&(month.percent*month.slopePercent<0||shortState!=='flat'&&contextState!=='flat'&&shortState!==contextState)?'mixed':'steady';
+ return {state,short,month,context,shortScore,monthScore,contextScore,contextState,phase,threshold14:threshold,thresholdMonth:threshold*monthDays/14,conflictingPeriods:!!conflictingPeriods};
 }
 export function oilComposite(rows,key='nation',now=Date.now(),publication=null){
- const today=kstDay(now),points=cleanSeries(rows,now,110).filter(p=>p.day<today&&p.day>=calendarStart(now,3)),last=points.at(-1),age=last?(Date.parse(today)-Date.parse(last.day))/dayMs:null;
+ const today=kstDay(now),points=cleanSeries(rows,now,110).filter(p=>p.day>=calendarStart(now,3)),last=points.at(-1),age=last?(Date.parse(today)-Date.parse(last.day))/dayMs:null;
  const scheduled=key==='world'&&last&&publicationCurrent(publication,now)&&last.day<=publication.publicationDay&&Date.parse(publication.publicationDay)-Date.parse(last.day)<=4*dayMs;
  let confirmed='insufficient',previous=null,streak=0,lastDecision=null,confirmedAt=null;
  for(let i=0;i<points.length;i++){
