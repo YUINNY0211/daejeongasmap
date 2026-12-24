@@ -11,11 +11,11 @@ export async function collectRumDay(env,day,now=Date.now(),fetcher=fetch){
  const start=Math.max(officialStart,Date.parse(day+'T00:00:00+09:00')),end=Math.min(now,Date.parse(day+'T00:00:00+09:00')+86400000);
  if(!Number.isFinite(start)||start>=end)throw Error('rum_day_unavailable');
  if(!/^[a-f0-9]{32}$/.test(env.OPS_RUM_SITE_TAG||''))throw Error('rum_site_missing');
- const filter=`datetime_geq:"${ISO(start)}",datetime_lt:"${ISO(end)}",requestHost:"daejeongasmap.kr",siteTag:"${env.OPS_RUM_SITE_TAG}",bot:0`;
+ const filter=`datetime_geq:"${ISO(start)}",datetime_lt:"${ISO(end)}",requestHost:"daejeongasmap.kr",siteTag:"${env.OPS_RUM_SITE_TAG}",bot:0,requestPath_neq:"/ops",requestPath_notlike:"/ops/%"`;
  const groups=[['total',null],['devices','deviceType'],['referrers','refererHost'],['browsers','userAgentBrowser'],['pages','requestPath']];
  const fields=groups.map(([name,dim])=>`${name}:rumPageloadEventsAdaptiveGroups(limit:100,filter:{${filter}}){count sum{visits} avg{sampleInterval}${dim?' dimensions{'+dim+'}':''}}`).join(' ');
  const data=await cf(env,`{viewer{accounts(filter:{accountTag:"${env.OPS_CF_ACCOUNT}"}){${fields}}}}`,fetcher);
- return {day,start:ISO(start),end:ISO(end),partial:end===now||start===officialStart,queried_at:ISO(now),data,truncated_dimensions:groups.filter(([n,d])=>d&&data[n]?.length===100).map(([n])=>n)};
+ return {day,start:ISO(start),end:ISO(end),partial:end===now||start===officialStart,queried_at:ISO(now),scope:'citizen_paths',operatorPathsExcluded:true,data,truncated_dimensions:groups.filter(([n,d])=>d&&data[n]?.length===100).map(([n])=>n)};
 }
 export async function collectCitizen(env,now=Date.now()){
  if(!env.DB)throw Error('citizen_binding_missing');

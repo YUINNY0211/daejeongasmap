@@ -1,5 +1,14 @@
 [
   {
+    "date": "2026-12-24",
+    "showInServiceNotice": true,
+    "title": "온통대전 가맹점 정보 갱신",
+    "items": [
+      "온통대전 캐시백 가맹점 정보 최신화"
+    ],
+    "checkedDate": "2026.12.24"
+  },
+  {
     "date": "2026-12-22",
     "showInServiceNotice": true,
     "linkToNotice": true,

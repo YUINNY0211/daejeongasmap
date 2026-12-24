@@ -1,4 +1,5 @@
 import {stations} from '../../assets/lowest-stations-data.js';
+import {membershipReviews} from '../../assets/membership-reviews.js';
 const ids=new Set(stations.map(s=>s.id)),day=at=>new Date(at+32400000).toISOString().slice(0,10);
 const err=(code,message)=>{throw Object.assign(Error(message),{status:code});};
 export async function readMembership(db,{admin=false,attempt=0}={}){
@@ -9,10 +10,11 @@ export async function readMembership(db,{admin=false,attempt=0}={}){
  const changes=(await db.prepare('SELECT station_id,previous_state,next_state,confirmed_at,confirmed_day FROM membership_changes ORDER BY confirmed_day DESC,confirmed_at DESC,id DESC').all()).results.filter(r=>ids.has(r.station_id));
  const snapshots=(await db.prepare("SELECT v.id,v.verified_day,v.verified_at,COUNT(*) AS total,SUM(s.cashback) AS confirmed FROM membership_verifications v JOIN membership_snapshots s ON s.verification_id=v.id WHERE v.kind='full' GROUP BY v.id ORDER BY v.verified_day,v.verified_at").all()).results;
  const aggregates=(await db.prepare('SELECT verified_day,confirmed FROM membership_aggregate_history ORDER BY verified_day').all()).results;
- const historyByDay=new Map(aggregates.map(r=>[r.verified_day,{...r,basis:'approved_aggregate'}]));for(const row of snapshots)historyByDay.set(row.verified_day,{...row,basis:'full_snapshot'});const history=[...historyByDay.values()].sort((a,b)=>a.verified_day.localeCompare(b.verified_day));
+ const historyByDay=new Map(aggregates.map(r=>[r.verified_day,{...r,basis:'approved_aggregate'}]));for(const row of snapshots)historyByDay.set(row.verified_day,{...row,basis:'full_snapshot'});
+ const reviews=membershipReviews.filter(r=>r.day<=day(Date.now()));for(const r of reviews)if(!historyByDay.has(r.day))historyByDay.set(r.day,{verified_day:r.day,confirmed:r.confirmed,basis:'approved_review',result:r.result,source:r.source});const history=[...historyByDay.values()].sort((a,b)=>a.verified_day.localeCompare(b.verified_day));
  const meta=await db.prepare('SELECT revision FROM membership_meta WHERE id=1').first();
  if(meta.revision!==start.revision){if(attempt>=2)err(503,'membership_changed_retry');return readMembership(db,{admin,attempt:attempt+1});}
- const out={version:1,revision:meta.revision,states:state.filter(r=>ids.has(r.station_id)).map(r=>({id:r.station_id,cashback:r.cashback===1,verifiedDay:r.verified_day,revision:r.revision})),checks,changes,snapshots,aggregates,history,latestConfirmedDay:history.at(-1)?.verified_day||null,latestFullDay:snapshots.at(-1)?.verified_day||null};
+ const out={version:1,revision:meta.revision,states:state.filter(r=>ids.has(r.station_id)).map(r=>({id:r.station_id,cashback:r.cashback===1,verifiedDay:r.verified_day,revision:r.revision})),checks,changes,snapshots,aggregates,history,reviews,latestConfirmedDay:history.at(-1)?.verified_day||null,latestFullDay:snapshots.at(-1)?.verified_day||null};
  if(admin){out.registry=stations.map(s=>({id:s.id,name:s.name,district:s.district}));out.verificationRecords=(await db.prepare('SELECT kind,verified_day,source_ref,operator_ref FROM membership_verifications ORDER BY verified_day DESC,verified_at DESC LIMIT 50').all()).results;}
  return out;
 }

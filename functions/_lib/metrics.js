@@ -38,12 +38,12 @@ export function queueCitizenMetric(context,b,route,options={}){
  const job=options.outboxStored?flushCitizenMetrics(context.env).catch(()=>console.warn('metrics_delivery_pending')):digest('citizen:'+route+':'+b.requestId).then(id=>ingest(context.env,{id:'s_'+id,source:'server',events:[{metric}]})).catch(()=>{console.warn('metrics_server_count_unavailable');});
  try{if(typeof context.waitUntil==='function')context.waitUntil(job);}catch{console.warn('metrics_background_unavailable');}
 }
-export async function authorize(request,env){
+export async function authorize(request,env,{deriveActor=true}={}){
  const local=env.LOCAL_TEST_MODE==='true'&&/^http:\/\/127\.0\.0\.1:\d+$/.test(env.PUBLIC_ORIGIN||'')&&new URL(request.url).origin===env.PUBLIC_ORIGIN;
  if(local&&env.LOCAL_ADMIN_TEST_TOKEN?.length>=32&&request.headers.get('X-Local-Admin')===env.LOCAL_ADMIN_TEST_TOKEN)return 'isolated_local_admin';
  if(env.LOCAL_TEST_MODE==='true')fail(403,'local_mode_host_denied');
  if(new URL(request.url).origin!=='https://daejeongasmap.kr')fail(403,'admin_host_denied');
- return await admin(request,env);
+ return await admin(request,env,fetch,{deriveActor});
 }
 export async function pruneDeliveryReceipts(env,now=Date.now()){
  if(!configured(env))return;

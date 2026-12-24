@@ -33,5 +33,5 @@ export async function scheduledRun(env,event){
 }
 export default {scheduled(event,env,context){context.waitUntil(scheduledRun(env,event));},async fetch(request,env){
  if(new URL(request.url).pathname!=='/internal/ops-refresh'||request.method!=='POST')return new Response('Not found',{status:404});
- try{await authorize(request,env);origin(request,env);return json(await collectOperations(env));}catch(error){return json({error:error.code||'collection_failed'},error.status||503);}
+ try{await authorize(request,env,{deriveActor:false});origin(request,env);return json(await collectOperations(env));}catch(error){return json({error:error.code||'collection_failed'},error.status||503);}
 }};

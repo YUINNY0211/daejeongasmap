@@ -40,7 +40,7 @@
     },
     {
       "path": "index.html",
-      "sha256": "072da0a60647ce05efec80f587462ce8ff7db85d7683c3649ab9aff54e1f098e"
+      "sha256": "a77ffef7a085440ad98eb1b364a0dcaf49d44a9f1a2dcf554e1a7b85d79775ee"
     },
     {
       "path": "manifest.webmanifest",
@@ -60,7 +60,7 @@
     },
     {
       "path": "ui-config.js",
-      "sha256": "f7f16ccb5ddd7a3109d2dbb687096bc53a5bd4f624d24d5da2d30802ee9bfd38"
+      "sha256": "280dac9bb44d50cf6022c76726aef97e5bca12a8bd087351cd58ebca87e4a330"
     },
     {
       "path": "_headers",
@@ -172,7 +172,7 @@
     },
     {
       "path": "assets/desktop-home-layout.css",
-      "sha256": "87b4d20ff45af8431b930659e4b66b40f7f80cd353e45ce6a597569068ddff7e"
+      "sha256": "3c57f6dabaa45170ed2b330110950c723789107ef308085ee0aef41da85af464"
     },
     {
       "path": "assets/desktop-home-layout.js",
@@ -316,11 +316,11 @@
     },
     {
       "path": "assets/insight-display.js",
-      "sha256": "0047bfbb36eb2829f19be607ac996c56c91013f8c42a8ebf01a3e0fb7904f356"
+      "sha256": "50c29a681eb310175a2d73953051246eb52d0f3b678479fcbb98fdbb66015743"
     },
     {
       "path": "assets/insight-model.js",
-      "sha256": "4e31291183c23d1c68475dd4d1c3485cc611990f2655ccde14a4a71d345d6165"
+      "sha256": "f84cebd9bff82c844992becfe97769e28b916f7bb07ea8a1b6892dce918adcc5"
     },
     {
       "path": "assets/insights.css",
@@ -328,7 +328,7 @@
     },
     {
       "path": "assets/insights.js",
-      "sha256": "055f95dfe296587f9f035e4f0bd8ce00d14c9ea7647bda1294affbe99dfc397e"
+      "sha256": "13ce232178d576fa6e20d28ea0396144736c4113d1f1432d06117bcceedd3d97"
     },
     {
       "path": "assets/install-guide.js",
@@ -376,11 +376,11 @@
     },
     {
       "path": "assets/map-layout.css",
-      "sha256": "4e614fab535a383ded51aed335a7712306d67b6f075dea7b7cdc88add3ceb86f"
+      "sha256": "c2e8f6df839b910f1fdaa760bdedfdf2eca021f0e49f6d1d97cbeec1856005b1"
     },
     {
       "path": "assets/map-layout.js",
-      "sha256": "2c0394991f4b128b665b44d1c049934ec27492a20c2b6ca581643621985f0faf"
+      "sha256": "8c60a4d43f7c4d70b51e03ccc69ab8b0efaefbb98bc41fcf3240a735d5853d14"
     },
     {
       "path": "assets/membership-admin.js",
@@ -392,7 +392,7 @@
     },
     {
       "path": "assets/membership-page.js",
-      "sha256": "4117c08aba0611db8eb5f0795598874477559007ce13b749f26ea09ad3ca18bb"
+      "sha256": "d351dc724c39e489df6b96f2bc1cbb7f38a6492f7892f6d490ea16d70180883c"
     },
     {
       "path": "assets/metrics-client.js",
@@ -536,7 +536,7 @@
     },
     {
       "path": "assets/ops.js",
-      "sha256": "e67a47d85bab0ab62f151e408cd75142bffbf74f3baec78ff878b57794427411"
+      "sha256": "1245dbcc7e4413d42a64c241061e11ba7eb7e252f5ea7df2679784af69e513a3"
     },
     {
       "path": "assets/page-shell-copy.js",
@@ -688,7 +688,7 @@
     },
     {
       "path": "assets/resource-popups.js",
-      "sha256": "24cda9b3a84ae33e932e1803c65b549afbad418f291b03ab0ce2fb112797dc8a"
+      "sha256": "104be12893a9b5afd06058a934906964a437efbc57067acde05321d7eb1629d7"
     },
     {
       "path": "assets/scroll-overlay.js",
@@ -764,7 +764,7 @@
     },
     {
       "path": "assets/update-records.js",
-      "sha256": "4c716adb24b344f1db5060dc444b13ccf3ae6bdbe4b8a3fa54719647037020a3"
+      "sha256": "e8c8ba75cca58f75526473e38d407e01f9c5b0120101a725e2bdb915ab3cb50f"
     },
     {
       "path": "assets/update-views.js",
@@ -848,7 +848,7 @@
     },
     {
       "path": "content/updates.json",
-      "sha256": "1e0f7724ae62e7a187213bc2431ef3bf363dd2490cbb948c90880b92069f9607"
+      "sha256": "b35ed60aa2641a00b7bee497bed052c7f53d64b69fb8c13346bd4a5056071909"
     },
     {
       "path": "data/membership-approved-aggregates.json",
@@ -872,7 +872,7 @@
     },
     {
       "path": "membership/index.html",
-      "sha256": "a84991fdd01b3203ed589026c77e55710273f83c6fb94ff3cc214355e46b72d3"
+      "sha256": "43dbf004d162e515c9e15d6c1c3c0c6b8621e557a78fc4ed75d13ce5b6485e8d"
     },
     {
       "path": "my-settings/index.html",
@@ -880,11 +880,11 @@
     },
     {
       "path": "notice/index.html",
-      "sha256": "7472ae5a18aee10254cd6a9d7f8544ba640ae62276c1c8aa47da08f36368423b"
+      "sha256": "07588059d021997f494584141b0b2b5b1f2da6afb9c83bdee40e1c6301a92d1c"
     },
     {
       "path": "oil-outlook/index.html",
-      "sha256": "09460a5e35e8fce730f447eda8f10302ec9c44429807c806915ca15853447bbd"
+      "sha256": "5b25c2e90f73d04354c0a31646f0ea10585747eb121b201761d3b2adf146d6c0"
     },
     {
       "path": "ontong/index.html",
@@ -892,7 +892,7 @@
     },
     {
       "path": "ops/index.html",
-      "sha256": "e88d89dc97566dca2db9d4b824a6c34be55b011cd5819fd46ee03d3df179ebfc"
+      "sha256": "c1fee98caaae2467dfb7ca6d1a6c27ced2d2a2e3184c29e5c3b6139e82fc89d9"
     },
     {
       "path": "privacy/index.html",
@@ -912,11 +912,11 @@
     },
     {
       "path": "updates/index.html",
-      "sha256": "a9759fac41e7ee5ba26500f54a3856d6d4aa3fca09c6a8ef0ec4b10251986ff3"
+      "sha256": "99d947059354d67981b8f1361001d87f239f07016575076616edc11f4144e2d1"
     },
     {
       "path": "wash-weather/index.html",
-      "sha256": "6db95c3ebb548a1711b10d639017b5a557cf673781c7030f051607730c77fe2e"
+      "sha256": "2a0de29f05c4f5dd3bdb0e6626ef32f5f2676825b20c4f3315596eae441faabc"
     },
     {
       "path": "notice/current-location/index.html",
@@ -932,7 +932,7 @@
     },
     {
       "path": "functions/api/insights.js",
-      "sha256": "fed665c98c54f138be69534ecdb4c07bf432119878c0164eb66ec6b06bffb202"
+      "sha256": "b40e870987b22bd3ac2196720bc9fe8be930b4a4f6170e6b819de38c9a4939af"
     },
     {
       "path": "functions/api/membership.js",
@@ -948,7 +948,7 @@
     },
     {
       "path": "functions/ops/_middleware.js",
-      "sha256": "f04e288fb32856883098c530b0a7c782527703d91f86c7b542a16ef9f5866b37"
+      "sha256": "1cd673b9aaf8f1858c97921b3e70affa4ad61d67c5c5dcb1c959008fdfa3539d"
     },
     {
       "path": "functions/_lib/citizen.js",
@@ -976,7 +976,7 @@
     },
     {
       "path": "functions/_lib/membership.js",
-      "sha256": "cfaab34517970b651e11f24d79d5dc4d74bf6bb99f4f44e05110d5f860109a43"
+      "sha256": "e9a95d35e21ed4fe1c1d558e805ffaeb0b06befd268c6c8446bc9e364881f527"
     },
     {
       "path": "functions/_lib/metrics-delivery.js",
@@ -984,7 +984,7 @@
     },
     {
       "path": "functions/_lib/metrics.js",
-      "sha256": "8e7590d1797b50a9bb344050518db4adfa368b37f9715a17029ef3e5c9f1668f"
+      "sha256": "91f77b83d7d55b1676ba102e746fcb5ce2f631a213796cc8488830aeaff78923"
     },
     {
       "path": "functions/_lib/operations-ai.js",
@@ -992,7 +992,7 @@
     },
     {
       "path": "functions/_lib/operations-collector.js",
-      "sha256": "7e83b8212855675658de7bb7c6e9799e0a3647466535f145ad717d3ecc849ec3"
+      "sha256": "2b604d5484313aa94d4e7f13a7940770a61d348408f38cd389d2899550535c8f"
     },
     {
       "path": "functions/_lib/operations-google.js",
@@ -1040,7 +1040,7 @@
     },
     {
       "path": "functions/_lib/security.js",
-      "sha256": "0d01f43b36cc5e8f03d5ec77ac1090648e9a83563c789ce8064dd7cb250c2fd7"
+      "sha256": "34279b3f3aedce1b79c692a36c03a3e3b784aad2b6bd93577130b7d3eacce46d"
     },
     {
       "path": "functions/_lib/service-achievements.js",
@@ -1213,6 +1213,14 @@
     {
       "path": "assets/oil-chart.js",
       "sha256": "c5faec268443cc2e0f57f88435f77bd776416917d2ff71e37200bd4401ed9aa7"
+    },
+    {
+      "path": "content/membership-reviews.json",
+      "sha256": "a89d318857a857325f1b7b564b0cba77a52f8f701a18f9526d9b9ed2e82271f3"
+    },
+    {
+      "path": "assets/membership-reviews.js",
+      "sha256": "99a1cfa6cc73e3ad8b7c86434a6eaebcccf627ceaa23b8f644de285246dda9f8"
     }
   ],
   "sourceFiles": [
@@ -1254,7 +1262,7 @@
     },
     {
       "path": "index.html",
-      "sha256": "072da0a60647ce05efec80f587462ce8ff7db85d7683c3649ab9aff54e1f098e"
+      "sha256": "a77ffef7a085440ad98eb1b364a0dcaf49d44a9f1a2dcf554e1a7b85d79775ee"
     },
     {
       "path": "manifest.webmanifest",
@@ -1274,7 +1282,7 @@
     },
     {
       "path": "ui-config.js",
-      "sha256": "f7f16ccb5ddd7a3109d2dbb687096bc53a5bd4f624d24d5da2d30802ee9bfd38"
+      "sha256": "280dac9bb44d50cf6022c76726aef97e5bca12a8bd087351cd58ebca87e4a330"
     },
     {
       "path": "_headers",
@@ -1386,7 +1394,7 @@
     },
     {
       "path": "assets/desktop-home-layout.css",
-      "sha256": "87b4d20ff45af8431b930659e4b66b40f7f80cd353e45ce6a597569068ddff7e"
+      "sha256": "3c57f6dabaa45170ed2b330110950c723789107ef308085ee0aef41da85af464"
     },
     {
       "path": "assets/desktop-home-layout.js",
@@ -1522,11 +1530,11 @@
     },
     {
       "path": "assets/insight-display.js",
-      "sha256": "0047bfbb36eb2829f19be607ac996c56c91013f8c42a8ebf01a3e0fb7904f356"
+      "sha256": "50c29a681eb310175a2d73953051246eb52d0f3b678479fcbb98fdbb66015743"
     },
     {
       "path": "assets/insight-model.js",
-      "sha256": "4e31291183c23d1c68475dd4d1c3485cc611990f2655ccde14a4a71d345d6165"
+      "sha256": "f84cebd9bff82c844992becfe97769e28b916f7bb07ea8a1b6892dce918adcc5"
     },
     {
       "path": "assets/insights.css",
@@ -1534,7 +1542,7 @@
     },
     {
       "path": "assets/insights.js",
-      "sha256": "055f95dfe296587f9f035e4f0bd8ce00d14c9ea7647bda1294affbe99dfc397e"
+      "sha256": "13ce232178d576fa6e20d28ea0396144736c4113d1f1432d06117bcceedd3d97"
     },
     {
       "path": "assets/install-guide.js",
@@ -1582,11 +1590,11 @@
     },
     {
       "path": "assets/map-layout.css",
-      "sha256": "4e614fab535a383ded51aed335a7712306d67b6f075dea7b7cdc88add3ceb86f"
+      "sha256": "c2e8f6df839b910f1fdaa760bdedfdf2eca021f0e49f6d1d97cbeec1856005b1"
     },
     {
       "path": "assets/map-layout.js",
-      "sha256": "2c0394991f4b128b665b44d1c049934ec27492a20c2b6ca581643621985f0faf"
+      "sha256": "8c60a4d43f7c4d70b51e03ccc69ab8b0efaefbb98bc41fcf3240a735d5853d14"
     },
     {
       "path": "assets/membership-admin.js",
@@ -1598,7 +1606,7 @@
     },
     {
       "path": "assets/membership-page.js",
-      "sha256": "4117c08aba0611db8eb5f0795598874477559007ce13b749f26ea09ad3ca18bb"
+      "sha256": "d351dc724c39e489df6b96f2bc1cbb7f38a6492f7892f6d490ea16d70180883c"
     },
     {
       "path": "assets/metrics-client.js",
@@ -1742,7 +1750,7 @@
     },
     {
       "path": "assets/ops.js",
-      "sha256": "e67a47d85bab0ab62f151e408cd75142bffbf74f3baec78ff878b57794427411"
+      "sha256": "1245dbcc7e4413d42a64c241061e11ba7eb7e252f5ea7df2679784af69e513a3"
     },
     {
       "path": "assets/page-shell-copy.js",
@@ -1894,7 +1902,7 @@
     },
     {
       "path": "assets/resource-popups.js",
-      "sha256": "24cda9b3a84ae33e932e1803c65b549afbad418f291b03ab0ce2fb112797dc8a"
+      "sha256": "104be12893a9b5afd06058a934906964a437efbc57067acde05321d7eb1629d7"
     },
     {
       "path": "assets/service-performance.css",
@@ -1966,7 +1974,7 @@
     },
     {
       "path": "assets/update-records.js",
-      "sha256": "4c716adb24b344f1db5060dc444b13ccf3ae6bdbe4b8a3fa54719647037020a3"
+      "sha256": "e8c8ba75cca58f75526473e38d407e01f9c5b0120101a725e2bdb915ab3cb50f"
     },
     {
       "path": "assets/update-views.js",
@@ -2050,7 +2058,7 @@
     },
     {
       "path": "content/updates.json",
-      "sha256": "1e0f7724ae62e7a187213bc2431ef3bf363dd2490cbb948c90880b92069f9607"
+      "sha256": "b35ed60aa2641a00b7bee497bed052c7f53d64b69fb8c13346bd4a5056071909"
     },
     {
       "path": "data/membership-approved-aggregates.json",
@@ -2074,7 +2082,7 @@
     },
     {
       "path": "membership/index.html",
-      "sha256": "a84991fdd01b3203ed589026c77e55710273f83c6fb94ff3cc214355e46b72d3"
+      "sha256": "43dbf004d162e515c9e15d6c1c3c0c6b8621e557a78fc4ed75d13ce5b6485e8d"
     },
     {
       "path": "my-settings/index.html",
@@ -2082,11 +2090,11 @@
     },
     {
       "path": "notice/index.html",
-      "sha256": "7472ae5a18aee10254cd6a9d7f8544ba640ae62276c1c8aa47da08f36368423b"
+      "sha256": "07588059d021997f494584141b0b2b5b1f2da6afb9c83bdee40e1c6301a92d1c"
     },
     {
       "path": "oil-outlook/index.html",
-      "sha256": "09460a5e35e8fce730f447eda8f10302ec9c44429807c806915ca15853447bbd"
+      "sha256": "5b25c2e90f73d04354c0a31646f0ea10585747eb121b201761d3b2adf146d6c0"
     },
     {
       "path": "ontong/index.html",
@@ -2094,7 +2102,7 @@
     },
     {
       "path": "ops/index.html",
-      "sha256": "e88d89dc97566dca2db9d4b824a6c34be55b011cd5819fd46ee03d3df179ebfc"
+      "sha256": "c1fee98caaae2467dfb7ca6d1a6c27ced2d2a2e3184c29e5c3b6139e82fc89d9"
     },
     {
       "path": "privacy/index.html",
@@ -2114,11 +2122,11 @@
     },
     {
       "path": "updates/index.html",
-      "sha256": "a9759fac41e7ee5ba26500f54a3856d6d4aa3fca09c6a8ef0ec4b10251986ff3"
+      "sha256": "99d947059354d67981b8f1361001d87f239f07016575076616edc11f4144e2d1"
     },
     {
       "path": "wash-weather/index.html",
-      "sha256": "6db95c3ebb548a1711b10d639017b5a557cf673781c7030f051607730c77fe2e"
+      "sha256": "2a0de29f05c4f5dd3bdb0e6626ef32f5f2676825b20c4f3315596eae441faabc"
     },
     {
       "path": "notice/current-location/index.html",
@@ -2134,7 +2142,7 @@
     },
     {
       "path": "functions/api/insights.js",
-      "sha256": "e88bbf82f2ba70d88da7b2261e55da98fe5aa8a64173cf07ed505199748ad42d"
+      "sha256": "b40e870987b22bd3ac2196720bc9fe8be930b4a4f6170e6b819de38c9a4939af"
     },
     {
       "path": "functions/api/membership.js",
@@ -2150,7 +2158,7 @@
     },
     {
       "path": "functions/ops/_middleware.js",
-      "sha256": "f04e288fb32856883098c530b0a7c782527703d91f86c7b542a16ef9f5866b37"
+      "sha256": "1cd673b9aaf8f1858c97921b3e70affa4ad61d67c5c5dcb1c959008fdfa3539d"
     },
     {
       "path": "functions/_lib/citizen.js",
@@ -2178,7 +2186,7 @@
     },
     {
       "path": "functions/_lib/membership.js",
-      "sha256": "cfaab34517970b651e11f24d79d5dc4d74bf6bb99f4f44e05110d5f860109a43"
+      "sha256": "e9a95d35e21ed4fe1c1d558e805ffaeb0b06befd268c6c8446bc9e364881f527"
     },
     {
       "path": "functions/_lib/metrics-delivery.js",
@@ -2186,7 +2194,7 @@
     },
     {
       "path": "functions/_lib/metrics.js",
-      "sha256": "8e7590d1797b50a9bb344050518db4adfa368b37f9715a17029ef3e5c9f1668f"
+      "sha256": "91f77b83d7d55b1676ba102e746fcb5ce2f631a213796cc8488830aeaff78923"
     },
     {
       "path": "functions/_lib/operations-ai.js",
@@ -2194,7 +2202,7 @@
     },
     {
       "path": "functions/_lib/operations-collector.js",
-      "sha256": "7e83b8212855675658de7bb7c6e9799e0a3647466535f145ad717d3ecc849ec3"
+      "sha256": "2b604d5484313aa94d4e7f13a7940770a61d348408f38cd389d2899550535c8f"
     },
     {
       "path": "functions/_lib/operations-google.js",
@@ -2242,7 +2250,7 @@
     },
     {
       "path": "functions/_lib/security.js",
-      "sha256": "0d01f43b36cc5e8f03d5ec77ac1090648e9a83563c789ce8064dd7cb250c2fd7"
+      "sha256": "34279b3f3aedce1b79c692a36c03a3e3b784aad2b6bd93577130b7d3eacce46d"
     },
     {
       "path": "functions/_lib/service-achievements.js",
@@ -2422,7 +2430,7 @@
     },
     {
       "path": "workers/operations/index.js",
-      "sha256": "42578a8c736e8ac3b4a14903825dabc079e15276a3828c0752bc705f03d1662b"
+      "sha256": "018256599d063e51732d59ea51d9dee71c133104b5dfbce7c265a80b1e68c44f"
     },
     {
       "path": "workers/operations/wrangler.example.toml",
@@ -2543,11 +2551,24 @@
     {
       "path": "assets/oil-chart.js",
       "sha256": "c5faec268443cc2e0f57f88435f77bd776416917d2ff71e37200bd4401ed9aa7"
+    },
+    {
+      "path": "content/membership-reviews.json",
+      "sha256": "a89d318857a857325f1b7b564b0cba77a52f8f701a18f9526d9b9ed2e82271f3"
+    },
+    {
+      "path": "assets/membership-reviews.js",
+      "sha256": "99a1cfa6cc73e3ad8b7c86434a6eaebcccf627ceaa23b8f644de285246dda9f8"
+    },
+    {
+      "path": "scripts/update-membership-review.mjs",
+      "sha256": "e93bad703b5797b2a31c056535159a58ba5e9d2311eab9424ad658d19267c10e"
     }
   ],
   "incidentReview": "2026-12-23",
   "uiReview": "2026-12-23-four-items",
   "uiFollowup": "2026-12-23-balance-q4",
   "scopedFollowup": "2026-12-23-weather-retention-operations",
-  "oilDisplayReview": "2026-12-24-three-month-chart-month-priority"
+  "oilDisplayReview": "2026-12-24-three-month-chart-month-priority",
+  "integratedReview": "2026-12-24-oil-map-operator-membership"
 }

@@ -11,7 +11,7 @@ const icon=name=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
 document.querySelectorAll('[data-icon]').forEach(el=>{el.innerHTML=icon(el.dataset.icon);});
 const views=[['dashboard','운영 대시보드','home'],['statistics','이용 통계','chart'],['functions','기능별 이용 현황','cursor'],['citizen','시민 제보 관리','message'],['reports','운영 보고서','file'],['performance','서비스 성과','users'],['membership','가맹 현황 검수','database'],['data','데이터 관리','database'],['system','시스템 상태','pulse'],['settings','설정','settings']];
 let defaultDashboard=true,applied=null;
-let currentView='dashboard',lastData=null,lastSources=null,sourcesRange='',version=0;
+let currentView='dashboard',lastData=null,lastSources=null,sourcesRange='',version=0,collectionNotice='';
 const dashboardRequests=new Map();
 for(const [id,label,kind] of views){const button=document.createElement('button');button.type='button';button.className='nav-button';button.dataset.view=id;button.innerHTML=icon(kind);const text=document.createElement('span');text.textContent=label;button.append(text);button.onclick=()=>showView(id);$('opsNav').append(button);}
 function closeMenu(){$('opsSidebar').classList.remove('is-open');$('sidebarShade').classList.remove('is-open');$('sidebarShade').hidden=true;$('menuButton').setAttribute('aria-expanded','false');}
@@ -41,7 +41,7 @@ function renderSystem(data){$('systemRows').replaceChildren();const statuses=[['
 function observationTimes(){
  const source=sourcesRange===params().toString()?lastSources:null,feature=lastData?.last_observed_at;
  const query=Date.parse(source?.traffic?.last_query_at||''),success=Date.parse(source?.traffic?.last_success_at||'');
- $('collectionState').textContent='기능 관측 '+dateText(feature)+' · 운영통계 수집 조회 '+(Number.isFinite(query)?dateText(query):'미연동')+' · 마지막 정상 갱신 '+(Number.isFinite(success)?dateText(success):'정상 저장본 없음')+(source?.traffic?.retaining_previous?' · 이전 정상값 유지':'');
+ $('collectionState').textContent='기능 관측 '+dateText(feature)+' · 운영통계 수집 조회 '+(Number.isFinite(query)?dateText(query):'미연동')+' · 마지막 정상 갱신 '+(Number.isFinite(success)?dateText(success):'정상 저장본 없음')+(source?.traffic?.retaining_previous?' · 이전 정상값 유지':'')+(collectionNotice?' · '+collectionNotice:'');
 }
 function render(data){
  const rows=(data?.rows||[]).filter(r=>r.metric!=='suggestion_site'&&!['address_copy','phone_request'].includes(r.metric));renderFeatures(rows);renderTable(rows);renderSystem(data);
@@ -89,12 +89,17 @@ const periods=setupPeriods({getApplied:()=>applied,onApply:value=>{applied=value
 let collectionPending;
 async function refreshCollection(){
  if(collectionPending)return collectionPending;const ticket=version;
+ collectionNotice='';$('opsRefresh').disabled=true;
  collectionPending=(async()=>{try{
   const r=await fetch('/ops/api/metrics/refresh',{method:'POST',credentials:'same-origin',cache:'no-store'});
   if(ticket!==version)return false;
   if([401,403].includes(r.status)){expired();return false;}
-  if(!r.ok)throw Error();return true;
- }catch{if(ticket!==version)return false;$('collectionState').textContent='최신 통계 수집 실패 · 기존 정상 자료를 표시합니다.';return true;}finally{collectionPending=null;}})();return collectionPending;
+  if(!r.ok)throw Error();const result=await r.json(),day=new Date(Date.now()+32400000).toISOString().slice(0,10);
+  if(result.status==='disabled'||result.status==='not_due')throw Error();
+  if(result.status==='deduplicated')collectionNotice='최근 수집 결과 확인 · 중복 수집 생략';
+  else if(result.results?.['rum:'+day]!=='ok')collectionNotice='오늘 방문 통계 갱신 실패 · 마지막 정상 저장본 기준';
+  return true;
+ }catch{if(ticket!==version)return false;collectionNotice='최신 통계 수집 실패 · 마지막 정상 저장본 기준';return true;}finally{collectionPending=null;$('opsRefresh').disabled=false;}})();return collectionPending;
 }
 $('opsRefresh').onclick=async()=>{if(!await refreshCollection())return;load();if(currentView==='citizen')loadCitizen();if(currentView==='performance')loadPerformance();};$('opsCsv').onclick=()=>{const query=params();query.set('kind',$('opsCsvKind').value);location.href='/ops/api/metrics/csv?'+query;};
 let performanceVersion=0;async function loadPerformance(){const ticket=++performanceVersion;try{const data=await read('achievements');if(ticket===performanceVersion)renderPerformance(data);}catch(error){if(ticket===performanceVersion)$('performanceCoverage').textContent='조회하지 못했습니다: '+error.message;}}

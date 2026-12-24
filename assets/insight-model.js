@@ -8,7 +8,7 @@ export function cleanSeries(rows,now=Date.now(),days=30){const map=new Map(),tod
 export function oilDirection(rows,now=Date.now(),rules=insightRules.oil){const points=cleanSeries(rows,now),n=points.length,span=n>1?(Date.parse(points.at(-1).day)-Date.parse(points[0].day))/dayMs:0,age=n?(Date.parse(kstDay(now))-Date.parse(points.at(-1).day))/dayMs:null;if(n<rules.minimumPoints||span<rules.minimumSpanDays||age>rules.maxAgeDays)return {state:'insufficient',points,count:n,spanDays:span,ageDays:age};const first=median(points.slice(0,5).map(p=>p.price)),last=median(points.slice(-5).map(p=>p.price)),change=(last-first)/first*100,slopes=[];for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){const d=(Date.parse(points[j].day)-Date.parse(points[i].day))/dayMs;if(d)slopes.push((points[j].price-points[i].price)/d);}const slope=median(slopes),monthly=slope*30/first*100,recentBase=median(points.slice(-10,-5).map(p=>p.price)),recent=recentBase?(last-recentBase)/recentBase*100:0,threshold=rules.monthlyPercent;let state='flat';if(monthly>=threshold&&change>=threshold&&recent>=-rules.recentPercent)state='up';if(monthly<=-threshold&&change<=-threshold&&recent<=rules.recentPercent)state='down';return {state,points,count:n,spanDays:span,ageDays:age,changePercent:change,monthlySlopePercent:monthly,recentPercent:recent};}
 export function publicationCurrent(meta,now){const pub=Date.parse(meta?.publicationDay+'T00:00:00+09:00'),next=Date.parse(meta?.nextReleaseDay+'T00:00:00+09:00'),checked=Date.parse(meta?.retrievedAt),deadline=next+86400000+380*60000;return Number.isFinite(pub)&&pub<=now&&next>pub&&next-pub<=10*86400000&&checked>=pub&&checked<=now&&now-checked<=10*86400000&&now<deadline;}
 // Engineering thresholds, based on the retained-series sensitivity review; not user-specified constants.
-export const oilTrendRules={version:3,shortDays:14,priority:['month','context'],threshold14:{world:2,nation:.6,daejeon:.6},minimum:{world:[7,14],nation:[12,25],daejeon:[12,25]},confirmationObservations:2};
+export const oilTrendRules={version:4,shortDays:14,weights:{month:.7,context:.3},priority:['month','context'],threshold14:{world:2,nation:.6,daejeon:.6},minimum:{world:[7,14],nation:[12,25],daejeon:[12,25]},confirmationObservations:2};
 export function oilWindow(rows,days,minimum){
  const last=rows.at(-1);if(!last)return null;
  const target=Date.parse(last.day+'T00:00:00Z')-days*dayMs,base=rows.filter(p=>Date.parse(p.day+'T00:00:00Z')<=target).at(-1);
@@ -18,31 +18,52 @@ export function oilWindow(rows,days,minimum){
  const sorted=slopes.sort((a,b)=>a-b),slope=(sorted[Math.floor((sorted.length-1)/2)]+sorted[Math.floor(sorted.length/2)])/2;
  return {from:base.day,to:last.day,count:points.length,spanDays:(Date.parse(last.day)-Date.parse(base.day))/dayMs,percent:(last.price-base.price)/base.price*100,slopePercent:slope*days/base.price*100};
 }
-export function oilCandidate(rows,key='nation'){
+// Meaningful directional legs use actual extrema and the existing monthly
+// threshold. Small price noise and a single turning point are not mixed.
+export function oilLegs(rows,threshold){
+ if(rows.length<2)return [];
+ let pivot=rows[0],extreme=pivot,direction=0;const legs=[];
+ const add=()=>legs.push({direction:direction>0?'up':'down',from:pivot.day,to:extreme.day,percent:(extreme.price-pivot.price)/pivot.price*100});
+ for(const point of rows.slice(1)){
+  if(!direction){const change=(point.price-pivot.price)/pivot.price*100;if(Math.abs(change)>=threshold){direction=Math.sign(change);extreme=point;}continue;}
+  if(direction*(point.price-extreme.price)>=0){extreme=point;continue;}
+  if(direction*(extreme.price-point.price)/extreme.price*100>=threshold){add();pivot=extreme;extreme=point;direction=-direction;}
+ }
+ if(direction)add();return legs;
+}
+export function oilCandidate(rows,key='nation',now=null){
  const last=rows.at(-1);if(!last)return {state:'insufficient'};
- const m=new Date(last.day+'T12:00:00+09:00'),start=calendarStart(m.getTime(),1),monthDays=(Date.parse(last.day)-Date.parse(start))/dayMs;
- const minimum=oilTrendRules.minimum[key],threshold=oilTrendRules.threshold14[key],short=oilWindow(rows,14,minimum[0]),month=oilWindow(rows,monthDays,minimum[1]);
+ const start=calendarStart(now??Date.parse(last.day+'T12:00:00+09:00'),1),monthly=rows.filter(p=>p.day>=start),monthDays=monthly.length?(Date.parse(last.day)-Date.parse(monthly[0].day))/dayMs:0;
+ const minimum=oilTrendRules.minimum[key],threshold=oilTrendRules.threshold14[key],short=oilWindow(rows,14,minimum[0]),month=monthDays>=oilTrendRules.shortDays?oilWindow(monthly,monthDays,minimum[1]):null;
  if(!month)return {state:'insufficient',short,month};
- // Reuse the established percent+slope score and duration-scaled threshold.
- // The month decides; the retained three-month context cannot cancel a reversal.
- const span=(Date.parse(last.day)-Date.parse(rows[0].day))/dayMs,context=span>month.spanDays?oilWindow(rows,span,minimum[1]):null;
- const score=(w,days)=>(w.percent+w.slopePercent)/2/(threshold*days/14),shortScore=short?score(short,14):null,monthScore=score(month,monthDays),contextScore=context?score(context,span):null;
- const direction=(w,s)=>w&&s>=1&&w.percent>0&&w.slopePercent>0?'up':w&&s<=-1&&w.percent<0&&w.slopePercent<0?'down':'flat';
- const state=direction(month,monthScore),contextState=direction(context,contextScore),shortState=direction(short,shortScore);
- const conflictingPeriods=context&&state!=='flat'&&contextState!=='flat'&&state!==contextState;
- const monthPrices=rows.filter(p=>p.day>=month.from).map(p=>p.price).sort((a,b)=>a-b),confirmation=oilTrendRules.confirmationObservations;
- // Require repeated observations at both ends of the range; one isolated spike
- // cannot make an otherwise stable month mixed. Reuse the monthly threshold.
- const low=monthPrices[confirmation-1],high=monthPrices.at(-confirmation),monthRangePercent=(high-low)/low*100;
- const phase=conflictingPeriods?'transition':state==='flat'&&(monthRangePercent>=threshold*monthDays/14||month.percent*month.slopePercent<0||shortState!=='flat'&&contextState!=='flat'&&shortState!==contextState)?'mixed':'steady';
- return {state,short,month,context,shortScore,monthScore,contextScore,contextState,phase,monthRangePercent,threshold14:threshold,thresholdMonth:threshold*monthDays/14,conflictingPeriods:!!conflictingPeriods};
+ const span=(Date.parse(last.day)-Date.parse(rows[0].day))/dayMs,context=oilWindow(rows,span,minimum[1]);
+ if(!context)return {state:'insufficient',short,month,context};
+ const score=(w,days)=>(w.percent+w.slopePercent)/2/(threshold*days/14),shortScore=short?score(short,14):null,monthScore=score(month,monthDays),contextScore=score(context,span);
+ const direction=(w,value)=>w&&value>=1&&w.percent>0&&w.slopePercent>0?'up':w&&value<=-1&&w.percent<0&&w.slopePercent<0?'down':'flat';
+ const monthState=direction(month,monthScore),contextState=direction(context,contextScore),thresholdMonth=threshold*monthDays/14;
+ const prices=monthly.map(p=>p.price).sort((a,b)=>a-b),n=oilTrendRules.confirmationObservations,low=prices[n-1],high=prices.at(-n),monthRangePercent=(high-low)/low*100;
+ const legs=oilLegs(monthly,thresholdMonth),mixed=monthState==='flat'&&legs.length>n;
+ // Weighted evidence voting keeps a clear month from being overturned by old
+ // prices. The continuous score is retained alongside the exact 70/30 support.
+ const monthCategory=mixed?'mixed':monthState,weightedEvidence={up:0,down:0,flat:0,mixed:0};
+ weightedEvidence[monthCategory]+=oilTrendRules.weights.month;weightedEvidence[contextState]+=oilTrendRules.weights.context;
+ const category=Object.keys(weightedEvidence).reduce((best,k)=>weightedEvidence[k]>weightedEvidence[best]?k:best,'flat'),state=category==='mixed'?'flat':category;
+ const combinedScore=.7*monthScore+.3*contextScore,conflictingPeriods=monthState!=='flat'&&contextState!=='flat'&&monthState!==contextState;
+ let phase='steady';
+ if(category==='mixed')phase='mixed';
+ else if(state==='flat'){
+  if(monthRangePercent<thresholdMonth)phase=contextState==='down'?'down_flat':contextState==='up'?'up_flat':'steady';
+  else if(legs.length===n)phase=legs.at(-1).direction==='up'?'rebound':'pullback';
+ }else if(conflictingPeriods)phase='transition';
+ else if(state==='down'&&contextState==='down'&&short&&direction(short,shortScore)==='down')phase='continuing_down';
+ return {state,short,month,context,monthState,contextState,shortScore,monthScore,contextScore,combinedScore,weights:{...oilTrendRules.weights},weightedEvidence,phase,legs,monthRangePercent,threshold14:threshold,thresholdMonth,conflictingPeriods};
 }
 export function oilComposite(rows,key='nation',now=Date.now(),publication=null){
  const today=kstDay(now),points=cleanSeries(rows,now,110).filter(p=>p.day>=calendarStart(now,3)),last=points.at(-1),age=last?(Date.parse(today)-Date.parse(last.day))/dayMs:null;
  const scheduled=key==='world'&&last&&publicationCurrent(publication,now)&&last.day<=publication.publicationDay&&Date.parse(publication.publicationDay)-Date.parse(last.day)<=4*dayMs;
  let confirmed='insufficient',previous=null,streak=0,lastDecision=null,confirmedAt=null;
  for(let i=0;i<points.length;i++){
-  const decision=oilCandidate(points.slice(0,i+1),key);lastDecision=decision;
+  const decision=oilCandidate(points.slice(0,i+1),key,now);lastDecision=decision;
   if(decision.state==='insufficient'){previous=null;streak=0;confirmed='insufficient';continue;}
   streak=decision.state===previous?streak+1:1;previous=decision.state;
   if(streak>=2&&confirmed!==decision.state){confirmed=decision.state;confirmedAt=points[i].day;}
@@ -58,7 +79,7 @@ export function oilAnalysis(international,domestic,city,now=Date.now(),publicati
   const last=series.chartPoints.at(-1),base=last?series.chartPoints.filter(p=>p.day<=new Date(Date.parse(last.day+'T00:00:00Z')-30*dayMs).toISOString().slice(0,10)).at(-1):null;
   series.monthComparison=base&&last?{base,last,rawDelta:last.price-base.price,percent:(last.price-base.price)/base.price*100}:null;
  }
- return {world,nation,daejeon,state,text:state==='mixed'?'국제·국내 유가의 흐름을 함께 확인해 보세요.':{up:'국제·국내 유가 모두 상승 흐름을 보이고 있어요.',down:'국제·국내 유가 모두 하락 흐름을 보이고 있어요.',flat:'최근 유가는 큰 변동 없이 유지되고 있어요.'}[state],rulesVersion:oilTrendRules.version,review:'local_rules_based_implementation'};
+ return {world,nation,daejeon,state,text:state==='mixed'?'국제·국내 유가의 흐름을 함께 확인해 보세요.':{up:'국제·국내 유가 모두 상승 흐름을 보이고 있어요.',down:'국제·국내 유가 모두 하락 흐름을 보이고 있어요.',flat:'최근 유가는 큰 변동 없이 유지되고 있어요.'}[state],evaluation:{state:nation.state,phase:nation.phase,weights:{domesticMonth:.7,domesticContext:.3,international:0},basis:nation.latestDay},rulesVersion:oilTrendRules.version,review:'local_rules_based_implementation'};
 }
 export function airGrade(value,kind){if(!Number.isFinite(value)||value<0)return null;const limits=kind==='PM25'?[15,35,75]:[30,80,150];return 1+limits.filter(n=>value>n).length;}
 export function scopedPhenomena(records,now=Date.now()){const kinds={황사:'dust',안개:'fog',태풍:'typhoon',호우:'heavyRain',폭염:'heat',한파:'cold',장마:'monsoon',강풍:'wind',대설:'snowStorm'};return (records||[]).filter(r=>r.official===true&&r.basis!=='forecast'&&r.regions?.includes('대전')&&Date.parse(r.issuedAt)<=now&&Date.parse(r.validFrom)<=now&&Date.parse(r.validTo)>now&&!/없|아니|종료|해제|가능성.*낮/.test(r.text||'')).flatMap(r=>Object.entries(kinds).filter(([word])=>(r.text||'').includes(word)).map(([,type])=>({type,source:r.source,issuedAt:r.issuedAt,validTo:r.validTo})));}

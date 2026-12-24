@@ -30,7 +30,8 @@ body.map-fullscreen .map-filter-toolbar>.map-filter-toggle{flex:0 0 auto}
 body.map-fullscreen .map-fuel-reveal{width:auto;flex:1 1 0;min-width:0;max-width:none}
 body.map-fullscreen .map-fuel-options{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
 body.map-fullscreen .map-fuel-options::-webkit-scrollbar{display:none}
-body.map-fullscreen>.dock{display:grid;z-index:60}
+body.map-fullscreen>.dock{display:none!important}
+body.map-fullscreen{padding-bottom:0!important;--map-dock-height:0px;--map-attribution-reserve:0px}
 body.map-fullscreen #stationPanel,body.map-fullscreen #map-section.has-station #stationPanel,body.map-fullscreen #feedbackLookupPanel{bottom:calc(var(--map-dock-height,54px) + 6px)}
 @media(min-width:768px){
  body:not(.map-fullscreen) #installPrompt{display:none!important;margin:0!important;padding:0!important}
