@@ -8,7 +8,7 @@ export function cleanSeries(rows,now=Date.now(),days=30){const map=new Map(),tod
 export function oilDirection(rows,now=Date.now(),rules=insightRules.oil){const points=cleanSeries(rows,now),n=points.length,span=n>1?(Date.parse(points.at(-1).day)-Date.parse(points[0].day))/dayMs:0,age=n?(Date.parse(kstDay(now))-Date.parse(points.at(-1).day))/dayMs:null;if(n<rules.minimumPoints||span<rules.minimumSpanDays||age>rules.maxAgeDays)return {state:'insufficient',points,count:n,spanDays:span,ageDays:age};const first=median(points.slice(0,5).map(p=>p.price)),last=median(points.slice(-5).map(p=>p.price)),change=(last-first)/first*100,slopes=[];for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){const d=(Date.parse(points[j].day)-Date.parse(points[i].day))/dayMs;if(d)slopes.push((points[j].price-points[i].price)/d);}const slope=median(slopes),monthly=slope*30/first*100,recentBase=median(points.slice(-10,-5).map(p=>p.price)),recent=recentBase?(last-recentBase)/recentBase*100:0,threshold=rules.monthlyPercent;let state='flat';if(monthly>=threshold&&change>=threshold&&recent>=-rules.recentPercent)state='up';if(monthly<=-threshold&&change<=-threshold&&recent<=rules.recentPercent)state='down';return {state,points,count:n,spanDays:span,ageDays:age,changePercent:change,monthlySlopePercent:monthly,recentPercent:recent};}
 export function publicationCurrent(meta,now){const pub=Date.parse(meta?.publicationDay+'T00:00:00+09:00'),next=Date.parse(meta?.nextReleaseDay+'T00:00:00+09:00'),checked=Date.parse(meta?.retrievedAt),deadline=next+86400000+380*60000;return Number.isFinite(pub)&&pub<=now&&next>pub&&next-pub<=10*86400000&&checked>=pub&&checked<=now&&now-checked<=10*86400000&&now<deadline;}
 // Engineering thresholds, based on the retained-series sensitivity review; not user-specified constants.
-export const oilTrendRules={version:4,shortDays:14,weights:{month:.7,context:.3},priority:['month','context'],threshold14:{world:2,nation:.6,daejeon:.6},minimum:{world:[7,14],nation:[12,25],daejeon:[12,25]},confirmationObservations:2};
+export const oilTrendRules={version:5,shortDays:14,weights:{month:.7,context:.3},priority:['month','context'],threshold14:{world:2,nation:.6,daejeon:.6},minimum:{world:[7,14],nation:[12,25],daejeon:[12,25]},confirmationObservations:2};
 export function oilWindow(rows,days,minimum){
  const last=rows.at(-1);if(!last)return null;
  const target=Date.parse(last.day+'T00:00:00Z')-days*dayMs,base=rows.filter(p=>Date.parse(p.day+'T00:00:00Z')<=target).at(-1);
@@ -50,7 +50,9 @@ export function oilCandidate(rows,key='nation',now=null){
  const category=Object.keys(weightedEvidence).reduce((best,k)=>weightedEvidence[k]>weightedEvidence[best]?k:best,'flat'),state=category==='mixed'?'flat':category;
  const combinedScore=.7*monthScore+.3*contextScore,conflictingPeriods=monthState!=='flat'&&contextState!=='flat'&&monthState!==contextState;
  let phase='steady';
- if(category==='mixed')phase='mixed';
+ // Keep an established three-month direction when the recent month really
+ // alternates. A context/month disagreement alone never creates mixed.
+ if(category==='mixed')phase=contextState==='down'&&legs.some(l=>l.direction==='down')?'down_mixed':contextState==='up'&&legs.some(l=>l.direction==='up')?'up_mixed':'mixed';
  else if(state==='flat'){
   if(monthRangePercent<thresholdMonth)phase=contextState==='down'?'down_flat':contextState==='up'?'up_flat':'steady';
   else if(legs.length===n)phase=legs.at(-1).direction==='up'?'rebound':'pullback';
