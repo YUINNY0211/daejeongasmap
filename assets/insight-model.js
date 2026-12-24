@@ -40,7 +40,8 @@ export function oilComposite(rows,key='nation',now=Date.now(),publication=null){
   if(streak>=2&&confirmed!==decision.state){confirmed=decision.state;confirmedAt=points[i].day;}
  }
  const stale=age===null||age>(key==='world'?5:2)&&!scheduled,state=stale?'insufficient':confirmed;
- return {...lastDecision,state,candidate:lastDecision?.state||'insufficient',pending:!stale&&lastDecision?.state!==confirmed,confirmationCount:streak,confirmedAt,points,count:points.length,ageDays:age,scheduledPublication:scheduled,stale};
+ const availability=!last?'missing':stale?'stale':lastDecision?.state==='insufficient'?'insufficient':confirmed==='insufficient'?'confirming':'ready';
+ return {...lastDecision,state,availability,observedState:confirmed,latestDay:last?.day||null,candidate:lastDecision?.state||'insufficient',pending:!stale&&lastDecision?.state!==confirmed,confirmationCount:streak,confirmedAt,points,count:points.length,ageDays:age,scheduledPublication:scheduled,stale};
 }
 export function oilAnalysis(international,domestic,city,now=Date.now(),publication=null){
  const world=oilComposite(international,'world',now,publication),nation=oilComposite(domestic,'nation',now),daejeon=oilComposite(city,'daejeon',now),state=world.state===nation.state&&world.state!=='insufficient'?world.state:'mixed';
