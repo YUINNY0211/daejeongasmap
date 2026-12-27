@@ -14,7 +14,8 @@ export function oilWindow(rows,days,minimum){
  const target=Date.parse(last.day+'T00:00:00Z')-days*dayMs,base=rows.filter(p=>Date.parse(p.day+'T00:00:00Z')<=target).at(-1);
  if(!base||target-Date.parse(base.day+'T00:00:00Z')>4*dayMs)return null;
  const points=rows.filter(p=>p.day>=base.day);if(points.length<minimum)return null;
- const slopes=[];for(let i=0;i<points.length;i++)for(let j=i+1;j<points.length;j++)slopes.push((points[j].price-points[i].price)/((Date.parse(points[j].day)-Date.parse(points[i].day))/dayMs));
+ const pointTimes=points.map(p=>Date.parse(p.day));
+ const slopes=[];for(let i=0;i<points.length;i++)for(let j=i+1;j<points.length;j++)slopes.push((points[j].price-points[i].price)/((pointTimes[j]-pointTimes[i])/dayMs));
  const sorted=slopes.sort((a,b)=>a-b),slope=(sorted[Math.floor((sorted.length-1)/2)]+sorted[Math.floor(sorted.length/2)])/2;
  return {from:base.day,to:last.day,count:points.length,spanDays:(Date.parse(last.day)-Date.parse(base.day))/dayMs,percent:(last.price-base.price)/base.price*100,slopePercent:slope*days/base.price*100};
 }

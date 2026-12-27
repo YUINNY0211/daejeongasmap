@@ -4,7 +4,7 @@ export const validDay=value=>/^\d{4}-\d{2}-\d{2}$/.test(value||'')&&!Number.isNa
 export const officialStart=Date.parse('2026-11-24T18:50:00+09:00');
 const hash=async text=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text)))].map(n=>n.toString(16).padStart(2,'0')).join('');
 function canonical(value){
- if(Array.isArray(value)){const values=value.map(canonical);return values.every(v=>v&&typeof v==='object')?values.sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b))):values;}
+ if(Array.isArray(value)){const values=value.map(canonical);return values.every(v=>v&&typeof v==='object')?values.map(value=>({value,key:JSON.stringify(value)})).sort((a,b)=>a.key.localeCompare(b.key)).map(entry=>entry.value):values;}
  if(value&&typeof value==='object')return Object.fromEntries(Object.keys(value).sort().filter(key=>!['queried_at','observed_at'].includes(key)).map(key=>[key,canonical(value[key])]));
  return value;
 }
