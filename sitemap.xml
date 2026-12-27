@@ -11,7 +11,11 @@
   <url><loc>https://daejeongasmap.kr/updates/</loc></url>
   <url><loc>https://daejeongasmap.kr/notice/current-location/</loc></url>
   <url><loc>https://daejeongasmap.kr/fuel-trends/</loc></url>
-<url><loc>https://daejeongasmap.kr/lowest/</loc></url>
-<url><loc>https://daejeongasmap.kr/ontong/</loc></url>  <url><loc>https://daejeongasmap.kr/oil-outlook/</loc></url>
+  <url><loc>https://daejeongasmap.kr/lowest/</loc></url>
+  <url><loc>https://daejeongasmap.kr/ontong/</loc></url>
+  <url><loc>https://daejeongasmap.kr/oil-outlook/</loc></url>
   <url><loc>https://daejeongasmap.kr/wash-weather/</loc></url>
+  <url><loc>https://daejeongasmap.kr/membership/</loc></url>
+  <url><loc>https://daejeongasmap.kr/car-washes/</loc></url>
+  <url><loc>https://daejeongasmap.kr/station-prices/</loc></url>
 </urlset>
