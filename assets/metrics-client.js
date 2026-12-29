@@ -3,6 +3,7 @@ import {validateMetric,DIMENSIONS} from './metrics-contract.js';
 let enabled=false,pending=[],sending=null,retry=null,observeVisits=null;
 const batchId=()=>typeof crypto.randomUUID==='function'?crypto.randomUUID():[...crypto.getRandomValues(new Uint8Array(16))].map(n=>n.toString(16).padStart(2,'0')).join('');
 function record(metric,dimension=''){
+ try{window.GasGA4?.recordMetric(metric);}catch{}
  if(!enabled||['address_copy','phone_request'].includes(metric))return;
  try{const event=validateMetric({metric,dimension});if(pending.length<100)pending.push(event);if(['route_request','phone_request','opinet_request'].includes(metric))flush();}catch{}
 }
