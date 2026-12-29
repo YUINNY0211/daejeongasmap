@@ -35,6 +35,8 @@
  const context=Object.freeze({page_location:'https://daejeongasmap.kr'+page,page_title:pages[page],page_referrer:safeReferrer()});
  window.dataLayer=window.dataLayer||[];
  const gtag=function(){window.dataLayer.push(arguments);};window.gtag=gtag;
+ // Apply sanitized context before the Google loader can auto-initialize its linked destination.
+ gtag('set',{...context,send_page_view:false});
  // Advertising storage and advertising signals are never enabled by this integration.
  gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
  gtag('js',new Date());
