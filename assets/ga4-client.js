@@ -1,9 +1,19 @@
-/* Direct GA4 preparation. Collection stays OFF until a lawful transfer basis is established.
+/* Direct GA4 analytics. Operator decision and transfer assessment recorded 2026-12-29.
  * No Google library, ping, cookie or event is created while OFF. No GTM container snippet.
  */
 (()=>{'use strict';
- const COLLECTION_ENABLED=false;
+ const COLLECTION_ENABLED=true;
  const ID='G-WYFJ5JRDRB';
+ const OPT_OUT='gasmap.ga4.optout';
+ let optedOut=false;try{optedOut=window.localStorage?.getItem(OPT_OUT)==='1';}catch{}
+ function updateChoice(message){const status=document.getElementById('ga4ChoiceStatus');if(status)status.textContent=message||(optedOut?'이 브라우저의 GA4 분석 수집이 거부되어 있습니다.':'GA4 분석 수집을 허용한 상태입니다. GPC·차단 부가기능 설정은 우선 적용됩니다.');}
+ function choose(deny){optedOut=deny;window['ga-disable-'+ID]=deny;let saved=false;try{window.localStorage.setItem(OPT_OUT,deny?'1':'0');saved=true;}catch{}
+  if(deny){for(const name of document.cookie.split(';').map(x=>x.trim().split('=')[0]).filter(x=>x==='_ga'||x.startsWith('_ga_'))){for(const domain of ['', ';domain='+location.hostname, ';domain=.'+location.hostname])document.cookie=name+'=;max-age=0;path=/;SameSite=Lax;Secure'+domain;}
+   updateChoice(saved?'이 브라우저의 GA4 분석 수집을 거부했습니다. 기본 서비스는 계속 이용할 수 있습니다.':'현재 페이지에서 GA4 분석 수집을 거부했습니다. 저장소가 차단되어 다음 페이지에는 유지되지 않을 수 있습니다.');
+  }else{updateChoice('분석 수집을 다시 허용했습니다. 설정을 적용하려면 페이지를 새로고침해 주세요.');}
+ }
+ if(optedOut)window['ga-disable-'+ID]=true;
+ document.getElementById('ga4OptOut')?.addEventListener('click',()=>choose(true));document.getElementById('ga4OptIn')?.addEventListener('click',()=>choose(false));updateChoice();
  if(window.GasGA4)return;
  const noop=()=>{};
  window.GasGA4=Object.freeze({recordMetric:noop,feature:noop,enabled:false});
@@ -36,7 +46,7 @@
   'ontong_guide','membership','favorites','cashback_feedback']);
  const last=new Map();let windowStart=Date.now(),emitted=0;
  function feature(name){
-  if(!allowed.has(name))return;
+  if(optedOut||window['ga-disable-'+ID]===true||!allowed.has(name))return;
   const now=Date.now();if(now-windowStart>=60000){windowStart=now;emitted=0;}
   if(emitted>=60||last.has(name)&&now-last.get(name)<1500)return;
   last.set(name,now);emitted++;
