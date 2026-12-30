@@ -22,7 +22,7 @@
     track.style.height = `${embedded?Math.max(...slides.map(s=>s.scrollHeight)):slides[index].scrollHeight}px`;
   }
   previous.addEventListener('click', () => show(index - 1));
-  next.addEventListener('click', () => index === slides.length - 1 ? (embedded?show(0):location.assign('/#site-guide')) : show(index + 1));
+  next.addEventListener('click', () => index === slides.length - 1 ? (embedded?show(0):location.assign(window.GasOperatorMode?.url('/#site-guide')||'/#site-guide')) : show(index + 1));
   dots.forEach((dot, i) => dot.addEventListener('click', () => show(i)));
   let start;
   track.addEventListener('touchstart', e => { start = { x: e.changedTouches[0].clientX, y: e.changedTouches[0].clientY }; }, { passive: true });
@@ -36,7 +36,7 @@
   root.querySelector('.guide-slides').addEventListener('keydown', e => {
     if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); show(index + (e.key === 'ArrowRight' ? 1 : -1)); }
   });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape'&&!embedded) location.assign('/#site-guide'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape'&&!embedded) location.assign(window.GasOperatorMode?.url('/#site-guide')||'/#site-guide'); });
   root.classList.remove('no-guide-js');
   new ResizeObserver(() => show(index)).observe(root.querySelector('.guide-slides'));
   root.querySelectorAll('img').forEach(img => img.addEventListener('load', () => show(index)));

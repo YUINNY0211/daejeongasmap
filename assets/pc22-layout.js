@@ -1,7 +1,7 @@
 // Move existing nodes only on desktop. Comment anchors preserve the mobile order.
 // Each page CSS owns its enable flag, allowing CSS-only, page-specific rollback.
 (()=>{
- const desktop=matchMedia('(min-width:1100px) and (hover:hover) and (pointer:fine)');
+ const desktop=matchMedia('(min-width:960px)');
  const enabled=scope=>desktop.matches&&getComputedStyle(document.documentElement).getPropertyValue('--pc22-'+scope).trim()==='1';
  const anchors=new Map();
  const logical=node=>node?.id==='fuelCalculator'?window.GasHomeCalculator?.homeNode||node:node;
@@ -43,6 +43,7 @@
  }
  function sync(){home();weatherPage();lowest();}
  desktop.addEventListener('change',sync);
+ let pending=false;window.addEventListener('resize',()=>{if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;sync();});});
  for(const id of ['driverInsights','washWeatherData']){const host=document.getElementById(id);if(host)new MutationObserver(sync).observe(host,{childList:true});}
  sync();
 })();

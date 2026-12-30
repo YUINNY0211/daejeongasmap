@@ -2,10 +2,12 @@
 (()=>{
  const prefix='/ops/map';
  if(!location.pathname.startsWith(prefix)||!document.querySelector('meta[name="gasmap-operator-mode"][content="excluded"]'))return;
- const pages=/^\/(?:index\.html|faq(?:\.html|\/)?|(?:about|car-washes|membership|cashback-guide|contact|notice|privacy|sources|terms|updates|oil-outlook|wash-weather|ontong)\/?|notice\/current-location\/?)?$/;
+ const pages=/^\/(?:index\.html|faq(?:\.html|\/)?|(?:about|car-washes|membership|cashback-guide|contact|notice|privacy|sources|terms|updates|oil-outlook|wash-weather|ontong|lowest|fuel-trends|station-prices|my-settings|fuel-news)\/?|notice\/current-location\/?)?$/;
  function url(value){const u=new URL(value,location.href);if(u.origin===location.origin&&pages.test(u.pathname))u.pathname=prefix+u.pathname;return u.href;}
  window.GasOperatorMode=Object.freeze({excluded:true,url});
  window.GasMetrics=Object.freeze({record(){},flush(){}});
+ window.GasGA4=Object.freeze({recordMetric(){},feature(){},enabled:false});
+ window.gtag=()=>{};
  const fetchOriginal=window.fetch.bind(window);
  window.fetch=(input,init)=>{
   const u=new URL(input instanceof Request?input.url:input,location.href);

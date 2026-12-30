@@ -8,11 +8,11 @@ import {onRequest as insights} from '../api/insights.js';
 import {onRequestGet as stationChanges} from '../api/fuel/station-changes.js';
 export const operatorPrefix='/ops/map';
 export const operatorHeaders={'Cache-Control':'private, no-store, no-transform','X-Robots-Tag':'noindex, nofollow, noarchive','Referrer-Policy':'no-referrer','X-Content-Type-Options':'nosniff','X-Frame-Options':'DENY'};
-export function isPublicPage(path){return /^\/(?:index\.html|faq(?:\.html|\/)?|(?:about|car-washes|membership|cashback-guide|contact|notice|privacy|sources|terms|updates|oil-outlook|wash-weather|ontong)\/?|notice\/(?:current-location)\/?)?$/.test(path);}
+export function isPublicPage(path){return /^\/(?:index\.html|faq(?:\.html|\/)?|(?:about|car-washes|membership|cashback-guide|contact|notice|privacy|sources|terms|updates|oil-outlook|wash-weather|ontong|lowest|fuel-trends|station-prices|my-settings|fuel-news)\/?|notice\/(?:current-location)\/?)?$/.test(path);}
 export function operatorHtml(html){
  // Read the same live asset. Never create a second map/data copy.
- return html.replace(/<script\b[^>]*src=["'][^"']*(?:cloudflareinsights\.com\/[^"']*|\/assets\/metrics-client\.js[^"']*)["'][^>]*>[\s\S]*?<\/script>/gi,'')
- .replace(/<head([^>]*)>/i,'<head$1><meta name="gasmap-operator-mode" content="excluded"><script src="/assets/operator-map.js?v=20261223-six"></script>')
+ return html.replace(/<script\b[^>]*src=["'][^"']*(?:cloudflareinsights\.com\/[^"']*|\/assets\/(?:metrics-client|ga4-client)\.js[^"']*)["'][^>]*>[\s\S]*?<\/script>/gi,'')
+ .replace(/<head([^>]*)>/i,'<head$1><meta name="gasmap-operator-mode" content="excluded"><script src="/assets/operator-map.js?v=20261230-integrated"></script>')
  .replaceAll('location.assign(pageRoutes[key])','location.assign(window.GasOperatorMode.url(pageRoutes[key]))');
 }
 export async function handleOperatorMap(context,deps={}){
@@ -35,7 +35,7 @@ export async function handleOperatorMap(context,deps={}){
  else if(path==='/api/place')response=await (deps.place||place)(scoped);
  else if(isPublicPage(path)){
   if(!['GET','HEAD'].includes(context.request.method))return new Response('Method not allowed',{status:405,headers:operatorHeaders});
-  response=await (deps.assets||context.env.ASSETS).fetch(new Request(url,{method:context.request.method}));
+  response=await (deps.assets||context.env.ASSETS).fetch(new Request(url,{method:context.request.method,cache:'no-store'}));
   const headers=new Headers(response.headers),redirect=headers.get('Location');
   if(redirect){const target=new URL(redirect,url);if(target.origin===url.origin&&isPublicPage(target.pathname)){target.pathname=operatorPrefix+target.pathname;headers.set('Location',target.href);}else return new Response('Unexpected asset redirect',{status:502,headers:operatorHeaders});}
   if(response.ok&&context.request.method!=='HEAD'&&(headers.get('Content-Type')||'').includes('text/html')){

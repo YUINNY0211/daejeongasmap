@@ -13,7 +13,7 @@ assert.equal(days[1].features.district_filter,0);assert.equal(days[0].features.d
 assert.equal(days[1].apps[0].percent,100);assert.equal(days[1].apps[1].value,null);assert.equal(days[1].detail.some(r=>r.metric==='search'),false);
 assert.equal(days[0].home,null);assert.equal(days[0].returning,null);assert.equal(periodModel(days).visits,null);assert.equal(periodModel(days.slice(0,2)).visits,30);
 const summary=dashboardCsv(days),detail=dashboardCsv(days,'details');assert.ok(summary.startsWith('\ufeff'));assert.equal(summary.split('\r\n').length,5);assert.ok(summary.includes('미수집'));
-assert.ok(detail.includes("'=검증용 주유소"));assert.ok(!detail.includes('현재 위치'));assert.ok(!detail.includes('주소 복사'));assert.ok(!detail.includes('전화 연결'));assert.equal(detail.split('\r\n').length,21);
+assert.ok(detail.includes("'=검증용 주유소"));assert.ok(!detail.includes('현재 위치'));assert.ok(!detail.includes('주소 복사'));assert.ok(!detail.includes('전화 연결'));assert.equal(detail.split('\r\n').length,33);
 assert.ok(encodeCsv([['\t=1+1','\n@SUM(A1)','한글,"값"']]).includes("'\t=1+1"));
 const db=createDatabase();db.sql.exec(fs.readFileSync('migrations/operations-001.sql','utf8'));db.sql.exec(fs.readFileSync('migrations/operations-002.sql','utf8'));
 const env={METRICS_DB:db.DB,DB:db.DB,METRICS_ENABLED:'true',LOCAL_TEST_MODE:'true',LOCAL_ADMIN_TEST_TOKEN:'t'.repeat(32),PUBLIC_ORIGIN:origin,OPS_SOURCE_LOADER:async()=>({rum})};

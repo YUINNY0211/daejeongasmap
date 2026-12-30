@@ -42,11 +42,12 @@
  // The original picker state and native source-button events remain independent.
  function filterPlan(available,cash,districtWidth,fuelWidth,washWidth,dButton,fButton,single,dOpen,fOpen){
   const gap=4,safety=12;
-  const districtExpanded=cash+districtWidth+fButton+washWidth+gap*3+safety<=available;
-  const fuelExpanded=districtExpanded&&cash+districtWidth+fuelWidth+washWidth+gap*3+safety<=available;
+  const wrap=cash+districtWidth+washWidth+gap*2+safety<=available&&fuelWidth+safety<=available;
+  const districtExpanded=wrap||cash+districtWidth+fButton+washWidth+gap*3+safety<=available;
+  const fuelExpanded=districtExpanded&&(cash+districtWidth+fuelWidth+washWidth+gap*3+safety<=available||wrap);
   const dShown=!districtExpanded&&dOpen,fShown=!fuelExpanded&&fOpen;
   const inline=dShown!==fShown,rows=dShown&&fShown?3:1;
-  return {districtExpanded,fuelExpanded,dShown,fShown,inline,rows};
+  return {districtExpanded,fuelExpanded,dShown,fShown,inline,rows,wrap:wrap&&fuelExpanded&&cash+districtWidth+fuelWidth+washWidth+gap*3+safety>available};
  }
  const total=nodes=>[...nodes].reduce((sum,node)=>sum+measure(node),0)+Math.max(0,nodes.length-1)*3;
  let layoutPending=false;
@@ -67,7 +68,9 @@
    const count=1+6+(plan.fuelExpanded?6:1)+1,minimum=cash+dw+(plan.fuelExpanded?fw:f)+w+12,extra=Math.max(0,(available-minimum)/count);
    columns=[(cash+extra)+'px',(dw+6*extra)+'px',((plan.fuelExpanded?fw:f)+(plan.fuelExpanded?6:1)*extra)+'px',(w+extra)+'px'];
   }else columns=['minmax('+cash+'px,1.4fr)','minmax('+d+'px,1fr)','minmax('+f+'px,1fr)','minmax('+w+'px,1fr)'];
-  toolbar.style.setProperty('--restored-columns',columns.join(' '));toolbar.style.setProperty('--restored-height',(plan.rows*36+(plan.rows-1)*4)+'px');
+  toolbar.dataset.autoWrap=String(plan.wrap);
+  if(plan.wrap)columns=[cash+'px','minmax(0,1fr)',w+'px'];
+  toolbar.style.setProperty('--restored-columns',columns.join(' '));toolbar.style.setProperty('--restored-height',(plan.wrap?76:plan.rows*36+(plan.rows-1)*4)+'px');
   toolbar.style.setProperty('--restored-fuel-column',fColumn);toolbar.style.setProperty('--restored-wash-column',wColumn);
   toolbar.style.setProperty('--restored-district-list-column','1 / -1');toolbar.style.setProperty('--restored-district-list-row','2');
   toolbar.style.setProperty('--restored-fuel-list-column','1 / -1');toolbar.style.setProperty('--restored-fuel-list-row','3');

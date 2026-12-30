@@ -12,7 +12,7 @@ for(const host of ['https://preview.daejeongasmap.pages.dev','https://daejeongas
  const request=new Request(host+'/api/metrics/summary');
  assert.equal((await handleMetrics({env:{METRICS_ENABLED:'true',METRICS_DB:{}},request})).status,403);
  const response=await onRequest({env:{},request:new Request(host+'/ops/'),next(){throw Error('unauthorized page exposed');}});
- assert.equal(response.status,403);assert.match(response.headers.get('X-Robots-Tag'),/noindex/);assert.equal(response.headers.get('Cache-Control'),'no-store');
+ assert.equal(response.status,403);assert.match(response.headers.get('X-Robots-Tag'),/noindex/);assert.equal(response.headers.get('Cache-Control'),'private, no-store, no-transform');
 }
 const html=fs.readFileSync('ops/index.html','utf8'),js=fs.readFileSync('assets/ops.js','utf8'),citizen=fs.readFileSync('citizen-page.js','utf8'),index=fs.readFileSync('index.html','utf8');
 assert.ok(html.includes('id="dashboardKpis"')); // Runtime five-card coverage: dashboard-redesign local browser check.

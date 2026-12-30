@@ -1,11 +1,11 @@
-import {validateMetric,DIMENSIONS} from './metrics-contract.js';
+import {validateMetric,DIMENSIONS} from './metrics-contract.js?v=20261230-integrated';
 // No visitor ID/cookie/third party. Optional date-only storage needs explicit opt-in.
 let enabled=false,pending=[],sending=null,retry=null,observeVisits=null;
 const batchId=()=>typeof crypto.randomUUID==='function'?crypto.randomUUID():[...crypto.getRandomValues(new Uint8Array(16))].map(n=>n.toString(16).padStart(2,'0')).join('');
 function record(metric,dimension=''){
- try{window.GasGA4?.recordMetric(metric);}catch{}
+ if(!['favorite_add','settings_save','coupang_click'].includes(metric))try{window.GasGA4?.recordMetric(metric);}catch{}
  if(!enabled||['address_copy','phone_request'].includes(metric))return;
- try{const event=validateMetric({metric,dimension});if(pending.length<100)pending.push(event);if(['route_request','phone_request','opinet_request'].includes(metric))flush();}catch{}
+ try{const event=validateMetric({metric,dimension});if(pending.length<100)pending.push(event);if(['route_request','phone_request','opinet_request','coupang_click'].includes(metric))flush();}catch{}
 }
 async function flush(force=false){
  if(!enabled||sending||!force&&document.visibilityState==='hidden')return;
@@ -22,6 +22,9 @@ async function init(){
  try{const r=await fetch('/api/metrics/config',{cache:'no-store',credentials:'same-origin'});if(!r.ok)return;config=await r.json();enabled=config.enabled===true;}catch{return;}
  if(!enabled)return;
  if(config.visitClassificationEnabled||config.homeLaunchEnabled){const {collectVisitObservation}=await import('./visit-observation.js');observeVisits=()=>collectVisitObservation(config).catch(()=>{});observeVisits();}
+ // One activation listener per event type; iframe contents/purchases are never observed.
+ const productClick=event=>{if(event.defaultPrevented||event.type==='auxclick'&&event.button!==1)return;const a=event.target.closest?.('a[data-coupang-product]');if(a&&a.hostname==='link.coupang.com')record('coupang_click',a.dataset.coupangProduct);};
+ document.addEventListener('click',productClick);document.addEventListener('auxclick',productClick);
  const page=location.pathname.split('/').filter(Boolean)[0]?.replace(/\.html$/,'');
  if(DIMENSIONS.page.includes(page))record('info_page',page);
  document.addEventListener('click',event=>{
