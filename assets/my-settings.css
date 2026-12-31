@@ -21,3 +21,7 @@
 
 /* Approved final control alignment, based on the existing 380px number row. */
 .settings-default-place{flex-direction:row;width:100%;max-width:380px;column-gap:10px;row-gap:8px}.settings-default-place .settings-choices{gap:12px;justify-content:center;flex:0 1 auto}.settings-default-place button{min-width:clamp(60px,22cqi,84px);width:auto;padding-inline:12px}
+
+.my-settings-page .settings-return-link{font-size:11px}@media(min-width:960px){.my-settings-page .settings-default-place>span{font-size:14px}.my-settings-page .settings-return-link{font-size:13px}}
+
+.my-settings-page .settings-return-link{font-size:16px!important}

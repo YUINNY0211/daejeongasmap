@@ -47,3 +47,6 @@ html[data-partner-enabled=false] :is(.winter-ad-disclosure,.winter-ad-banner,.wi
 
 /* Reserve only the actual completion label, rather than a wide 6.2em control. */
 .station-address-copy{display:inline-grid;min-inline-size:0;gap:0}.station-address-copy::after{content:"✓ 복사완료";visibility:hidden;grid-area:1/1;white-space:nowrap}.station-copy-label{grid-area:1/1;display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
+
+html[data-partner-enabled=false] #winterDriverAd{display:none!important;margin:0!important}
+.station-address-line{display:inline-flex;align-items:baseline;max-width:100%;gap:5px;vertical-align:middle}.station-address-line .station-address{min-width:0;white-space:normal}.station-address-line .station-address-copy{flex:none;margin-left:0}

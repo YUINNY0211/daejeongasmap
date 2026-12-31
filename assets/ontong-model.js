@@ -1,6 +1,6 @@
-import {currentPolicy} from './cashback-policy.js?v=20270101-approved';
+import {currentPolicy} from './cashback-policy.js?v=20270101-four-fixes';
 import {calculateFuel} from './fuel-calculator-core.js';
-import {FuelCalculator} from './fuel-calculator-model.js?v=20270101-approved';
+import {FuelCalculator} from './fuel-calculator-model.js?v=20270101-four-fixes';
 export const examplePrices={without:1720,with:1780,litre:1800,amount:50000};
 export function benefitView(policy=currentPolicy(),type='general'){
  const active=policy.state==='active'&&policy.policy?.approved===true&&[policy.generalRate,policy.welfareRate].every(r=>Number.isFinite(r)&&r>=0&&r<=1),p=policy.policy;
