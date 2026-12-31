@@ -1,0 +1,1 @@
+if(window.GasPartnerConfig?.enabled){const backup=document.getElementById('partnerProductsBackup');for(const node of backup?.content.querySelectorAll('[data-coupang-product]')||[]){const id=node.dataset.coupangProduct;document.querySelector('[data-partner-placeholder="'+id+'"]')?.replaceWith(node.cloneNode(true));}}

@@ -79,7 +79,7 @@ body.map-fullscreen #mapViewport{grid-column:1;grid-row:2;min-height:0;min-width
 /* Approved home-menu reference: only home cards and fixed dock artwork. */
 #site-guide>h2{font-size:18px;line-height:1.4;margin:0 0 12px;color:#242c28}
 #site-guide .guide-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-#site-guide .guide-link{gap:12px;min-height:72px;padding:13px 14px;border:1px solid #e3e6e6;border-radius:17px;background:#fff;color:#242c28;font-size:16px;font-weight:650;line-height:1.35}
+:is(#site-guide,#favoriteRegistrationGuide) .guide-link{gap:12px;min-height:72px;padding:13px 14px;border:1px solid #e3e6e6;border-radius:17px;background:#fff;color:#242c28;font-size:16px;font-weight:650;line-height:1.35}
 .home-menu-icon{display:inline-grid;place-items:center;flex:none;width:44px;height:44px;border-radius:14px}
 .home-menu-icon svg{display:block;width:26px;height:26px}
 .home-icon-notice{background:#fff0e8;color:#e77943}
@@ -95,9 +95,9 @@ body.map-fullscreen #mapViewport{grid-column:1;grid-row:2;min-height:0;min-width
 /* The panel is an opaque surface, independent of the map compositing context. */
 #stationPanel{background:#fff;background-image:none;opacity:1;filter:none;mix-blend-mode:normal;isolation:isolate;z-index:20;-webkit-backdrop-filter:none;backdrop-filter:none}
 @media(max-width:767px){
- #site-guide .guide-link{gap:9px;min-height:64px;padding:10px;font-size:13px;border-radius:15px}
- #site-guide .home-menu-icon{width:36px;height:36px;border-radius:12px}
- #site-guide .home-menu-icon svg{width:23px;height:23px}
+ :is(#site-guide,#favoriteRegistrationGuide) .guide-link{gap:9px;min-height:64px;padding:10px;font-size:13px;border-radius:15px}
+ :is(#site-guide,#favoriteRegistrationGuide) .home-menu-icon{width:36px;height:36px;border-radius:12px}
+ :is(#site-guide,#favoriteRegistrationGuide) .home-menu-icon svg{width:23px;height:23px}
  body.map-fullscreen #map-section.has-station{grid-template-rows:auto minmax(0,1fr) auto}
  body.map-fullscreen #map-section{padding-bottom:0}
  body.map-fullscreen #stationPanel{height:auto;max-height:min(46dvh,340px);align-self:end;padding:8px 10px;margin:0 6px 0}
@@ -111,7 +111,7 @@ body.map-fullscreen #mapViewport{grid-column:1;grid-row:2;min-height:0;min-width
  #stationPanel .station-detail .detail{margin:0;line-height:1.6}
  #stationPanel .route-settings[hidden]{display:none}
 }
-@media(max-width:359px){#site-guide .guide-link{gap:7px;padding:8px;font-size:12px}#site-guide .home-menu-icon{width:30px;height:30px;border-radius:10px}#site-guide .home-menu-icon svg{width:21px;height:21px}}
+@media(max-width:359px){:is(#site-guide,#favoriteRegistrationGuide) .guide-link{gap:7px;padding:8px;font-size:12px}:is(#site-guide,#favoriteRegistrationGuide) .home-menu-icon{width:30px;height:30px;border-radius:10px}:is(#site-guide,#favoriteRegistrationGuide) .home-menu-icon svg{width:21px;height:21px}}
 
 /* Opaque content surface, independent from map compositing and legacy alpha rules. */
 #stationPanel{display:block}
@@ -168,3 +168,10 @@ body.map-fullscreen #stationPanel .station-surface{min-height:0}
 
 .floating-report.is-station-detail{width:64px;height:46px;font-size:12px;border-radius:18px}
 @media(min-width:1100px) and (hover:hover) and (pointer:fine){#stationPanel .station-surface:not(:has(.station-tags)){grid-template-areas:'heading' 'identity' 'details' 'actions'}}
+
+.favorite-registration{padding:12px;background:var(--control-selected,#edf5ef)}#favoriteRegistrationGuide .guide-link{display:flex;align-items:center;min-height:64px;box-shadow:inherit;text-decoration:none}#favoriteRegistrationGuide .home-menu-icon{background:var(--g,#13965e);color:white;flex:none;width:32px;height:32px;border-radius:9px;display:grid;place-items:center}#favoriteRegistrationGuide .home-menu-icon svg{width:22px;height:22px}#favoriteRegistrationGuide .favorite-registration-copy{flex:1;min-width:0;display:block}#favoriteRegistrationGuide strong{display:block;font-size:13px;font-weight:650}#favoriteRegistrationGuide small{display:block;margin-top:5px;font-size:12px;font-weight:400;color:#568773;line-height:1.5}.favorite-registration-arrow{width:18px;height:18px;flex:none;color:#35634e}#favoriteRegistrationGuide[hidden]{display:none!important}
+
+/* Reuse the install prompt surface without a second enclosing card. */
+#favoriteRegistrationGuide.card{padding:12px;background:#fff;border:0;box-shadow:var(--shadow,0 2px 8px #183d2d08);border-radius:var(--r,16px)}#favoriteRegistrationGuide .guide-link{padding:0;min-height:40px;border:0;background:transparent;box-shadow:none;border-radius:0;gap:10px;color:#326347}#favoriteRegistrationGuide .home-menu-icon{width:36px;height:36px;box-sizing:border-box;border:1px solid #d5e2da;background:#edf5ef;color:#f4c542}#favoriteRegistrationGuide .home-menu-icon svg{fill:#f4c542;stroke:#f4c542}#favoriteRegistrationGuide strong{color:#326347;text-decoration:none}#favoriteRegistrationGuide small{color:#58665e;margin-top:3px}#favoriteRegistrationGuide{margin-top:12px}
+
+.floating-report{translate:0 var(--favorite-guide-lift,0px)}

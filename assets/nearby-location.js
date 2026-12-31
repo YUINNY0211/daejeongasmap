@@ -47,12 +47,12 @@ window.createCurrentLocation=function(bridge){
  for(const overlay of[document.getElementById('modal'),document.getElementById('topMenu')])if(overlay)new MutationObserver(syncWaves).observe(overlay,{attributes:true,attributeFilter:['hidden','class']});
  document.addEventListener('visibilitychange',()=>{button.classList.toggle('gps-page-hidden',document.visibilityState==='hidden');syncWaves();});window.addEventListener('gasmap:station-picked',stopWaves);window.addEventListener('gasmap:calculator-open',stopWaves);window.addEventListener('pagehide',stopWaves);
  const card=document.createElement('aside');card.id='nearbyCard';card.hidden=true;card.setAttribute('aria-labelledby','nearbyTitle');
- card.innerHTML='<button type="button" class="nearby-handle" aria-label="주변 결과 접기" aria-expanded="true" aria-controls="nearbyBody"><i aria-hidden="true"></i></button><div class="nearby-heading"><h2 id="nearbyTitle">주변 최저가</h2><div class="nearby-conditions"><span id="nearbyRadius">직선 3km</span><div id="nearbySort" role="group" aria-label="주변 주유소 정렬"><button type="button" data-nearby-sort="price" aria-pressed="true">가격순</button><button type="button" data-nearby-sort="distance" aria-pressed="false">거리순</button><button type="button" data-nearby-sort="economy" aria-pressed="false">실속순</button></div></div></div><div class="nearby-body" id="nearbyBody"><ol id="nearbyRows" aria-label="내 주변 주유소"></ol><p id="nearbyEmpty" hidden>현재 조건에 맞는 후보가 없어요.</p><div class="nearby-actions"><button type="button" id="nearbyMore" aria-label="5곳까지 보기" aria-expanded="false" aria-controls="nearbyRows" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><button type="button" id="nearbyWiden" hidden>3km까지 보기</button></div></div>';
+ card.innerHTML='<button type="button" class="nearby-handle" aria-label="주변 결과 접기" aria-expanded="true" aria-controls="nearbyBody"><i aria-hidden="true"></i></button><div class="nearby-heading"><h2 id="nearbyTitle">주변 최저가</h2><div class="nearby-conditions"><span id="nearbyRadius">직선 2km</span><div id="nearbySort" role="group" aria-label="주변 주유소 정렬"><button type="button" data-nearby-sort="economy" aria-pressed="false">실속순</button><button type="button" data-nearby-sort="distance" aria-pressed="false">거리순</button><button type="button" data-nearby-sort="price" aria-pressed="true">가격순</button></div></div></div><div class="nearby-body" id="nearbyBody"><ol id="nearbyRows" aria-label="내 주변 주유소"></ol><p id="nearbyEmpty" hidden>현재 조건에 맞는 후보가 없어요.</p><div class="nearby-actions"><button type="button" id="nearbyMore" aria-label="5곳까지 보기" aria-expanded="false" aria-controls="nearbyRows" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><button type="button" id="nearbyWiden" hidden>3km까지 보기</button></div></div>';
  viewport.append(card);
  const list=card.querySelector('#nearbyRows'),sortButtons=card.querySelectorAll('[data-nearby-sort]'),handle=card.querySelector('.nearby-handle');
  let initialNearbySettings=globalThis.GasPreferences?.read();window.addEventListener('gasmap:home-returned',()=>{initialNearbySettings=globalThis.GasPreferences?.read();});
- let origin=null,marker=null,active=false,suspended=false,returnView=null,busy=false,requestVersion=0,radius=3000,sort='price',limit=3,collapsed=false,all=[],ranked=new Map(),signature='',nearbyFuel=null,toastTimer,layoutTimer,locationTimer,ready=false;
- const economyControls=window.createNearbyEconomyControls(card,()=>{signature='';refresh(true);});
+ let origin=null,marker=null,active=false,suspended=false,returnView=null,busy=false,requestVersion=0,radius=2000,sort='price',limit=3,collapsed=false,all=[],ranked=new Map(),signature='',nearbyFuel=null,toastTimer,layoutTimer,locationTimer,ready=false;
+ let requestedSort=null,lastTopCashback=null;function orderSort(first){const order=first==='economy'?['economy','price','distance']:first==='distance'?['distance','price','economy']:['price','distance','economy'];const group=card.querySelector('#nearbySort');for(const key of order)group.append([...sortButtons].find(b=>b.dataset.nearbySort===key));}orderSort(initialNearbySettings?.sort||'price');const economyControls=window.createNearbyEconomyControls(card,()=>{signature='';refresh(true);});
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const distanceText=m=>m<1000?Math.round(m)+'m':(m/1000).toFixed(1)+'km';
  function toast(text){const node=document.getElementById('feedbackToast');clearTimeout(toastTimer);node.style.whiteSpace='pre-line';node.textContent=text;node.hidden=false;toastTimer=setTimeout(()=>{if(node.textContent===text)node.hidden=true;},6000);}
@@ -82,12 +82,12 @@ window.createCurrentLocation=function(bridge){
  function render(resetScroll=false){
   const scroll=resetScroll?0:list.scrollTop,cashback=document.getElementById('cashbackOnly').checked;
   card.querySelector('#nearbyTitle').classList.toggle('is-price-title',sort==='price');card.querySelector('#nearbyTitle').textContent=sort==='distance'?'가까운 주유소':'주변 최저가';card.querySelector('#nearbyRadius').textContent='직선 '+radius/1000+'km';sortButtons.forEach(n=>n.setAttribute('aria-pressed',String(n.dataset.nearbySort===sort)));
-  economyControls.show(sort==='economy');card.querySelector('#nearbyEmpty').textContent=sort==='economy'?'같은 기준일의 정상 유가와 대전 평균을 확인 중이에요.':'현재 조건에 맞는 후보가 없어요.';
+  economyControls.show(sort==='economy');economyControls.setRadius(radius);card.querySelector('#nearbyEmpty').textContent=sort==='economy'?'같은 기준일의 정상 유가와 대전 평균을 확인 중이에요.':'현재 조건에 맞는 후보가 없어요.';
  const shown=all.slice(0,limit);
   window.GasNearbyListLayout.render({container:list,resultCount:shown.length,afterResult:window.GasNearbyConfig.insertAfterResult,createResult(index,order){
    const x=shown[index],i=order-1,node=document.createElement('li');node.innerHTML='<button type="button" class="nearby-row" data-nearby-station="'+x.station.id+'"><span class="nearby-list-number">'+order+'</span><span class="nearby-name"><strong>'+esc(window.GasMapFuel.name(x.station))+'</strong>'+(sort==='economy'?'<small class="nearby-saving">'+Math.round(x.saving).toLocaleString('ko-KR')+'원 절약</small>':'')+'<small class="nearby-cashback">'+(window.GasMap.getWashOnly()?'주유 ':'')+(x.station.cashback===true?'캐시백 가능':'캐시백 미확인')+'</small>'+'</span><span class="nearby-distance">'+distanceText(x.distance)+'</span><span class="nearby-price">'+Math.round(x.quote.price).toLocaleString('ko-KR')+'원</span></button>';return node;
   }});
-  list.scrollTop=scroll;card.querySelector('#nearbyEmpty').hidden=all.length!==0;const more=card.querySelector('#nearbyMore');more.hidden=all.length<=3;more.setAttribute('aria-label',limit===5?'3곳만 보기':'5곳까지 보기');more.setAttribute('aria-expanded',String(limit===5));card.querySelector('#nearbyWiden').hidden=radius!==2000||all.length>=3;syncVisibility();fold(collapsed);
+  list.scrollTop=scroll;card.querySelector('#nearbyEmpty').hidden=all.length!==0;const more=card.querySelector('#nearbyMore');more.hidden=all.length<=3&&radius!==2000;more.setAttribute('aria-label',limit===5?'3곳만 보기':'5곳까지 보기');more.setAttribute('aria-expanded',String(limit===5));card.querySelector('#nearbyWiden').hidden=true;syncVisibility();fold(collapsed);
  }
  function refresh(resetScroll=false){
   try{return refreshResults(resetScroll);}catch{stop();toast('주변 주유소를 검색하지 못했어요. 잠시 후 다시 시도해 주세요.');}
@@ -96,17 +96,18 @@ window.createCurrentLocation=function(bridge){
   if(!active||!origin)return;
   const fuel=window.GasMapFuel,listFuel=fuel.filterFuel??'B027';
   // A real map-fuel change starts a fresh 3km search at the retained origin.
-  if(nearbyFuel!==listFuel){nearbyFuel=listFuel;radius=3000;}
-  const candidates=window.GasNearbyRules.candidates(bridge.filtered(),origin,id=>fuel.price(id,listFuel),{radius,sort:sort==='economy'?'price':sort}),values=economyControls.values(),rows=sort==='economy'?window.GasNearbyRules.economy(candidates,fuel.snapshot?.averages?.daejeon?.[listFuel],values):candidates;
-  if(!rows.length){stop();toast('선택한 조건에 맞는 주변 주유소가 없어요.');return;}
+  if(nearbyFuel!==listFuel){nearbyFuel=listFuel;radius=2000;}const topCashback=document.getElementById('cashbackOnly').checked;if(topCashback!==lastTopCashback){lastTopCashback=topCashback;economyControls.syncCashback(topCashback);}
+  const values=economyControls.values(),pool=sort==='economy'?bridge.filtered({cashback:values.cashbackScope==='confirmed'}).filter(s=>values.cashbackScope!=='unconfirmed'||s.cashback!==true):bridge.filtered();const getRows=r=>{const candidates=window.GasNearbyRules.candidates(pool,origin,id=>fuel.price(id,listFuel),{radius:r,sort:sort==='economy'?'price':sort});return sort==='economy'?window.GasNearbyRules.economy(candidates,fuel.snapshot?.averages?.daejeon?.[listFuel],values):candidates;};let rows;if(sort==='economy'){radius=3000;rows=getRows(3000);}else{const first=getRows(2000);radius=first.length<3||(limit===5&&first.length<5)?3000:2000;rows=radius===2000?first:getRows(3000);}
+  // An empty valid pool stays visible and can recover when filters change.
   const key=JSON.stringify([listFuel,radius,sort,values.amount,values.efficiency,limit,document.getElementById('cashbackOnly').checked,window.GasMap.getWashOnly(),rows.map(x=>[x.station.id,x.quote.price,x.distance,x.station.cashback])]);
   if(key===signature){syncVisibility();scheduleLayout();return;}
   signature=key;all=rows;ranked=new Map(rows.slice(0,limit).map((x,i)=>[x.station.id,i+1]));render(resetScroll);bridge.redraw();
  }
  function stop(){
+  requestedSort=null;lastTopCashback=null;
   clearTimeout(locationTimer);locationTimer=null;
   economyControls.reset();
-  const hadMode=active||busy;++requestVersion;active=false;suspended=false;returnView=null;busy=false;origin=null;all=[];ranked.clear();signature='';nearbyFuel=null;radius=3000;sort='price';limit=3;collapsed=false;
+  const hadMode=active||busy;++requestVersion;active=false;suspended=false;returnView=null;busy=false;origin=null;all=[];ranked.clear();signature='';nearbyFuel=null;radius=2000;sort='price';limit=3;collapsed=false;
   if(marker){marker.setMap(null);marker=null;}card.hidden=true;list.replaceChildren();document.body.classList.remove('nearby-active');button.classList.remove('nearby-suspended');document.body.classList.remove('nearby-map-session');stopWaves();stopClickFeedback();button.disabled=false;button.removeAttribute('aria-busy');button.setAttribute('aria-pressed','false');button.setAttribute('aria-label','내 주변 최저가');label.textContent='내 주변 최저가';
   clearTimeout(layoutTimer);if(hadMode){try{bridge.redraw();}catch{console.warn('nearby_pin_restore_failed');}}
  }
@@ -117,7 +118,7 @@ window.createCurrentLocation=function(bridge){
   const map=bridge.getMap();if(!map){failure(ticket,{code:2});return;}
   try{
    window.GasTop5?.stop();if(window.GasCalculatorPick?.active)window.GasCalculatorPick.cancel();window.GasMap?.close({keepView:true});
-   origin={lat,lng};active=true;busy=false;++requestVersion;radius=3000;sort=initialNearbySettings?.sort||'price';economyControls.reset(initialNearbySettings);initialNearbySettings=null;limit=3;collapsed=false;signature='';button.disabled=false;button.removeAttribute('aria-busy');button.setAttribute('aria-pressed','true');button.setAttribute('aria-label','내 주변 끄기');label.textContent='내 주변 끄기 ×';document.body.classList.add('nearby-active','nearby-map-session');
+   origin={lat,lng};active=true;busy=false;++requestVersion;radius=2000;sort=requestedSort||(initialNearbySettings||globalThis.GasPreferences?.read())?.sort||'price';orderSort(sort);requestedSort=null;economyControls.reset(initialNearbySettings||globalThis.GasPreferences?.read());initialNearbySettings=null;limit=3;collapsed=false;signature='';button.disabled=false;button.removeAttribute('aria-busy');button.setAttribute('aria-pressed','true');button.setAttribute('aria-label','내 주변 끄기');label.textContent='내 주변 끄기 ×';document.body.classList.add('nearby-active','nearby-map-session');
    bridge.enter();bridge.beforeLocate();const point=new naver.maps.LatLng(lat,lng);marker=new naver.maps.Marker({map,position:point,clickable:false,zIndex:200,icon:{content:'<span class="gps-current-dot" role="img" aria-label="현재 위치"></span>',anchor:new naver.maps.Point(9,9)}});
    // Preserve the prior location button's initial zoom. Subsequent list/filter
    // updates never call a camera or location API.
@@ -150,8 +151,8 @@ window.createCurrentLocation=function(bridge){
  foldHeader.addEventListener('click',e=>{if(e.target.closest('#nearbySort,button,a,input,select'))return;if(mobileUI.matches&&Date.now()<headerClickUntil){e.preventDefault();e.stopPropagation();return;}fold(!collapsed);});
  foldHeader.addEventListener('keydown',e=>{if(!mobileUI.matches&&e.target===foldHeader&&(e.key==='Enter'||e.key===' ')){e.preventDefault();fold(!collapsed);}});
  mobileUI.addEventListener('change',syncFoldHeader);syncFoldHeader();
- handle.onclick=()=>fold(!collapsed);sortButtons.forEach(n=>n.onclick=()=>{economyControls.close();sort=n.dataset.nearbySort;refresh(true);});
- card.querySelector('#nearbyMore').onclick=()=>{limit=limit===3?5:3;refresh();};card.querySelector('#nearbyWiden').onclick=()=>{radius=3000;refresh(true);};
+ handle.onclick=()=>fold(!collapsed);sortButtons.forEach(n=>n.onclick=()=>{economyControls.close();sort=n.dataset.nearbySort;limit=3;refresh(true);});
+ card.querySelector('#nearbyMore').onclick=()=>{limit=limit===3?5:3;refresh();};card.querySelector('#nearbyWiden').onclick=()=>{radius=2000;refresh(true);};
  list.addEventListener('click',e=>{const row=e.target.closest('[data-nearby-station]');if(!row)return;const item=all.find(x=>x.station.id===Number(row.dataset.nearbyStation));if(item){rememberView();bridge.select(item.station); }});
  // Only an unmoved, single-pointer background tap folds the card. SDK markers,
  // overlays, pinch, drag and filter/control clicks are excluded.
@@ -186,7 +187,7 @@ window.createCurrentLocation=function(bridge){
    if(move){pin.style.transform='translate('+move.x+'px,'+move.y+'px)';accepted.push(move.box);}
   }
  }
- window.addEventListener('gasmap:markers-rendered',()=>refresh());window.addEventListener('gasmap:fuel-display',()=>refresh());window.addEventListener('gasmap:fuel-snapshot',()=>refresh());
+ window.addEventListener('gasmap:cashback-policy',()=>{lastTopCashback=null;signature='';refresh(true);});window.addEventListener('gasmap:markers-rendered',()=>refresh());window.addEventListener('gasmap:fuel-display',()=>refresh());window.addEventListener('gasmap:fuel-snapshot',()=>refresh());
  window.addEventListener('gasmap:station-picked',()=>{rememberView();syncVisibility();scheduleLayout();});window.addEventListener('gasmap:station-cleared',()=>requestAnimationFrame(()=>{syncVisibility();scheduleLayout();}));
  window.addEventListener('gasmap:calculator-open',suspend);window.addEventListener('gasmap:calculator-pick-station',suspend);window.addEventListener('gasmap:calculator-pick-ended',resume);window.addEventListener('pagehide',stop);
  new MutationObserver(()=>{if(!document.body.classList.contains('map-fullscreen')){if(active||busy)stop();if(document.body.classList.contains('nearby-map-session'))document.body.classList.remove('nearby-map-session');}}).observe(document.body,{attributes:true,attributeFilter:['class']});
@@ -194,6 +195,7 @@ window.createCurrentLocation=function(bridge){
  if(window.ResizeObserver){const observer=new ResizeObserver(scheduleLayout);observer.observe(host);observer.observe(card);}
  const controller={
   get active(){return active&&!suspended;},stop,
+  compareEconomy(){if(origin&&active){sort='economy';orderSort(sort);limit=3;collapsed=false;suspended=false;window.GasMap?.close({keepView:true});if(marker)marker.setMap(bridge.getMap());signature='';refresh(true);return;}requestedSort='economy';button.click();},
   handleCalculatorBack(){if(!active||!suspended)return false;window.GasCalculatorPick?.cancel();resume();return true;},
   decorate(s,base){const rank=ranked.get(s.id);if(!active||suspended||!rank)return base;return base.replace('class="pin ','data-nearby-id="'+s.id+'" data-nearby-order="'+rank+'" class="pin nearby-ranked ').replace(/(<div\b[^>]*>)/,'$1<span class="nearby-pin-number">'+rank+'</span>');},
   zIndex(s,chosen,priced){if(!active||suspended)return undefined;return chosen?1000:ranked.has(s.id)?900-ranked.get(s.id):priced?10:1;},

@@ -31,3 +31,19 @@
 
 /* Stage1: global experience controls only. */
 .experience-pagination{display:flex;justify-content:center;align-items:center;gap:14px}.experience-pagination .more{font-size:24px;min-width:40px;min-height:36px;padding:0}.experience-dot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:4px;vertical-align:middle}.experience-dot.yes{background:var(--g)}.experience-dot.no{background:var(--unchecked)}#suggestionCount{display:block;text-align:right;font-size:11px;color:var(--muted)}
+
+/* Preserve the three existing action slots and restoreable calculator action. */
+.station-tools [data-calculate][hidden]{display:none!important}.station-address-line{display:inline;overflow-wrap:anywhere}.station-address-line .station-address{display:inline}.station-address-copy{display:inline-flex;align-items:center;gap:3px;padding:0;margin:0 0 0 5px;border:0;border-radius:0;background:transparent;font:inherit;font-size:inherit;color:inherit;vertical-align:middle;white-space:nowrap;min-height:0;box-shadow:none}.station-address-copy svg{width:13px;height:13px}.station-tools [data-favorite-bottom][aria-pressed=true] svg{fill:#f4c542}.station-tools [data-favorite-bottom] svg{stroke:currentColor}
+#routeChoices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.route.kakaonavi .route-app-mark{background:#fee500;color:#35331d}.route.kakaonavi{min-width:0}.station-tools [data-economy-compare] svg{fill:none}.station-tools [data-economy-compare] svg circle:last-child{fill:currentColor}
+@media(max-width:359px){#routeChoices{gap:5px}#routeChoices .route{padding-inline:4px;font-size:11px}}@media(max-width:279px){#routeChoices{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+#stationRouteDialog #routeChoices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}@media(max-width:359px){#stationRouteDialog #routeChoices{gap:5px}}@media(max-width:279px){#stationRouteDialog #routeChoices{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+html[data-partner-enabled=false] :is(.winter-ad-disclosure,.winter-ad-banner,.winter-related-link,.winter-ad-eyebrow){display:none!important}html[data-partner-enabled=false] .winter-ad-footer{display:none!important}html[data-partner-enabled=false] [data-partner-placeholder]{cursor:default;text-decoration:none}html[data-partner-enabled=false] [data-partner-placeholder]:hover{transform:none}
+
+#feedbackToast[data-settings-notice=true]{pointer-events:auto}#feedbackToast[data-settings-notice=true] a{pointer-events:auto;position:relative;z-index:1}
+
+.station-address-copy{min-inline-size:6.2em;justify-content:flex-start}#favoritePlaceDialog #feedbackToast{z-index:2147483647}
+
+/* Reserve only the actual completion label, rather than a wide 6.2em control. */
+.station-address-copy{display:inline-grid;min-inline-size:0;gap:0}.station-address-copy::after{content:"✓ 복사완료";visibility:hidden;grid-area:1/1;white-space:nowrap}.station-copy-label{grid-area:1/1;display:inline-flex;align-items:center;gap:3px;white-space:nowrap}

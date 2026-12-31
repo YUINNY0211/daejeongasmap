@@ -19,3 +19,17 @@
 @media(max-width:359px){#nearbyCard .nearby-row,#nearbyCard.nearby-economy .nearby-row{grid-template-columns:16px minmax(0,1fr) 30px 52px;gap:3px}}
 
 .nearby-economy-wheel{touch-action:pan-y;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain}
+
+.nearby-economy-controls{display:block;border-top:0;padding:5px 10px 2px}.nearby-economy-values{display:flex;width:100%;min-width:0;gap:5px}.nearby-economy-values [data-economy-save]{display:inline-flex;align-items:center;gap:3px}.nearby-economy-values [data-economy-save] svg{width:15px;height:15px}.nearby-economy-values .nearby-cashback-option{margin-left:auto;font-size:10px;color:var(--control-primary);gap:3px}.nearby-cashback-option input{margin:0;accent-color:var(--control-primary);width:14px;height:14px}.nearby-economy-controls>small{display:block;text-align:right;margin-top:3px;font-size:10px}.nearby-economy-controls{container-type:inline-size}@container(max-width:420px){.nearby-economy-values label:not(.nearby-cashback-option)>span{display:inline}.nearby-economy-values{gap:4px}.nearby-economy-values button{padding-inline:5px}.nearby-economy-values .nearby-cashback-option{font-size:10px}}
+
+@container(max-width:360px){.nearby-economy-values{gap:3px}.nearby-economy-values button{font-size:10px;padding-inline:4px}.nearby-economy-values [data-economy-save]{gap:2px}.nearby-economy-values [data-economy-save] svg{width:13px;height:13px}.nearby-economy-values .nearby-cashback-option{letter-spacing:-.2px;gap:2px}}
+
+/* Fixed single row, retaining both labels at every content width. */
+.nearby-economy-values{gap:4px}.nearby-economy-values label{gap:3px}.nearby-economy-values button{padding-inline:4px}.nearby-cashback-option input{appearance:none;-webkit-appearance:none;box-sizing:border-box;border:1px solid #83ad98;border-radius:3px;background:#fff;position:relative;flex:none}.nearby-cashback-option input:checked{background:#24825a;border-color:#24825a}.nearby-cashback-option input:checked:after{content:'';position:absolute;left:3px;top:1px;width:4px;height:7px;border:solid white;border-width:0 2px 2px 0;transform:rotate(45deg)}.nearby-cashback-option input:focus-visible{outline:2px solid #326347;outline-offset:2px}
+@container(max-width:360px){.nearby-economy-values{gap:2px}.nearby-economy-values label{gap:2px}.nearby-economy-values button{padding-inline:2px;font-size:10px}.nearby-economy-values [data-economy-save]{gap:1px}.nearby-economy-values [data-economy-save] svg{width:11px;height:11px}.nearby-economy-values label:not(.nearby-cashback-option)>span{font-size:10px}.nearby-economy-values .nearby-cashback-option{font-size:9px;letter-spacing:-.35px}.nearby-cashback-option input{width:12px;height:12px}.nearby-cashback-option input:checked:after{left:3px;top:1px;width:3px;height:6px}.nearby-economy-controls{padding-inline:4px}}
+
+@container(max-width:360px){.nearby-economy-values{gap:1px}.nearby-economy-values button{padding-inline:1px}}
+
+.nearby-economy-controls{padding-inline:4px}
+
+.nearby-economy-values .nearby-cashback-option[hidden]{display:none!important}

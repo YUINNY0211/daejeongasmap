@@ -1,4 +1,4 @@
-import {benefitView,comparisonCalculator,examplePrices as ex} from './ontong-model.js?v=20270101-notice-fix';
+import {benefitView,comparisonCalculator,examplePrices as ex} from './ontong-model.js?v=20270101-approved';
 import {icons,stationPhoneIcon} from './site-icons.js';
 const root=document.querySelector('#ontongContent'),money=n=>Number.isFinite(n)?Math.round(n).toLocaleString('ko-KR'):'—',rate=n=>Number.isFinite(n)?Math.round(n*100)+'%':'—';
 let selectedType='general',amount=50000;
