@@ -1,4 +1,4 @@
-import {initPolicyDisplay} from './policy-display.js';
+import {initPolicyDisplay} from './policy-display.js?v=20270101-policy';
 export function initNoticeTabs(root){
  initPolicyDisplay(root);
  for(const group of root.querySelectorAll('[data-notice-tabs]')){

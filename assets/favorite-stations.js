@@ -1,7 +1,7 @@
 import {favoriteKey,saveFavorites,favoriteStar} from './favorite-store.js';
 const stations=window.GasMap.stations;
 import {FUEL_COLORS,storedQuote,escapeHTML as esc} from './lowest-model.js';
-import {currentPolicy} from './cashback-policy.js';
+import {currentPolicy} from './cashback-policy.js?v=20270101-policy';
 const identity=s=>s.uniId||'station-'+s.id;
 const key=favoriteKey,byId=new Map(stations.filter(s=>s.visible!==false).map(s=>[identity(s),s])),fuels=window.GasMapFuel.fuels;
 export function validateFavorites(value){return value?.version===1&&Array.isArray(value.ids)&&value.ids.length<=3&&new Set(value.ids).size===value.ids.length&&value.ids.every(id=>typeof id==='string'&&/^[A-Za-z0-9_-]{1,64}$/.test(id))?value.ids.filter(id=>byId.has(id)):[];}

@@ -1,4 +1,4 @@
-import {currentPolicy} from './cashback-policy.js';
+import {currentPolicy} from './cashback-policy.js?v=20270101-policy';
 import {calculateFuel} from './fuel-calculator-core.js';
 import {FuelCalculator} from './fuel-calculator-model.js';
 export const examplePrices={without:1720,with:1780,litre:1800,amount:50000};
