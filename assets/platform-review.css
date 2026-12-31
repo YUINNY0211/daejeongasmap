@@ -24,7 +24,7 @@
 .lowest-district-price{font-size:25px}.lowest-district-price small{font-size:12px;font-weight:600;margin-left:2px}
 .ontong-limit,.policy-limit{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:9px!important;flex-wrap:nowrap!important}.ontong-limit span,.policy-limit span,.ontong-limit strong,.policy-limit strong{white-space:nowrap!important;margin:0!important}
 .ontong-amount-label input{font-size:19px;font-weight:750;font-variant-numeric:tabular-nums}
-body.info-page:has(#notice-policy-panel) #policy-2026-12 .policy-detail-link{background:#39815f!important;color:#fff!important}
+body.info-page:has(#notice-policy-panel) :is(#policy-2026-12,.monthly-policy) .policy-detail-link{background:#39815f!important;color:#fff!important}
 #modal:has(.faq-home-view) .modal-inner{height:min(680px,calc(100dvh - 32px));display:flex;flex-direction:column;overflow:hidden}
 #modal:has(.faq-home-view) .modal-content{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column}
 #modalContent>.faq-home-view{display:flex;flex-direction:column;min-height:0;flex:1}
@@ -69,7 +69,7 @@ a[href]:not(:where(#map *,[aria-disabled="true"],[data-press-feedback="none"])):
 #informationReportDialog,#informationReportDialog:has(#informationConfirm:not([hidden])){box-sizing:border-box;position:fixed;inset:0;width:calc(100% - 24px);max-width:560px;height:fit-content;min-height:0;max-height:min(90dvh,740px);margin:auto;border:1px solid #d9e9df;border-radius:20px;padding:14px;overflow-y:auto;overscroll-behavior:contain}
 #modal:has(.faq-home-view) .modal-inner{height:min(560px,calc(100dvh - 32px))}
 @media(min-width:768px){#modal:has(.faq-home-view) .modal-inner{height:min(428px,calc(100dvh - 48px))}}
-body.info-page:has(#notice-policy-panel) #policy-2026-12 .policy-detail-link{background:#eaf4ed!important;border-color:#cde2d5!important;color:#176b45!important}
+body.info-page:has(#notice-policy-panel) :is(#policy-2026-12,.monthly-policy) .policy-detail-link{background:#eaf4ed!important;border-color:#cde2d5!important;color:#176b45!important}
 .ontong-official .station-info-icon.phone{width:16px;height:16px;vertical-align:middle;flex:none}
 @media(prefers-reduced-motion:reduce){:where(button,summary,[role="button"],nav a[href],a.guide-link,a.page-home):active{scale:none;filter:brightness(.96)}}
 

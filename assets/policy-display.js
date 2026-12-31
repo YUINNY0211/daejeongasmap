@@ -1,4 +1,4 @@
-import {currentPolicy} from './cashback-policy.js?v=20270101-policy-final';
+import {currentPolicy} from './cashback-policy.js?v=20270101-notice-fix';
 export function initPolicyDisplay(root=document){
  const january=currentPolicy().policy?.start>='2027-01-01';for(const e of root.querySelectorAll('[data-january-only]'))e.hidden=!january;for(const e of root.querySelectorAll('[data-before-january]'))e.hidden=january;
  const archive=root.querySelector('#policy-2026-12'),latest=root.querySelector('#policy-2027-01');if(archive&&latest&&root.documentElement?.dataset.policyPhase!==String(january)){archive.open=!january;latest.open=january;root.documentElement.dataset.policyPhase=String(january);}

@@ -19,12 +19,12 @@
 #modalContent .policy-note{font-size:12px;line-height:1.6;margin:10px 0}
 #modalContent .policy-note p{font-size:12px;line-height:1.6;margin:5px 0}
 #modalContent .policy-note-heading{color:#50715d}
-#policy-2026-12 .policy-limit{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:9px;padding:9px 10px}
-#policy-2026-12 .policy-limit>span{font-size:13px;font-weight:400;line-height:1.5}
-#policy-2026-12 .policy-limit>strong{font-size:30px;font-weight:800;color:#176b45;line-height:1.2}
-#policy-2026-12 .policy-table{width:86%;max-width:540px;margin:16px auto}
-#policy-2026-12 .policy-table th,#policy-2026-12 .policy-table td{padding:7px 10px;font-size:13px;line-height:1.5}
-#policy-2026-12 .policy-table thead{background:#eaf4ed}
-#policy-2026-12 .policy-table th{text-align:center;font-weight:400}
-#policy-2026-12 .policy-table td{text-align:center;font-weight:750;color:#176b45}
-@media(max-width:420px){#policy-2026-12 .policy-table{width:96%;margin:14px auto}#policy-2026-12 .policy-table th,#policy-2026-12 .policy-table td{padding:6px 5px;font-size:12px}}
+:is(#policy-2026-12,.monthly-policy) .policy-limit{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:9px;padding:9px 10px}
+:is(#policy-2026-12,.monthly-policy) .policy-limit>span{font-size:13px;font-weight:400;line-height:1.5}
+:is(#policy-2026-12,.monthly-policy) .policy-limit>strong{font-size:30px;font-weight:800;color:#176b45;line-height:1.2}
+:is(#policy-2026-12,.monthly-policy) .policy-table{width:86%;max-width:540px;margin:16px auto}
+:is(#policy-2026-12,.monthly-policy) .policy-table th,:is(#policy-2026-12,.monthly-policy) .policy-table td{padding:7px 10px;font-size:13px;line-height:1.5}
+:is(#policy-2026-12,.monthly-policy) .policy-table thead{background:#eaf4ed}
+:is(#policy-2026-12,.monthly-policy) .policy-table th{text-align:center;font-weight:400}
+:is(#policy-2026-12,.monthly-policy) .policy-table td{text-align:center;font-weight:750;color:#176b45}
+@media(max-width:420px){:is(#policy-2026-12,.monthly-policy) .policy-table{width:96%;margin:14px auto}:is(#policy-2026-12,.monthly-policy) .policy-table th,:is(#policy-2026-12,.monthly-policy) .policy-table td{padding:6px 5px;font-size:12px}}

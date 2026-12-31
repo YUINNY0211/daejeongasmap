@@ -1,5 +1,5 @@
 import {fuels,calculateFuel} from './fuel-calculator-core.js';
-import {currentPolicy} from './cashback-policy.js?v=20270101-policy-final';
+import {currentPolicy} from './cashback-policy.js?v=20270101-notice-fix';
 export class FuelCalculator {
  constructor(){this.fuel='B027';this.amount=50000;this.type='general';this.manual=new Map();this.snapshot=null;this.station=null;}
  selectFuel(code){if(!fuels.some(f=>f.code===code))throw Error('Unknown fuel');this.fuel=code;}
