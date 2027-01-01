@@ -45,7 +45,7 @@ window.createCitizenPage=function(bridge){
  function savedRoute(){try{const data=JSON.parse(localStorage.getItem('citizenPreferredMap')||'null');return data&&data.direct===true&&Object.hasOwn(routeApps,data.app)?data:null;}catch{return null;}}
  function syncRouteSettings(){const button=$('stationPanel').querySelector('[data-route-settings]');if(button)button.hidden=!savedRoute();}
  function launchRoute(app,s=selected){
-  const url=routeUrl(app,s);if(!url)return false;if(app==='kakaonavi'){if(!mobileRouteDevice()){stationNotice('카카오내비 길찾기는 모바일에서 이용해 주세요.');return false;}try{window.GasKakaoNavi.start(s);return true;}catch{stationNotice('카카오내비를 실행하지 못했어요. 연결 상태와 앱 설치 여부를 확인해 주세요.');return false;}}window.GasMetrics?.record('route_request',app);
+  const url=routeUrl(app,s);if(!url)return false;if(app==='kakaonavi'){if(!mobileRouteDevice()){stationNotice('카카오내비 길찾기는 모바일에서 이용해 주세요.');return false;}try{window.GasKakaoNavi.start(s);window.GasMetrics?.record('route_request',app);return true;}catch{stationNotice('카카오내비를 실행하지 못했어요. 연결 상태와 앱 설치 여부를 확인해 주세요.');return false;}}window.GasMetrics?.record('route_request',app);
   // Preserve the working Kakao URL and window.open invocation exactly.
   if(app==='kakao'){window.open(url,'_blank','noopener,noreferrer');return true;}
   if(app==='naver'&&!mobileRouteDevice()){window.open(url,'_blank','noopener,noreferrer');return true;}

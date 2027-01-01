@@ -1,4 +1,4 @@
-import {renderDashboard} from './ops-dashboard-view.js?v=20261230-integrated';
+import {renderDashboard} from './ops-dashboard-view.js?v=20270101-navi-metrics';
 
 const $=id=>document.getElementById(id),fmt=n=>Number.isFinite(n)?n.toLocaleString('ko-KR'):'미연동';
 const NS='http://www.w3.org/2000/svg';

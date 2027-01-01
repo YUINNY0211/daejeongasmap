@@ -1,12 +1,12 @@
-import {coupangBreakdown} from './ops-dashboard-view.js?v=20261230-integrated';
-import {periodModel,dashboardDays} from './ops-dashboard-model.js?v=20261230-integrated';
+import {coupangBreakdown} from './ops-dashboard-view.js?v=20270101-navi-metrics';
+import {periodModel,dashboardDays} from './ops-dashboard-model.js?v=20270101-navi-metrics';
 import {setupPeriods,periodRange} from './ops-period.js';
 import {renderPerformance} from './ops-performance.js';
 import {setupFuelPanel} from './ops-fuel.js';
-import {formatOperatingReport} from './ops-report-format.js';
+import {formatOperatingReport} from './ops-report-format.js?v=20270101-navi-metrics';
 import {citizenControls,setupCitizenFilters,citizenQuery} from './ops-citizen.js';
-import {renderSources} from './ops-traffic.js?v=20261230-integrated';
-import {observedTotal,routeStats,formatCount} from './ops-model.js';
+import {renderSources} from './ops-traffic.js?v=20270101-navi-metrics';
+import {observedTotal,routeStats,formatCount} from './ops-model.js?v=20270101-navi-metrics';
 const $=id=>document.getElementById(id),today=new Date(Date.now()+9*3600000).toISOString().slice(0,10);
 const paths={home:'<path d="m3 11 9-8 9 8v10H4V11m5 10v-7h6v7"/>',chart:'<path d="M4 20V12h3v8m4 0V5h3v15m4 0V9h3v11"/>',cursor:'<path d="m4 3 15 10-7 1-3 7z"/>',message:'<path d="M3 4h18v13H9l-6 4zM7 8h10M7 12h7"/>',file:'<path d="M5 2h9l5 5v15H5zM13 2v6h6M8 12h8M8 16h8"/>',database:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/>',pulse:'<path d="M2 12h5l3-8 4 16 3-8h5"/>',settings:'<path d="m10 2-1 3-3 1-3-1-1 4 2 2v3l-2 2 2 4 3-1 3 1 1 3 4-1 1-3 3-1 3 1 1-4-2-2v-3l2-2-2-4-3 1-3-1-1-3z"/><circle cx="12" cy="12" r="3"/>',users:'<circle cx="9" cy="7" r="4"/><path d="M2 21v-3a7 7 0 0 1 14 0v3zM17 3a4 4 0 0 1 0 8m1 4a6 6 0 0 1 4 6"/>',return:'<path d="m9 4-6 5 6 5M3 9h11a6 6 0 0 1 0 12H5"/>',mobile:'<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/>',monitor:'<rect x="2" y="3" width="20" height="14" rx="1"/><path d="M8 21h8M12 17v4"/>',tablet:'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M11 18h2"/>',pin:'<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',search:'<circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/>',sliders:'<path d="M2 5h20M2 12h20M2 19h20"/><circle cx="8" cy="5" r="2" fill="white"/><circle cx="16" cy="12" r="2" fill="white"/><circle cx="8" cy="19" r="2" fill="white"/>',card:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M6 15h4"/>',route:'<path d="m3 20 5-9 5 3 7-11m-7 0h7v7"/>',phone:'<path d="m5 3 4 1 1 5-3 2c2 3 3 4 6 6l2-3 5 1 1 4c-1 5-8 3-13-2S1 4 5 3Z"/>',copy:'<rect x="8" y="3" width="12" height="14" rx="2"/><path d="M5 8H3v13h12v-2"/>',fuel:'<path d="M4 22V3h11v19M2 22h15M4 10h11m0-5 5 4v9c0 3-3 3-3 0v-6h-2"/>',alert:'<circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16h.01"/>',bell:'<path d="M4 17h16l-2-3V9a6 6 0 0 0-12 0v5zM10 21h4"/>'};
 const icon=name=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(paths[name]||paths.file)+'</svg>';

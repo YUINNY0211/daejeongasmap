@@ -57,3 +57,5 @@ html[data-partner-enabled=false] #winterDriverAd{display:none!important;margin:0
 body.map-fullscreen :is(#stationPanel,#nearbyCard,#top5){touch-action:pan-x pan-y}
 
 .feedback-toast:not(.error):not(.warning):not(.is-error):not(.is-warning):not([data-status="error"]):not([data-status="warning"]){background:#E5F0E8;color:#28513D;border:1px solid #BCD3C3;padding:11px 16px}
+
+@media(min-width:960px){.feedback-toast:not(.error):not(.warning):not(.is-error):not(.is-warning):not([data-status="error"]):not([data-status="warning"]){font-size:16px;font-weight:600;padding:14px 20px}}

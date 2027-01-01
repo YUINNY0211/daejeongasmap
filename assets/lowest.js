@@ -1,7 +1,7 @@
 import {districtComparisons,regionalTable,createRollHeightLock,statusPriceGap} from './top5-comparison.js';
 import {pauseIcon,playIcon} from './playback-icons.js';
 import {FUELS,money,updateBadge,exact} from './fuel-trend-model.js';
-import {currentPolicy} from './cashback-policy.js?v=20270101-ui-release';
+import {currentPolicy} from './cashback-policy.js?v=20270101-navi-metrics';
 import {stations} from './lowest-stations-data.js';
 import {FUEL_COLORS,DISTRICTS,validQuote,storedQuote,candidates,lowest,previewBenefits,stationURL,stationDong,escapeHTML as esc} from './lowest-model.js';
 const $=id=>document.getElementById(id),getQuote=(s,f)=>storedQuote(snapshot,s,f),state={fuel:globalThis.GasPreferences?.read()?.fuel||'B027',cashback:true,roll:Math.max(0,FUELS.findIndex(x=>x[0]===(globalThis.GasPreferences?.read()?.fuel||'B027'))),playing:!matchMedia('(prefers-reduced-motion:reduce)').matches,visible:true};

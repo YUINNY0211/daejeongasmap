@@ -3,7 +3,7 @@
 export const features=[['station_detail','주유소 상세정보'],['search','검색 실행'],['district_filter','지역구 필터'],['cashback_filter','캐시백 필터'],['route_request','길찾기 요청'],['nearby_request','현재 위치 확인'],['favorite_add','관심 주유소 등록'],['settings_save','설정 저장'],['coupang_click','쿠팡 현황']];
 export const coupangProducts=[["deicer","성에제거제"],["antifog","김서림 방지제"],["washer","발수코팅 워셔액"],["chains","스노우체인"],["wax","코팅 물왁스"],["gloves","세차 장갑"],["wipes","세정티슈"],["cushion","틈새 쿠션"]];
 export function productCounts(events){return coupangProducts.map(([id,name])=>{const found=events.filter(r=>r.metric==='coupang_click'&&r.dimension===id&&finite(r.value));return {id,name,value:found.length?sum(found.map(r=>r.value)):null};});}
-export const applications=[['naver','네이버 지도','#00b86b','N'],['kakao','카카오맵','#f4d52c','K'],['tmap','티맵','#5089ed','T']];
+export const applications=[['naver','네이버 지도','#00b86b','N'],['kakao','카카오맵','#f4d52c','K'],['tmap','티맵','#5089ed','T'],['kakaonavi','카카오내비','#f4d52c','N']];
 export const refNames=['직접 접속·출처 미확인','네이버','구글','기타'];
 export const colors=['#168653','#63c493','#659df0','#b8c2c8'];
 export const kstToday=()=>new Date(Date.now()+32400000).toISOString().slice(0,10);

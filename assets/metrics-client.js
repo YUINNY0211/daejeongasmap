@@ -1,4 +1,4 @@
-import {validateMetric,DIMENSIONS} from './metrics-contract.js?v=20261230-integrated';
+import {validateMetric,DIMENSIONS} from './metrics-contract.js?v=20270101-navi-metrics';
 // No visitor ID/cookie/third party. Optional date-only storage needs explicit opt-in.
 let enabled=false,pending=[],sending=null,retry=null,observeVisits=null;
 const batchId=()=>typeof crypto.randomUUID==='function'?crypto.randomUUID():[...crypto.getRandomValues(new Uint8Array(16))].map(n=>n.toString(16).padStart(2,'0')).join('');

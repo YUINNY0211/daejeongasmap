@@ -1,4 +1,4 @@
-import {FuelCalculator} from './fuel-calculator-model.js?v=20270101-ui-release';
+import {FuelCalculator} from './fuel-calculator-model.js?v=20270101-navi-metrics';
 import {fuels} from './fuel-calculator-core.js';
 import {connectCalculatorStations} from './calculator-stations.js?v=20261223-ui-four';
 const root=document.getElementById('fuelCalculator');

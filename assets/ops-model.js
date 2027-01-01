@@ -1,4 +1,4 @@
-export const apps=[{id:'naver',name:'네이버 지도',color:'#00a95c'},{id:'kakao',name:'카카오맵',color:'#fee500'},{id:'tmap',name:'티맵',color:'#388cf4'}];
+export const apps=[{id:'naver',name:'네이버 지도',color:'#00a95c'},{id:'kakao',name:'카카오맵',color:'#fee500'},{id:'tmap',name:'티맵',color:'#388cf4'},{id:'kakaonavi',name:'카카오내비',color:'#fee500'}];
 export function observedTotal(rows,metrics,source){
  const names=Array.isArray(metrics)?metrics:[metrics],found=(rows||[]).filter(r=>names.includes(r.metric)&&(!source||r.source===source)&&Number.isFinite(r.value)&&r.value>=0);
  return found.length?found.reduce((sum,r)=>sum+r.value,0):null;
