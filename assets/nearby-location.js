@@ -97,11 +97,11 @@ window.createCurrentLocation=function(bridge){
   const fuel=window.GasMapFuel,listFuel=fuel.filterFuel??'B027';
   // A real map-fuel change starts a fresh 3km search at the retained origin.
   if(nearbyFuel!==listFuel){nearbyFuel=listFuel;radius=2000;}const topCashback=document.getElementById('cashbackOnly').checked;if(topCashback!==lastTopCashback){lastTopCashback=topCashback;economyControls.syncCashback(topCashback);}
-  const values=economyControls.values(),pool=sort==='economy'?bridge.filtered({cashback:values.cashbackScope==='confirmed'}).filter(s=>values.cashbackScope!=='unconfirmed'||s.cashback!==true):bridge.filtered();const getRows=r=>{const candidates=window.GasNearbyRules.candidates(pool,origin,id=>fuel.price(id,listFuel),{radius:r,sort:sort==='economy'?'price':sort});return sort==='economy'?window.GasNearbyRules.economy(candidates,fuel.snapshot?.averages?.daejeon?.[listFuel],values):candidates;};let rows;if(sort==='economy'){radius=3000;rows=getRows(3000);}else{const first=getRows(2000);radius=first.length<3||(limit===5&&first.length<5)?3000:2000;rows=radius===2000?first:getRows(3000);}
+  const values=economyControls.values(),pool=sort==='economy'?bridge.filtered({cashback:false}).filter(s=>values.cashbackScope!=='confirmed'||s.cashback===true):bridge.filtered();const getRows=r=>{const candidates=window.GasNearbyRules.candidates(pool,origin,id=>fuel.price(id,listFuel),{radius:r,sort:sort==='economy'?'price':sort});return sort==='economy'?window.GasNearbyRules.economy(candidates,fuel.snapshot?.averages?.daejeon?.[listFuel],values):candidates;};let rows;if(sort==='economy'){radius=3000;rows=getRows(3000);}else{const first=getRows(2000);radius=first.length<3||(limit===5&&first.length<5)?3000:2000;rows=radius===2000?first:getRows(3000);}
   // An empty valid pool stays visible and can recover when filters change.
   const key=JSON.stringify([listFuel,radius,sort,values.amount,values.efficiency,limit,document.getElementById('cashbackOnly').checked,window.GasMap.getWashOnly(),rows.map(x=>[x.station.id,x.quote.price,x.distance,x.station.cashback])]);
   if(key===signature){syncVisibility();scheduleLayout();return;}
-  signature=key;all=rows;ranked=new Map(rows.slice(0,limit).map((x,i)=>[x.station.id,i+1]));render(resetScroll);bridge.redraw();
+  signature=key;all=rows;ranked=new Map(rows.slice(0,limit).map((x,i)=>[x.station.id,i+1]));render(resetScroll);const selected=window.GasMap?.getSelectedStation();if(selected&&selected.cashback!==true&&topCashback&&!controller.temporaryStations().some(s=>s.id===selected.id))window.GasMap.close({keepView:true});bridge.redraw();
  }
  function stop(){
   requestedSort=null;lastTopCashback=null;
@@ -109,7 +109,7 @@ window.createCurrentLocation=function(bridge){
   economyControls.reset();
   const hadMode=active||busy;++requestVersion;active=false;suspended=false;returnView=null;busy=false;origin=null;all=[];ranked.clear();signature='';nearbyFuel=null;radius=2000;sort='price';limit=3;collapsed=false;
   if(marker){marker.setMap(null);marker=null;}card.hidden=true;list.replaceChildren();document.body.classList.remove('nearby-active');button.classList.remove('nearby-suspended');document.body.classList.remove('nearby-map-session');stopWaves();stopClickFeedback();button.disabled=false;button.removeAttribute('aria-busy');button.setAttribute('aria-pressed','false');button.setAttribute('aria-label','내 주변 최저가');label.textContent='내 주변 최저가';
-  clearTimeout(layoutTimer);if(hadMode){try{bridge.redraw();}catch{console.warn('nearby_pin_restore_failed');}}
+  clearTimeout(layoutTimer);if(hadMode){try{const selected=window.GasMap?.getSelectedStation();if(selected&&selected.cashback!==true&&document.getElementById('cashbackOnly').checked)window.GasMap?.close({keepView:true});bridge.redraw();}catch{console.warn('nearby_pin_restore_failed');}}
  }
  function failure(ticket,error){if(ticket!==requestVersion)return;stop();if(error?.code===1){permissionToast();return;}toast(error?.code===3?'위치 확인 시간이 초과됐어요. 잠시 후 다시 눌러 주세요.':'현재 위치를 확인하지 못했어요. 기기의 위치 설정을 확인해 주세요.');}
  function success(ticket,position){
@@ -194,7 +194,7 @@ window.createCurrentLocation=function(bridge){
  const rankOff=document.getElementById('top5RankOff');if(rankOff)new MutationObserver(()=>{if(!rankOff.hidden){if(active)stop();if(document.body.classList.contains('nearby-map-session'))document.body.classList.remove('nearby-map-session');}}).observe(rankOff,{attributes:true,attributeFilter:['hidden']});
  if(window.ResizeObserver){const observer=new ResizeObserver(scheduleLayout);observer.observe(host);observer.observe(card);}
  const controller={
-  get active(){return active&&!suspended;},stop,
+  get active(){return active&&!suspended;},stop,temporaryStations(){return active&&!suspended&&sort==='economy'&&document.getElementById('cashbackOnly').checked&&economyControls.values().cashbackScope==='all'?all.map(x=>x.station).filter(s=>s.cashback!==true):[];},
   compareEconomy(){if(origin&&active){sort='economy';orderSort(sort);limit=3;collapsed=false;suspended=false;window.GasMap?.close({keepView:true});if(marker)marker.setMap(bridge.getMap());signature='';refresh(true);return;}requestedSort='economy';button.click();},
   handleCalculatorBack(){if(!active||!suspended)return false;window.GasCalculatorPick?.cancel();resume();return true;},
   decorate(s,base){const rank=ranked.get(s.id);if(!active||suspended||!rank)return base;return base.replace('class="pin ','data-nearby-id="'+s.id+'" data-nearby-order="'+rank+'" class="pin nearby-ranked ').replace(/(<div\b[^>]*>)/,'$1<span class="nearby-pin-number">'+rank+'</span>');},

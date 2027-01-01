@@ -1,10 +1,2 @@
-// Keep browser page zoom separate from the SDK's gestures on the map surface.
-// Do not stop propagation: Naver's touch/pointer handlers still receive input.
-(() => {
- const surface=document.getElementById('map');
- if(!surface)return;
- const preventPageGesture=event=>{if(event.cancelable)event.preventDefault();};
- // Safari gesture events are a fallback alongside the scoped touch-action rule.
- surface.addEventListener('gesturestart',preventPageGesture,{passive:false});
- surface.addEventListener('gesturechange',preventPageGesture,{passive:false});
-})();
+// Only map surfaces and their overlays suppress browser pinch zoom; SDK propagation remains intact.
+(()=>{const scoped=e=>e.target instanceof Element&&(e.target.closest('#mapViewport')||document.body.classList.contains('map-fullscreen')&&e.target.closest('#stationPanel,#nearbyCard,#top5'));const stop=e=>{if(scoped(e)&&e.cancelable)e.preventDefault();};for(const type of ['gesturestart','gesturechange'])document.addEventListener(type,stop,{passive:false,capture:true});for(const type of ['touchstart','touchmove'])document.addEventListener(type,e=>{if(e.touches.length>1&&scoped(e)&&!e.target.closest('#map'))stop(e);},{passive:false,capture:true});})();

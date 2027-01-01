@@ -33,3 +33,7 @@
 .nearby-economy-controls{padding-inline:4px}
 
 .nearby-economy-values .nearby-cashback-option[hidden]{display:none!important}
+
+.nearby-economy-values .nearby-cashback-option{font-size:12px;min-height:29px;align-items:center;gap:4px;margin-left:auto}.nearby-cashback-option input{width:18px;height:18px}.nearby-cashback-option input:checked:after{left:5px;top:2px;width:4px;height:8px}@container(max-width:360px){.nearby-economy-values .nearby-cashback-option{font-size:11px;gap:2px;letter-spacing:-.35px}.nearby-cashback-option input{width:16px;height:16px}.nearby-cashback-option input:checked:after{left:4px;top:2px;width:3px;height:7px}}
+
+@container(max-width:300px){.nearby-economy-values{gap:0}}
