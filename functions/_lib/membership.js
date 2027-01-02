@@ -17,7 +17,7 @@ export async function readMembership(db,{admin=false,attempt=0}={}){
  if(meta.revision!==start.revision){if(attempt>=2)err(503,'membership_changed_retry');return readMembership(db,{admin,attempt:attempt+1});}
  const out={version:1,revision:meta.revision,states:state.filter(r=>ids.has(r.station_id)).map(r=>({id:r.station_id,cashback:r.cashback===1,verifiedDay:r.verified_day,revision:r.revision})),checks,changes,snapshots,aggregates,history,reviews,latestConfirmedDay:history.at(-1)?.verified_day||null,latestFullDay:snapshots.at(-1)?.verified_day||null};
  if(admin){out.registry=stations.map(s=>({id:s.id,name:s.name,district:s.district}));out.verificationRecords=(await db.prepare('SELECT kind,verified_day,source_ref,operator_ref FROM membership_verifications ORDER BY verified_day DESC,verified_at DESC LIMIT 50').all()).results;}
- return out;
+ return applyMembershipReviews(out);
 }
 export async function verifyMembership(db,input,actor,now=Date.now()){
  if(!input||!['full','individual'].includes(input.kind)||!Number.isSafeInteger(input.revision)||input.revision<0||!Array.isArray(input.states))err(400,'invalid_verification');
