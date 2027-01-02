@@ -146,6 +146,7 @@
  const homeFuel={fuel:globalThis.GasPreferences?.read()?.fuel||'B027',filter:globalThis.GasPreferences?.read()?.fuel||null};
  api.setFuel=(code,{filter=code,source='map'}={})=>{
   if(!fuels.some(([key])=>key===code))return;
+  if(filter===null)code='B027';
   api.fuel=code;api.filterFuel=filter;
   for(const item of options.children)item.setAttribute('aria-pressed',String(item.dataset.fuel===(filter||'all')));
   // Ranking listeners run before the ordinary redraw, so one frame cannot

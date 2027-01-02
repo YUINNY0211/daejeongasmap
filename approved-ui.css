@@ -255,3 +255,8 @@ body.map-fullscreen #map{flex:1 1 0%;height:0;min-height:0;max-height:none;width
 #feedback .feedback-applied.feedback-pending{background:#FFF7ED;border-color:#E8D3B6;color:#805B35}
 #feedback .feedback-pending .feedback-applied-badge{background:#F7E7D0;color:#96652E}
 #feedback .feedback-pending time{color:#8A7259}
+
+#feedback .feedback-complete{display:flex;align-items:center;gap:8px;padding:9px 11px}
+#feedback .feedback-complete .feedback-applied-badge{flex:none}
+#feedback .feedback-complete .feedback-applied-copy{flex:1;min-width:0;padding-inline:8px;border-inline:1px solid #cfe9da;font-size:12px;line-height:1.65;white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+#feedback .feedback-complete time{flex:none}

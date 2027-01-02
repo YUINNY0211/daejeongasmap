@@ -31,3 +31,6 @@
 /* Same field heading as the existing nearby-sort setting. */
 .my-settings-page .settings-default-place{display:block;width:100%;max-width:none;margin:0;padding:0;border:0;color:inherit}.my-settings-page .settings-default-place legend{text-align:start}.my-settings-page .settings-default-place .settings-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;max-width:none;gap:16px}.my-settings-page .settings-default-place button{width:100%;min-width:0;max-width:none}
 
+
+.settings-fuels{grid-template-columns:repeat(6,minmax(0,1fr))}
+@media(min-width:600px) and (max-width:959px){.settings-fuels{grid-template-columns:repeat(3,minmax(0,1fr))}}
