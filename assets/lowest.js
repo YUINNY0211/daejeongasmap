@@ -1,9 +1,9 @@
-import {districtComparisons,regionalTable,createRollHeightLock,statusPriceGap} from './top5-comparison.js';
+import {districtComparisons,regionalTable,createRollHeightLock,statusPriceGap} from './top5-comparison.js?v=20270102-membership';
 import {pauseIcon,playIcon} from './playback-icons.js';
 import {FUELS,money,updateBadge,exact} from './fuel-trend-model.js';
 import {currentPolicy} from './cashback-policy.js?v=20270101-navi-metrics';
-import {stations} from './lowest-stations-data.js';
-import {FUEL_COLORS,DISTRICTS,validQuote,storedQuote,candidates,lowest,previewBenefits,stationURL,stationDong,escapeHTML as esc} from './lowest-model.js';
+import {stations} from './lowest-stations-data.js?v=20270102-membership';
+import {FUEL_COLORS,DISTRICTS,validQuote,storedQuote,candidates,lowest,previewBenefits,stationURL,stationDong,escapeHTML as esc} from './lowest-model.js?v=20270102-membership';
 const $=id=>document.getElementById(id),getQuote=(s,f)=>storedQuote(snapshot,s,f),state={fuel:globalThis.GasPreferences?.read()?.fuel||'B027',cashback:true,roll:Math.max(0,FUELS.findIndex(x=>x[0]===(globalThis.GasPreferences?.read()?.fuel||'B027'))),playing:!matchMedia('(prefers-reduced-motion:reduce)').matches,visible:true};
 let snapshot=null,timer=null,previousRoll=0,rollHeight=null;
 const mapIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>';

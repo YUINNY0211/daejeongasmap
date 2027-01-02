@@ -1,4 +1,4 @@
-import {validQuote,candidates,lowest,DISTRICTS,FUEL_COLORS,escapeHTML as esc} from './lowest-model.js';
+import {validQuote,candidates,lowest,DISTRICTS,FUEL_COLORS,escapeHTML as esc} from './lowest-model.js?v=20270102-membership';
 const day=at=>new Date(Date.parse(at)+32400000).toISOString().slice(0,10);
 export function cashbackPriceComparison(rows){
  const valid=rows.map(x=>({...x,quote:validQuote(x.quote)})).filter(x=>x.quote),yes=valid.filter(x=>x.station.cashback===true),unknown=valid.filter(x=>x.station.cashback!==true);

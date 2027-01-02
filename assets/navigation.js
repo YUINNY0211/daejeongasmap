@@ -1,7 +1,7 @@
 import {manageDrawerViewport} from './drawer-viewport.js?v=20261222-post-device';
-import {watchMembership} from './membership-client.js';
+import {watchMembership} from './membership-client.js?v=20270102-membership';
 import {carWashes} from './car-washes-data.js';
-import {FUEL_COLORS} from './lowest-model.js';
+import {FUEL_COLORS} from './lowest-model.js?v=20270102-membership';
 import {icons} from './site-icons.js';
 // One ordered source for the drawer and every page footer. Existing action nodes are reused.
 export const menus=[

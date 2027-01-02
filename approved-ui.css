@@ -244,3 +244,14 @@ body.map-fullscreen #map{flex:1 1 0%;height:0;min-height:0;max-height:none;width
 @media(min-width:768px) and (hover:hover) and (pointer:fine){
  .hero.approved-banner .approved-disclaimer{position:relative;top:10px;align-items:center}
 }
+
+/* January 2 urgent copy stays in the existing notice area. */
+.hero.approved-banner .approved-disclaimer{color:#B84C4C;align-items:flex-start;top:0;min-width:0}
+.hero.approved-banner .approved-disclaimer .info-symbol{color:#B84C4C;flex:none}
+.approved-disclaimer .urgent-notice-copy{display:block;min-width:0;white-space:normal;overflow-wrap:anywhere;word-break:keep-all}
+.urgent-notice-copy>strong,.urgent-notice-copy>span{display:block}
+.urgent-notice-copy>strong{font-weight:700}
+.urgent-notice-copy>span{margin-top:4px}
+#feedback .feedback-applied.feedback-pending{background:#FFF7ED;border-color:#E8D3B6;color:#805B35}
+#feedback .feedback-pending .feedback-applied-badge{background:#F7E7D0;color:#96652E}
+#feedback .feedback-pending time{color:#8A7259}

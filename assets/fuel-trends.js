@@ -1,6 +1,6 @@
 import {trendFuelSelection} from './fuel-trend-selection.js?v=20261222-weather-unified';
 import {renderAllAdvice} from './fuel-advice.js';
-import {FUEL_COLORS} from './lowest-model.js';
+import {FUEL_COLORS} from './lowest-model.js?v=20270102-membership';
 import {comparisonRows,movementClass} from './fuel-comparison.js';
 import {FUELS,currentView,quote,money,yesterdayChange,changeLabel,nationalLabel,updateBadge,mergePoints,kstDay,startFor} from './fuel-trend-model.js';
 import {getTrends} from './fuel-trend-data.js';import {renderChart} from './fuel-trend-chart.js';

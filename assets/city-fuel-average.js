@@ -1,5 +1,5 @@
 import {FUELS,currentView,quote,money,priceChange,changeLabel,nationalLabel,updateBadge} from './fuel-trend-model.js';
-import {FUEL_COLORS} from './lowest-model.js';import {movementClass} from './fuel-comparison.js';import {getTrends} from './fuel-trend-data.js';
+import {FUEL_COLORS} from './lowest-model.js?v=20270102-membership';import {movementClass} from './fuel-comparison.js';import {getTrends} from './fuel-trend-data.js';
 import {renderAllAdvice} from './fuel-advice.js';
 export const averageView=currentView;
 if(typeof document!=='undefined'){

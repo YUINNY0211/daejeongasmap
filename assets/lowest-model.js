@@ -1,5 +1,5 @@
 import {calculateFuel} from './fuel-calculator-core.js';
-import {stationRegion} from './lowest-stations-data.js';
+import {stationRegion} from './lowest-stations-data.js?v=20270102-membership';
 // Shared, stored-price-only comparisons. No requests, writes or policy guesses.
 export const FUEL_COLORS={B027:'#15945b',D047:'#65A9D9',B034:'#d18a43',K015:'#9471ca',C004:'#ae926b'};
 export const DISTRICTS=['대전 전체','서구','유성구','중구','동구','대덕구'];

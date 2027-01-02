@@ -1,5 +1,5 @@
 import {bindModalPickers} from './scroll-overlay.js?v=20261222-post-device';
-import {escapeHTML as esc} from './lowest-model.js';
+import {escapeHTML as esc} from './lowest-model.js?v=20270102-membership';
 export const picker=(key,label,value,options,disabled=false)=>'<div class="history-dropdown"><button type="button" class="history-picker-toggle" data-stage-toggle="'+key+'" aria-label="'+esc(label)+'" aria-haspopup="listbox" aria-expanded="false" aria-controls="stage-menu-'+key+'"'+(disabled?' disabled':'')+'><span>'+esc(options.find(o=>o[0]===value)?.[1]||label)+'</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m6 9 6 6 6-6"/></svg></button><div id="stage-menu-'+key+'" class="history-picker-menu" data-stage-menu="'+key+'" role="listbox" hidden>'+options.map(([v,t])=>'<button type="button" role="option" aria-selected="'+(v===value)+'" data-stage-value="'+esc(v)+'" data-stage-key="'+key+'">'+esc(t)+'</button>').join('')+'</div></div>';
 export function bindPickers(root,onChange,{scrollModal=false}={}){
  if(scrollModal)return bindModalPickers(root,onChange);

@@ -1,8 +1,8 @@
-import {mountDistrictAverages,createRollHeightLock} from './top5-comparison.js';
+import {mountDistrictAverages,createRollHeightLock} from './top5-comparison.js?v=20270102-membership';
 import {pauseIcon,playIcon} from './playback-icons.js';
 import {markerPlan,layout as layoutPriority} from './top5-map-priority.js';
 import {selectTop5} from './top5-ranking.js';
-import {FUEL_COLORS} from './lowest-model.js';
+import {FUEL_COLORS} from './lowest-model.js?v=20270102-membership';
 // Local preview feature: ranks only the existing identity-checked stored prices.
 (()=>{
  'use strict';

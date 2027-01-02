@@ -1,6 +1,6 @@
-import {stations,stationRegion,districtDongs,normalizeStationName} from './lowest-stations-data.js';
+import {stations,stationRegion,districtDongs,normalizeStationName} from './lowest-stations-data.js?v=20270102-membership';
 import {FUELS} from './fuel-trend-model.js';
-import {FUEL_COLORS,DISTRICTS,stationURL,escapeHTML as esc} from './lowest-model.js';
+import {FUEL_COLORS,DISTRICTS,stationURL,escapeHTML as esc} from './lowest-model.js?v=20270102-membership';
 const names=new Map(stations.map(s=>[s.id,s])),cache=new Map(),money=n=>Number.isFinite(n)?Math.round(n).toLocaleString('ko-KR'):'—',dayDistance=(a,b)=>(Date.parse(b+'T00:00:00Z')-Date.parse(a+'T00:00:00Z'))/86400000;
 export function dailyStats(rows){const a=[...rows].sort((a,b)=>Date.parse(a.observedAt||a.day)-Date.parse(b.observedAt||b.day)),prices=a.map(x=>x.price);let changes=0;for(let i=1;i<a.length;i++)if(a[i].price!==a[i-1].price)changes++;return {min:prices.length?Math.min(...prices):null,max:prices.length?Math.max(...prices):null,range:a.length>1?Math.max(...prices)-Math.min(...prices):null,changes:a.length?changes:null,days:new Set(a.map(x=>x.day)).size};}
 export function historyCoverage(window,rows){const expected=dayDistance(window.from,window.to)+1,count=new Set(rows.filter(p=>p.day>=window.from&&p.day<=window.to).map(p=>p.day)).size;return '※ 날짜별 마지막 수집 가격 기준입니다.'+(count<expected?'\n※ 가격 정보가 없는 날짜는 빈칸으로 표시합니다.':'');}

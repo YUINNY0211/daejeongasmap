@@ -129,6 +129,7 @@ window.GasFAQData.site=[
 
 for(const item of window.GasFAQData.site){const n=Number(item.id.split("-")[1]);item.section=n<=3?"주유소 정보 및 캐시백":n<=6?"유가 정보 및 주유비 계산":n<=9?"지도 및 편의 기능":"시민 참여 및 서비스 이용";}
 
+for(const item of [window.GasFAQData.site.find(r=>r.id==='site-1'),window.GasFAQData.ontong?.find(r=>r.id==='ontong-7')].filter(Boolean))item.answer+="<p class=\"detail membership-checked\">온통대전 가맹현황 최종 확인일: 2027.01.02 · 캐시백 가능 75곳 / 미확인 143곳</p>";
 window.GasFAQData.sectionIcons={"주유소 정보 및 캐시백": "⛽", "유가 정보 및 주유비 계산": "💰", "지도 및 편의 기능": "📍", "시민 참여 및 서비스 이용": "💬"};
 
 }else{

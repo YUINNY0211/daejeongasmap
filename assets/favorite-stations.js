@@ -1,6 +1,6 @@
 import {favoriteKey,readFavoriteStore,readFavorites,updateFavorite,favoriteStar} from './favorite-store.js?v=20270101-approved';
 const stations=window.GasMap.stations;
-import {FUEL_COLORS,storedQuote,escapeHTML as esc} from './lowest-model.js';
+import {FUEL_COLORS,storedQuote,escapeHTML as esc} from './lowest-model.js?v=20270102-membership';
 import {currentPolicy} from './cashback-policy.js?v=20270101-navi-metrics';
 const identity=s=>s.uniId||'station-'+s.id;
 const key=favoriteKey,byId=new Map(stations.filter(s=>s.visible!==false).map(s=>[identity(s),s])),fuels=window.GasMapFuel.fuels;
